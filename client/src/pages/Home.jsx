@@ -28,66 +28,7 @@ const Home = () => {
   
 </div>
 
-   {/* Login Form Section */}
-<div className="flex-1 mt-8">
-  <div className="flex flex-col items-center mb-4">
-    <h2 className="text-3xl font-semibold mb-2" style={{ color: "#913247", fontWeight: "bold" }}>
-      Welcome to Poetry Mirage
-    </h2>
-    <p className="text-lg text-center" style={{ color: "#6B7280" }}>
-      Immerse yourself in a world of poetic expression and creativity. Log in to explore the beauty of words.
-    </p>
-  </div>
-
-  <div className="rounded-lg p-8 mx-auto w-full max-w-lg shadow-xl" style={{ background: '#F9F9F9', border: '5px solid #A94064', borderRadius: '15px' }}>
-    <h2 className="text-3xl font-semibold mb-6 text-center" style={{ color: "#913247", fontWeight: "bold" }}>Login</h2>
-    
-    <form className="flex flex-col gap-6">
-      <div className="flex flex-col items-center">
-        <Label value="Username" className="text-lg" />
-        <TextInput
-          type="text"
-          placeholder="Enter your username"
-          id="username"
-          className="w-full max-w-xs text-center border-2 border-gray-300 rounded-lg p-3 transition duration-300 focus:outline-none focus:ring-2 focus:ring-purple-500"
-          style={{ fontSize: '1.1rem' }}
-        />
-      </div>
-
-      <div className="flex flex-col items-center">
-        <Label value="Password" className="text-lg" />
-        <TextInput
-          type="password"
-          placeholder="Enter your password"
-          id="password"
-          className="w-full max-w-xs text-center border-2 border-gray-300 rounded-lg p-3 transition duration-300 focus:outline-none focus:ring-2 focus:ring-purple-500"
-          style={{ fontSize: '1.1rem' }}
-        />
-      </div>
-
-      <Button
-        className="flex justify-center items-center text-white transition duration-300 mx-auto w-32 mt-4 hover:bg-purple-700"
-        style={{ backgroundColor: '#913247', borderRadius: '20px', fontSize: '1.1rem' }}
-        type="submit"
-      >
-        Submit
-      </Button>
-    </form>
-
-    {/* Additional Links */}
-    <div className="mt-4 text-center">
-      <Link to="/forgot-password" className="hover:underline text-purple-600">
-        Forgot Password?
-      </Link>
-    </div>
-    <div className="mt-2 text-center">
-      <span className="text-sm" style={{ color: "black", fontWeight: "bold" }}>Don't have an account? </span>
-      <Link to="/sign-up" className="text-purple-600 hover:underline" style={{ fontWeight: "bold" }}>
-        Sign Up
-      </Link>
-    </div>
-  </div>
-</div>
+  
 
 {/* Profile Mockups Section */}
 <div className="flex-1 mt-16 p-8 bg-gradient-to-r from-[#E4CDA8] to-[#F9F9F9] rounded-lg shadow-x1" style={{ position: 'relative' }}>

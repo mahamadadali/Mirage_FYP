@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button, Label, TextInput, Spinner, Alert } from 'flowbite-react';
+import OAuth from '../components/OAuth.jsx';
 
 const SignUp = () => {
   const [formData, setFormData] = useState({});
@@ -34,6 +35,7 @@ const SignUp = () => {
       const data = await res.json();
 
       if (data.success === false) {
+        setLoading(false);
         return setErrorMessage(data.message);
       }
 
@@ -129,7 +131,8 @@ const SignUp = () => {
                 </>
               ) : ("Sign Up")}
             </Button>
-            
+           <OAuth />
+          
 
             <div className="flex gap-2 text-sm mt-5">
               <span> Already Have an Account?</span>

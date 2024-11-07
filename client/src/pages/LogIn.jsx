@@ -1,11 +1,15 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button, Label, TextInput, Spinner, Alert } from 'flowbite-react';
+import { logInStart, logInSuccess, logInFailure } from "../redux/user/userSlice.js";
+import { useDispatch, useSelector } from "react-redux";
+import OAuth from '../components/OAuth.jsx';
 
 const LogIn = () => {
   const [formData, setFormData] = useState({});
-  const [errorMessage, setErrorMessage] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const dispatch = useDispatch();
+  const { loading, error: errorMessage } = useSelector((state) => state.user);
+
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -16,13 +20,13 @@ const LogIn = () => {
     e.preventDefault();
 
     if (!formData.email || !formData.password) {
-      return setErrorMessage("All fields are Required!!");
+      return dispatch(logInFailure("Please fill all fields"));
     }
 
     try {
-      setLoading(true);
-      setErrorMessage(null);
 
+      dispatch(logInStart());
+    
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: {
@@ -34,17 +38,16 @@ const LogIn = () => {
       const data = await res.json();
 
       if (data.success === false) {
-        return setErrorMessage(data.message);
+        dispatch(logInFailure(data.message));
       }
 
-      setLoading(false);
 
       if (res.ok) {
+        dispatch(logInSuccess(data));
         navigate("/");
       }
     } catch (error) {
-      setErrorMessage("An error occurred. Please try again.");
-      setLoading(false);
+      dispatch(logInFailure(error.message));
     }
   };
 
@@ -116,8 +119,10 @@ const LogIn = () => {
                   <Spinner size="sm" />
                   <span className="pl-3">Loading...</span>
                 </>
-              ) : ("Log In")}
+              ) : ("Log In")
+              }
             </Button>
+            <OAuth />
 
             <div className="flex gap-2 text-sm mt-5">
               <span> Don't Have an Account?</span>

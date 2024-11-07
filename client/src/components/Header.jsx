@@ -1,13 +1,16 @@
-import { Button, Navbar, TextInput } from 'flowbite-react'
+import { Avatar, Button, Dropdown, DropdownDivider, Navbar, TextInput } from 'flowbite-react'
 import React from 'react'
 import { Link, useLocation} from 'react-router-dom'
 import{ AiOutlineSearch } from 'react-icons/ai'
 import { FaMoon } from 'react-icons/fa'
+import { useSelector } from 'react-redux';
 
 const Header = () => {
 
 
     const path = useLocation().pathname;
+
+    const { currentUser } = useSelector(state => state.user);
 
   return (
     <div  >
@@ -31,14 +34,19 @@ style={{ backgroundColor: '#E4CDA8' }}>
             >
                 <FaMoon />
             </Button>
-            
-         <Link to="/log-in">
-         <Button className="text-pink-600 font-bold py-2 px-4 border-b-2 border-pink-600 hover:bg-pink-600 hover:text-white transition duration-300">
-    
-          Log In
 
-        </Button>
-        </Link>
+            
+
+                <Link to="/log-in">
+                <Button className="text-pink-600 font-bold py-2 px-4 border-b-2 border-pink-600 hover:bg-pink-600 hover:text-white transition duration-300">
+           
+                 Log In
+       
+               </Button>
+               </Link>
+            
+            
+       
         </div>
 
         <Navbar.Collapse >
