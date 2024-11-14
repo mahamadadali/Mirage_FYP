@@ -57,7 +57,7 @@ const SignUp = () => {
       <div className="flex p-4 max-w-3xl mx-auto flex-col text-center">
         <div className="flex-1">
           <Link to="/" className="font-semibold dark:text-white text-4xl">
-            <span style={{ color: '#913247' }}>
+            <span style={{ color: '#9D8189' }}>
               <b>SIGN IN</b>
             </span>
           </Link>
@@ -65,7 +65,7 @@ const SignUp = () => {
       </div>
 
       <div className="flex p-6 max-w-3xl mx-auto flex-col md:flex-row md:items-center gap-7"
-        style={{ backgroundColor: '#E4CDA8', marginTop: '30px', borderRadius: '10px', boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)' }}>
+        style={{ backgroundColor: '#FFCAD4', marginTop: '30px', borderRadius: '10px', boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)' }}>
         
         {/* Left */}
         <div className="flex-1">
@@ -74,7 +74,7 @@ const SignUp = () => {
               MIRAGE
             </span>
           </Link>
-          <p className="text-sm mt-5 text-white">
+          <p className="text-sm mt-5 text-[#3D3A4B]">
             Sign up to share your verses and discover inspiring poetry!
           </p>
         </div>
@@ -120,8 +120,8 @@ const SignUp = () => {
             </div>
 
             <Button
-              className="text-white hover:bg-pink-700 font-bold py-2 px-4 border-b-2 border-pink-600 hover:text-black transition duration-300"
-             style = {{backgroundColor: '#913247'}}
+              className="text-[#3D3A4B] hover:bg-[FFCAD4] font-bold py-2 px-4 border-b-2 border-[#D8E2DC] hover:text-white transition duration-300"
+             style = {{backgroundColor: '#F4ACB7'}}
               type="submit"
               disabled={loading}>
               {loading ? (

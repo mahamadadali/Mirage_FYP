@@ -17,8 +17,8 @@ const DashProfile = () => {
       <form className="flex flex-col gap-2">
       
        <div className="w-32 h-32 self-center cursor-pointer shadow-md overflow-hidden rounded-full">
-       <img src="./images/profile.png"  className="w-20 h-20 rounded-full"  alt ="profile pic" 
-       className="rounded-full w-full h-full border-8 border-[lightgray] object-cover"/>
+       <img src="./images/profile.png" alt ="profile pic" 
+       className="w-20 h-20 rounded-full w-full h-full border-8 border-[lightgray] object-cover"/>
        </div>
        <div className="flex flex-col gap-3 mt-2"> 
        <TextInput 
@@ -33,7 +33,7 @@ const DashProfile = () => {
        type="text" id="password" placeholder="Change your Password" 
        />
 
-<Button type="submit" style={{ color: 'white', backgroundColor: '#913247' }} >
+<Button type="submit" style={{ color: 'white', backgroundColor: '#F4ACB7' }} >
         Submit
 
        </Button>
@@ -41,7 +41,7 @@ const DashProfile = () => {
        </div>
       
        </form> 
-       <div className="text-red-500 flex justify-between mt-3">
+       <div className="text-[#9D8189] flex justify-between mt-3">
        <span>Edit</span>
        <span>Delete</span>
          </div>

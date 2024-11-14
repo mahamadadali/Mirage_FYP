@@ -19,7 +19,7 @@ const DashSidebar = () => {
   }, [location.search]);
 
   return (
-    <Sidebar style={{ backgroundColor: '#913247' }} className="w-full p-2"> 
+    <Sidebar style={{ backgroundColor: '#FFCAD4' }} className="w-full p-2"> 
       <Sidebar.Items>
         <Sidebar.ItemGroup>
           {currentUser  && (
@@ -28,7 +28,7 @@ const DashSidebar = () => {
                 active={tab === 'dash'}
                 icon={HiChartPie}
                 as="div"
-                className="flex items-black center gap-2 text-e hover:bg-[#a03d5b] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
+                className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
               >
                 Dashboard
               </Sidebar.Item>
@@ -41,7 +41,7 @@ const DashSidebar = () => {
                   active={tab === 'profile'}
                   icon={HiUser }
                   as="div"
-                  className="flex items-center gap-2 text-black hover:bg-[#a03d5b] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
+                  className="flex items-center gap-2 text-black hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
                 >
                   Profile
                 </Sidebar.Item>

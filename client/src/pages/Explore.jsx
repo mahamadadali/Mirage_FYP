@@ -24,7 +24,7 @@ const Explore = () => {
 
         {/* Categories Section */}
         <div className="mt-16 w-full max-w-4xl p-6 rounded-lg shadow-lg"
-        style={{ backgroundColor: '#913247' }}>
+        style={{ backgroundColor: '#FFCAD4' }}>
           <h2 className="text-3xl font-bold text-center mb-6">Poetry Genres</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {['Romantic', 'Nature', 'Inspirational', 'Classic', 'Modern', 'Haiku', 'Narrative', 'Free Verse'].map((genre) => (
@@ -36,14 +36,14 @@ const Explore = () => {
           </div>
         </div>
 
-        {/* Profile Mockups Section */}
-        <div className="flex-1 mt-16 p-8 bg-gradient-to-r from-[#E4CDA8] to-[#F9F9F9] rounded-lg shadow-x1" style={{ position: 'relative' }}>
+      {/* Profile Mockups Section */}
+<div className="flex-1 mt-16 p-8 bg-gradient-to-r from-[#FFCAD4] to-[#F9F9F9] rounded-lg shadow-x1" style={{ position: 'relative' }}>
   {/* Decorative Overlay */}
   <div className="absolute inset-0 bg-[url('./images/decorative-pattern.png')] opacity-10"></div>
 
-  <h2 className="text-4xl font-bold mb-4 text-center" style={{ color: "#913247" }}>Discover the Voices of Our Poets</h2>
+  <h2 className="text-4xl font-bold mb-4 text-center" style={{ color: "#913247" }}>Meet Our Inspiring Poets</h2>
   <p className="text-lg mb-8 text-center" style={{ color: "white", fontWeight: "bold" }}>
-    Each verse tells a story, and our poets craft narratives that resonate with the essence of life.
+    Poetry is the rhythm of the soul, and our poets are the maestros who weave magic with words.
   </p>
   
   <div className="flex justify-center flex-wrap gap-10">
@@ -102,9 +102,9 @@ const Explore = () => {
         alt="Poet 4"
         className="w-full h-40 rounded-lg object-cover"
       />
-      <div className="border-t-2 border-pink-300 mt-2 pt-2">
+      <div className=" border-t-2 border-pink-300 mt-2 pt-2">
         <h3 className="text-lg font-semibold" style={{ color: "#913247" }}>Poet 4</h3>
-        <p className ="text-sm text-gray-800 italic">"Poetry is my way of expressing the inexpressible."</p>
+        <p className="text-sm text-gray-800 italic">"Poetry is my way of expressing the inexpressible."</p>
       </div>
       <div className="absolute top-2 right-2">
         <span className="bg-[#913247] text-white text-xs px-2 py-1 rounded-full">Featured</span>
@@ -112,6 +112,7 @@ const Explore = () => {
     </div>
   </div>
 </div>
+
       </div>
     </div>
   );

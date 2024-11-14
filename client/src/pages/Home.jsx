@@ -8,11 +8,12 @@ const Home = () => {
     <div className="min-h-screen mt-20"> 
       <div className="flex flex-col items-center justify-center min-h-screen p-8 text-center">
       <div className="relative bg-white rounded-lg shadow-lg max-w-3xl w-full overflow-hidden">
-  <img 
-    src="./images/MAIN.jpg" 
-    alt="Inspiring Poetry" 
-    className="w-full h-96 object-cover" 
-  />
+      <img
+        src="./images/exploree.png"
+        alt="Explore"
+        className="w-full h-full object-cover rounded-lg "
+      />
+  
   <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent flex flex-col justify-center items-center p-8">
     <h1 className="font-bold text-5xl text-white text-center mb-4 drop-shadow-lg">
       POETRY IN YOUR POCKET
@@ -20,18 +21,28 @@ const Home = () => {
     <p className="text-lg text-white text-center mb-6 drop-shadow-lg">
       In a world often filled with noise and distraction, there exists a sanctuary where the soul can find solace and expression. This sanctuary is the garden of verses, a place where thoughts blossom like flowers and emotions intertwine like vines.
     </p>
-    <button className=" text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-pink-500 transition duration-300"
-    style = {{backgroundColor:"#913247" }}>
-      Explore Poems
+    <button className=" text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-[#FFCAD4] transition duration-300"
+    style = {{backgroundColor:"#F4ACB7" }}>
+      Get Started!
     </button>
   </div>
+  </div>
   
+<div className="flex-1 mt-8">
+  <div className="flex flex-col items-center mb-4">
+    <h2 className="text-3xl font-semibold mb-2" style={{ color: "#913247", fontWeight: "bold" }}>
+      Welcome to Poetry Mirage
+    </h2>
+    <p className="text-lg text-center" style={{ color: "#6B7280" }}>
+      Immerse yourself in a world of poetic expression and creativity. Log in to explore the beauty of words.
+    </p>
+  </div>
 </div>
 
-  
+
 
 {/* Profile Mockups Section */}
-<div className="flex-1 mt-16 p-8 bg-gradient-to-r from-[#E4CDA8] to-[#F9F9F9] rounded-lg shadow-x1" style={{ position: 'relative' }}>
+<div className="flex-1 mt-16 p-8 bg-gradient-to-r from-[#FFCAD4] to-[#F9F9F9] rounded-lg shadow-x1" style={{ position: 'relative' }}>
   {/* Decorative Overlay */}
   <div className="absolute inset-0 bg-[url('./images/decorative-pattern.png')] opacity-10"></div>
 
@@ -107,23 +118,8 @@ const Home = () => {
   </div>
 </div>
 
-        {/* Large Image Section */}
-        <div className="flex justify-center mt-20">
-          <div className="relative rounded-lg overflow-hidden w-full max-w-5xl h-96">
-            <img
-              src="./images/exploree.png"
-              alt="Explore"
-              className="w-full h-full object-cover rounded-lg "
-            />
-            <div className="absolute top-0 left-0 w-full h-full bg-black bg-opacity-50 rounded-lg"></div>
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center">
-              <h2 className="text-4xl font-bold text-white">Explore</h2>
-              <p className="text-lg text-white">Discover the world of poetry, where words come alive and emotions unfold.</p>
-            </div>
-          </div>
-        </div>
       </div>
-      <div className="border-b-2 p-3 flex items-center justify-between"></div>
+     
     </div>
   );
 }
