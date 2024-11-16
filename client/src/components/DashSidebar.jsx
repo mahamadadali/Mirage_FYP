@@ -50,26 +50,6 @@ const DashSidebar = () => {
                 >
                   Profile
                 </Sidebar.Item>
-                <Sidebar  active={tab === 'profile'}
-                  icon={HiUser }
-                  as="div"
-                  className="flex items-center gap-2 text-black hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
-                >My Posts</Sidebar>
-                <Sidebar  active={tab === 'profile'}
-                  icon={HiUser }
-                  as="div"
-                  className="flex items-center gap-2 text-black hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
-                >My Documents</Sidebar>
-                <Sidebar  active={tab === 'profile'}
-                  icon={HiUser }
-                  as="div"
-                  className="flex items-center gap-2 text-black hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
-                >Explore</Sidebar>
-                <Sidebar  active={tab === 'profile'}
-                  icon={HiUser }
-                  as="div"
-                  className="flex items-center gap-2 text-black hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
-                >Help</Sidebar>
               </Link>
             </div>
           )}
