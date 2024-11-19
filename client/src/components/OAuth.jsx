@@ -4,7 +4,7 @@ import { AiFillGoogleCircle } from 'react-icons/ai'
 
 const handleGoogleClick = () => {
     
-}
+};
 
 const OAuth = () => {
   return (

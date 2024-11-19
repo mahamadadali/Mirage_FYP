@@ -9,6 +9,7 @@ import FooterCom from "./components/Footer";
 import Explore from "./pages/Explore";
 
 
+
 const App = () => {
   return (
   <BrowserRouter>
@@ -18,8 +19,9 @@ const App = () => {
     <Route path = "/about" element ={<About />} />  
     <Route path = "/dashboard" element ={<Dashboard />} /> 
     <Route path = "/sign-up" element ={<SignUp />} />
-    <Route path = "/log-in" element ={<LogIn />} /> 
-    <Route path = "/explore" element ={<Explore />} />   
+    <Route path = "/log-in" element ={<LogIn />} />
+    <Route path = "/explore" element ={<Explore />}
+     />  
   </Routes>
 <FooterCom />
   </BrowserRouter>

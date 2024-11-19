@@ -1,14 +1,16 @@
-import { Button, Navbar, TextInput } from 'flowbite-react'
+import { Button, Navbar, TextInput, Dropdown, DropdownDivider, Avatar } from 'flowbite-react'
 import React from 'react'
 import { Link, useLocation} from 'react-router-dom'
 import{ AiOutlineSearch } from 'react-icons/ai'
 import { FaMoon } from 'react-icons/fa'
+import { useSelector } from 'react-redux';
 
 
 const Header = () => {
 
 
     const path = useLocation().pathname;
+    const { currentUser } = useSelector(state => state.user);
 
   return (
     <div  >
@@ -32,16 +34,42 @@ style={{ backgroundColor: '#9D8189' }}>
             >
                 <FaMoon />
             </Button>
-            
-         <Link to="/log-in">
 
-         <Button className="text-[#F4ACB7] font-bold py-2 px-4 border-b-2 border-[#D8E2DC] hover:bg-[#F4ACB7] hover:text-white transition duration-300">
+            { currentUser ? (
+                <Dropdown
+                    arrorIcon={false}
+                    inline
+                    label={
+                        <Avatar alt = "user" img={currentUser.profilePicture} 
+                       
+                    />
+                    }
+                     >
 
-          Log In
+                     <Dropdown.Header>
+                        <span className="block text-sm">@{currentUser.username}</span>
+                        <span className="block text-sm font-medium truncate">{currentUser.email}</span>
+                     </Dropdown.Header>
+                     <Link to={"/dashboard?tab=profile"}>
+                     <Dropdown.Item >Profile</Dropdown.Item>
+                     </Link>
+                     <DropdownDivider />
+                     <Dropdown.Item >Sign Out</Dropdown.Item>
+                </Dropdown>
 
-        </Button>
-        </Link>
+            ): (
+
+                <Link to="/log-in">
+                <Button className="text-pink-600 font-bold py-2 px-4 border-b-2 border-pink-600 hover:bg-pink-600 hover:text-white transition duration-300">
+           
+                 Log In
+       
+               </Button>
+               </Link>
+            )}
+
         </div>
+
 
         <Navbar.Collapse >
             <Navbar.Link active = {path == "/"} as={"div"}>
