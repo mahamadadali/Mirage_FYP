@@ -13,13 +13,10 @@ mongoose.connect(process.env.MONGO)
   .then(() => console.log('MongoDB is Connected!'))
   .catch(err => console.log(err));
 
-const app = express();
+  const app = express()
+  app.use(express.json());
 
-// Enable CORS for all origins (required for frontend and backend running on different ports)
-app.use(cors());
-
-// Middleware to parse JSON bodies
-app.use(express.json());
+  app.use(cors());
 
 // Routes
 app.use("/api/user", userRoutes);

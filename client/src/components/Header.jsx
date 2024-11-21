@@ -10,7 +10,29 @@ const Header = () => {
 
 
     const path = useLocation().pathname;
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
     const { currentUser } = useSelector(state => state.user);
+
+    const handleSignOut = async () => {
+        try {
+          const res = await fetch(`/api/user/signout`, {
+            method: "POST",
+          });
+    
+          const data = await res.json();
+    
+          if (!res.ok) {
+            console.log(data.message);
+          } else {
+            dispatch(signOutSuccess());
+            navigate('/log-in'); 
+          }
+    
+        } catch (error) {
+          console.log(error.message);
+        }
+      };
 
   return (
     <div  >
@@ -54,7 +76,7 @@ style={{ backgroundColor: '#9D8189' }}>
                      <Dropdown.Item >Profile</Dropdown.Item>
                      </Link>
                      <DropdownDivider />
-                     <Dropdown.Item >Sign Out</Dropdown.Item>
+                     <Dropdown.Item onClick={handleSignOut}>Sign Out</Dropdown.Item>
                 </Dropdown>
 
             ): (
