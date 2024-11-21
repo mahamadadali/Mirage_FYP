@@ -21,10 +21,14 @@ const Home = () => {
     <p className="text-lg text-white text-center mb-6 drop-shadow-lg">
       In a world often filled with noise and distraction, there exists a sanctuary where the soul can find solace and expression. This sanctuary is the garden of verses, a place where thoughts blossom like flowers and emotions intertwine like vines.
     </p>
-    <button className=" text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-[#FFCAD4] transition duration-300"
-    style = {{backgroundColor:"#F4ACB7" }}>
-      Get Started!
-    </button>
+    <Link to="/sign-up">
+      <button 
+        className="text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-[#FFCAD4] transition duration-300" 
+        style={{ backgroundColor: "#F4ACB7" }}
+      >
+        Get Started!
+      </button>
+    </Link>
   </div>
   </div>
   

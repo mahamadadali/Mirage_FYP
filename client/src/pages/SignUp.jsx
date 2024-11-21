@@ -53,19 +53,25 @@ const SignUp = () => {
   console.log(formData);
 
   return (
-    <div className="min-h-screen mt-20" >
+    <div className="min-h-screen mt-20">
       <div className="flex p-4 max-w-3xl mx-auto flex-col text-center">
         <div className="flex-1">
           <Link to="/" className="font-semibold dark:text-white text-4xl">
             <span style={{ color: '#9D8189' }}>
-              <b>SIGN IN</b>
+              <b>SIGN UP</b>
             </span>
           </Link>
         </div>
       </div>
 
       <div className="flex p-6 max-w-3xl mx-auto flex-col md:flex-row md:items-center gap-7"
-        style={{ backgroundColor: '#FFCAD4', marginTop: '30px', borderRadius: '10px', boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)' }}>
+        style={{
+          backgroundColor: '#FFCAD4',
+          marginTop: '30px',
+          borderRadius: '10px',
+          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)',
+          marginBottom: '50px' // Add margin at the bottom
+        }}>
         
         {/* Left */}
         <div className="flex-1">
@@ -81,7 +87,7 @@ const SignUp = () => {
 
         {/* Right */}
         <div className="flex-1">
-          <form className="flex flex-col gap-4 p-6 border border-gray-300 rounded-lg bg-white shadow-lg"
+          <form className="flex flex-col gap-4 p-6 border border-gray-300 rounded-lg bg-white shadow-lg mb-10" 
             onSubmit={handleSubmit}>
 
             {errorMessage && <p className="text-red-500 text-sm">{errorMessage}</p>}
@@ -121,18 +127,18 @@ const SignUp = () => {
 
             <Button
               className="text-[#3D3A4B] hover:bg-[FFCAD4] font-bold py-2 px-4 border-b-2 border-[#D8E2DC] hover:text-white transition duration-300"
-             style = {{backgroundColor: '#F4ACB7'}}
+              style={{ backgroundColor: '#F4ACB7' }}
               type="submit"
               disabled={loading}>
               {loading ? (
- <>
+                <>
                   <Spinner size="sm" />
                   <span className="pl-3">Loading...</span>
                 </>
               ) : ("Sign Up")}
             </Button>
-           <OAuth />
-          
+
+            <OAuth />
 
             <div className="flex gap-2 text-sm mt-5">
               <span> Already Have an Account?</span>
@@ -149,10 +155,15 @@ const SignUp = () => {
 
           </form>
 
-
         </div>
 
       </div>
+
+      {/* Spacer div to add gap */}
+      <div className="mt-10"></div>
+
+     
+
     </div>
   );
 };
