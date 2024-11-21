@@ -3,7 +3,9 @@ import React from 'react'
 import { Link, useLocation} from 'react-router-dom'
 import{ AiOutlineSearch } from 'react-icons/ai'
 import { FaUser } from 'react-icons/fa';
-import { useSelector } from 'react-redux';
+import { useNavigate } from "react-router-dom";
+import { useSelector, useDispatch } from 'react-redux';
+import { signOutSuccess } from '../redux/user/userSlice.js';
 
 
 const Header = () => {
