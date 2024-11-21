@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import cors from 'cors';  // Import CORS package
 import userRoutes from './routes/user.route.js';
 import authRoutes from './routes/auth.route.js';
+import helpRoutes from './routes/help.route.js';
 
 dotenv.config();
 
@@ -14,6 +15,8 @@ mongoose.connect(process.env.MONGO)
 
   const app = express()
   app.use(express.json());
+
+  app.use(cors());
 
 // Routes
 app.use("/api/user", userRoutes);
