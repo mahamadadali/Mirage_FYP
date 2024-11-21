@@ -20,8 +20,7 @@ const App = () => {
     <Route path = "/dashboard" element ={<Dashboard />} /> 
     <Route path = "/sign-up" element ={<SignUp />} />
     <Route path = "/log-in" element ={<LogIn />} />
-    <Route path = "/explore" element ={<Explore />}
-     />  
+    <Route path = "/explore" element ={<Explore />}/>  
   </Routes>
 <FooterCom />
   </BrowserRouter>

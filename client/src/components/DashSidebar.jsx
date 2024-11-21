@@ -55,9 +55,9 @@ const DashSidebar = () => {
           )}
           {currentUser  && (
              <div className="my-2"> {/* Added margin for gap between items */}
-            <Link to="/dashboard?tab=dash">
+            <Link to="/myposts">
               <Sidebar.Item
-                active={tab === 'dash'}
+                active={tab === 'myposts'}
                 icon={FiEdit}
                 as="div"
                 className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
@@ -68,9 +68,9 @@ const DashSidebar = () => {
             </div>
           )}{currentUser  && (
             <div className="my-2"> {/* Added margin for gap between items */}
-            <Link to="/dashboard?tab=dash">
+            <Link to="/mydocuments">
               <Sidebar.Item
-                active={tab === 'dash'}
+                active={tab === 'mydocuments'}
                 icon={AiOutlineFileText}
                 as="div"
                 className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
@@ -81,9 +81,9 @@ const DashSidebar = () => {
             </div>
           )}{currentUser  && (
             <div className="my-2"> {/* Added margin for gap between items */}
-            <Link to="/dashboard?tab=dash">
+            <Link to="/explore">
               <Sidebar.Item
-                active={tab === 'dash'}
+                active={tab === 'explore'}
                 icon={FaSearch}
                 as="div"
                 className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
@@ -94,9 +94,9 @@ const DashSidebar = () => {
             </div>
           )}{currentUser  && (
             <div className="my-2"> {/* Added margin for gap between items */}
-            <Link to="/dashboard?tab=dash">
+            <Link to="/prompts">
               <Sidebar.Item
-                active={tab === 'dash'}
+                active={tab === 'prompts'}
                 icon={BsLightbulb}
                 as="div"
                 className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
@@ -107,9 +107,9 @@ const DashSidebar = () => {
             </div>
           )}{currentUser  && (
             <div className="my-2"> {/* Added margin for gap between items */}
-            <Link to="/dashboard?tab=dash">
+            <Link to="/help">
               <Sidebar.Item
-                active={tab === 'dash'}
+                active={tab === 'help'}
                 icon={MdHelpOutline}
                 as="div"
                 className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
