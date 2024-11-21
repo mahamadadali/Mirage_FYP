@@ -1,38 +1,31 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
+import cors from 'cors';  // Import CORS package
 import userRoutes from './routes/user.route.js';
 import authRoutes from './routes/auth.route.js';
-import cookieParser from 'cookie-parser';
 
 dotenv.config();
 
+// Connect to MongoDB
 mongoose.connect(process.env.MONGO)
   .then(() => console.log('MongoDB is Connected!'))
   .catch(err => console.log(err));
 
   const app = express()
   app.use(express.json());
-  app.use(cookieParser());
 
-  app.listen(3000, () =>{
-    console.log("Server is running on port 3000!!");
-});
-
-
+// Routes
 app.use("/api/user", userRoutes);
 app.use("/api/auth", authRoutes);
+app.use('/api', helpRoutes);  // Use help routes with '/api' prefix
 
-
-//app.get('/test', (req,res) => {
-  //  res.send("Hello from Test API");
-//});
-
-app.get('/', (req,res) => {
+// Test route to check if server is running
+app.get('/', (req, res) => {
     res.send("Hello from node API server!");
 });
 
-
+// Error handling middleware
 app.use((err, req, res, next) => {
   const statusCode = err.statusCode || 500;
   const message = err.message || "Internal Server Error";
@@ -41,5 +34,9 @@ app.use((err, req, res, next) => {
     statusCode,
     message,
   });
-      
+});
+
+// Start server on port 3000
+app.listen(3000, () => {
+  console.log("Server is running on port 3000!!");
 });

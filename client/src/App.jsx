@@ -7,8 +7,11 @@ import LogIn from "./pages/LogIn";
 import Header from "./components/Header";
 import FooterCom from "./components/Footer";
 import Explore from "./pages/Explore";
-
-
+import MyPosts from "./pages/MyPosts";
+import MyDocuments from "./pages/MyDocuments";
+import Prompts from "./pages/Prompts";
+import Help from "./pages/Help";
+import GenrePage from "./pages/GenrePage";
 
 const App = () => {
   return (
@@ -20,8 +23,13 @@ const App = () => {
     <Route path = "/dashboard" element ={<Dashboard />} /> 
     <Route path = "/sign-up" element ={<SignUp />} />
     <Route path = "/log-in" element ={<LogIn />} />
-    <Route path = "/explore" element ={<Explore />}
-     />  
+    <Route path="/myposts" element ={<MyPosts />} />
+    <Route path="/mydocuments" element ={<MyDocuments />} />
+    <Route path="/prompts" element ={<Prompts />} />
+    <Route path="/help" element ={<Help />} />
+    <Route path = "/explore" element ={<Explore />}/>  
+    {/* Dynamic route for each genre page */}
+    <Route path="/genre/:genreName" element={<GenrePage />} />
   </Routes>
 <FooterCom />
   </BrowserRouter>

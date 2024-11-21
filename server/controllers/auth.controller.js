@@ -48,7 +48,7 @@ export const login = async (req, res, next) => {
            return next(errorHandler(400, "Invalid Password"));
         }
 
-        const token = jwt.sign({ id: validUser._id }, process.env.JWT_SECRET );
+        const token = jwt.sign({ id: validUser._id, isAdmin: validUser.isAdmin }, process.env.JWT_SECRET );
 
         const {password: pass, ...rest} = validUser._doc;
 
@@ -62,3 +62,15 @@ export const login = async (req, res, next) => {
 
     }
 };
+
+export const getUserInfo = async (req, res, next) => {
+    try {
+      const user = await User.findById(req.user.id);
+      if (!user) {
+        return next(errorHandler(404, "User not found!"));
+      }
+      res.status(200).json({ username: user.username });
+    } catch (error) {
+      next(error);
+    }
+  };
