@@ -1,5 +1,6 @@
 import { errorHandler } from "../utils/error.js";
 import User from "../models/user.model.js";
+import bcrypt from "bcryptjs";
 
 export const test = (req, res) => {
     res.json ({ message: "Hello from Test API"});
@@ -14,6 +15,8 @@ export const updateUser = async (req, res, next) => {
         if (req.body.password.length < 6) {
             return next(errorHandler(400, "Password must be 6 characters long"))
         }
+        const salt = await bcrypt.genSalt(10);
+        req.body.password = await bcrypt.hash(req.body.password, salt);
     }
 
     if(req.body.username) {
