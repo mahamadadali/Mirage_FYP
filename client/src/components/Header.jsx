@@ -84,7 +84,7 @@ style={{ backgroundColor: '#9D8189' }}>
             ): (
 
                 <Link to="/log-in">
-                <Button className="text-pink-600 font-bold py-2 px-4 border-b-2 border-pink-600 hover:bg-pink-600 hover:text-white transition duration-300">
+                <Button className="text-[#F4ACB7]  font-bold py-2 px-4 border-b-2 border-[#FFCAD4] hover:bg-[#F4ACB7] hover:text-white transition duration-300">
            
                  Log In
        
