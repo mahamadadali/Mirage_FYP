@@ -5,6 +5,7 @@ import cors from 'cors';  // Import CORS package
 import userRoutes from './routes/user.route.js';
 import authRoutes from './routes/auth.route.js';
 import helpRoutes from './routes/help.route.js';
+import cookieParser from 'cookie-parser';
 
 dotenv.config();
 
@@ -17,7 +18,7 @@ mongoose.connect(process.env.MONGO)
   app.use(express.json());
 
   app.use(cors());
-
+  app.use(cookieParser());
 // Routes
 app.use("/api/user", userRoutes);
 app.use("/api/auth", authRoutes);

@@ -7,21 +7,40 @@ export const signup = async (req, res, next) => {
     const { username, email, password } = req.body;
 
     if (!username || !email || !password || username === "" || email === "" || password === "") {
-        next(errorHandler(400, "All fields are required"));
+        return next(errorHandler(400, "All fields are required"));
+    }
+
+    if (username.length < 7 || username.length > 20) {
+        return next(errorHandler(400, "Username must be between 7 and 20 characters long"));
+    }
+
+    if (username.includes(" ")) {
+        return next(errorHandler(400, "Username cannot contain spaces"));
+    }
+
+    if (username !== username.toLowerCase()) {
+        return next(errorHandler(400, "Username must be lowercase"));
+    }
+
+    if (!username.match(/^[a-zA-Z0-9]+$/)) {
+        return next(errorHandler(400, "Username must contain only letters and numbers"));
+    }
+
+    if (password.length < 6) {
+        return next(errorHandler(400, "Password must be 6 characters long"));
     }
 
     const hashedPassword = bcryptjs.hashSync(password, 10);
 
-    const newUser = new User({
+    const newUser  = new User({
         username,
         email,
         password: hashedPassword,
     });
 
     try {
-        await newUser.save();
-        res.json("SignUp Successfull!");
-
+        await newUser .save();
+        res.json("SignUp Successful!");
     } catch (error) {
         next(error);
     }
@@ -31,38 +50,32 @@ export const login = async (req, res, next) => {
     const { email, password } = req.body;
 
     if (!email || !password || email === "" || password === "") {
-        next(errorHandler(400, "All Fields are Required!!"));
+        return next(errorHandler(400, "All Fields are Required!!"));
     }
 
     try {
+        const validUser  = await User.findOne({ email });
 
-        const validUser = await User.findOne({ email });
-
-        if (!validUser) {
-           return next(errorHandler(404, "User not found!"));
+        if (!validUser ) {
+            return next(errorHandler(404, "User  not found!"));
         }
 
-        const validPassword = bcryptjs.compareSync(password, validUser.password);
+        const validPassword = bcryptjs.compareSync(password, validUser .password);
 
         if (!validPassword) {
-           return next(errorHandler(400, "Invalid Password"));
+            return next(errorHandler(400, "Invalid Password"));
         }
 
-        const token = jwt.sign({ id: validUser._id, isAdmin: validUser.isAdmin }, process.env.JWT_SECRET );
-
-        const {password: pass, ...rest} = validUser._doc;
+        const token = jwt.sign({ id: validUser ._id, isAdmin: validUser .isAdmin }, process.env.JWT_SECRET);
+        const { password: pass, ...rest } = validUser ._doc;
 
         res.status(200).cookie("access_token", token, {
             httpOnly: true,
-        })
-            .json(rest);
-
+        }).json(rest);
     } catch (error) {
         next(error);
-
     }
 };
-
 export const getUserInfo = async (req, res, next) => {
     try {
       const user = await User.findById(req.user.id);

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button, Label, TextInput, Spinner, Alert } from 'flowbite-react';
 import { logInStart, logInSuccess, logInFailure } from "../redux/user/userSlice.js";
@@ -6,11 +6,15 @@ import { useDispatch, useSelector } from "react-redux";
 import OAuth from '../components/OAuth.jsx';
 
 const LogIn = () => {
-  const [formData, setFormData] = useState({});
+  const [formData, setFormData] = useState({ email: '', password: '' });
   const dispatch = useDispatch();
   const { loading, error: errorMessage } = useSelector((state) => state.user);
-
   const navigate = useNavigate();
+
+  useEffect(() => {
+    // Clear error message on component mount
+    dispatch(logInFailure(null));
+  }, [dispatch]);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.id]: e.target.value.trim() });
@@ -24,9 +28,8 @@ const LogIn = () => {
     }
 
     try {
-
       dispatch(logInStart());
-    
+      
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: {
@@ -39,22 +42,17 @@ const LogIn = () => {
 
       if (data.success === false) {
         dispatch(logInFailure(data.message));
-      }
-
-
-      if (res.ok) {
+      } else if (res.ok) {
         dispatch(logInSuccess(data));
-        navigate("/");
+        navigate("/dashboard");
       }
     } catch (error) {
       dispatch(logInFailure(error.message));
     }
   };
 
-  console.log(formData);
-
   return (
-    <div className="min-h-screen mt-20" >
+    <div className="min-h-screen mt-20">
       <div className="flex p-4 max-w-3xl mx-auto flex-col text-center">
         <div className="flex-1">
           <Link to="/" className="font-semibold dark:text-white text-4xl">
@@ -110,42 +108,36 @@ const LogIn = () => {
             </div>
 
             <Button
-              className="text-[#3D3A4B]  hover:bg-[#FFCAD4] font-bold py-2 px-4 border-b-2 border-[#D8E2DC] hover:text-white transition duration-300"
-              style = {{backgroundColor: '#F4ACB7'}}
+              className="text-[#3D3A4B] hover:bg-[#FFCAD4] font-bold py-2 px-4 border-b-2 border-[#D8E2DC] hover:text-white transition duration-300"
+              style={{ backgroundColor: '#F4ACB7' }}
               type="submit"
               disabled={loading}>
               {loading ? (
- <>
+                <>
                   <Spinner size="sm" />
                   <span className="pl-3">Loading...</span>
                 </>
-              ) : ("Log In")
-              }
+              ) : ("Log In")}
             </Button>
             <OAuth />
 
             <div className="flex gap-2 text-sm mt-5">
               <span> Don't Have an Account?</span>
               <Link to="/sign-up" className="text-blue-500">
-              Sign Up
+                Sign Up
               </Link>
             </div>
-
-
           </form>
-     
-         {errorMessage && (
-              <Alert className="mt-3" color="failure">
-                {errorMessage}
-              </Alert>
-            )}
-        
-        
-        </div>
 
+          {errorMessage && (
+            <Alert className="mt-3" color="failure">
+              {errorMessage}
+            </Alert>
+          )}
+        </div>
       </div>
     </div>
   );
 };
 
-export default LogIn;
+export default LogIn; 
