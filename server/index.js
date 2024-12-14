@@ -5,7 +5,11 @@ import cors from 'cors';  // Import CORS package
 import userRoutes from './routes/user.route.js';
 import authRoutes from './routes/auth.route.js';
 import helpRoutes from './routes/help.route.js';
+import poemRoutes from './routes/poem.route.js';
+import upvoteRoutes from './routes/upvote.route.js'; 
+import commentRoutes from './routes/comment.route.js';
 import cookieParser from 'cookie-parser';
+
 
 dotenv.config();
 
@@ -22,7 +26,11 @@ mongoose.connect(process.env.MONGO)
 // Routes
 app.use("/api/user", userRoutes);
 app.use("/api/auth", authRoutes);
-app.use('/api', helpRoutes);  // Use help routes with '/api' prefix
+app.use('/api', helpRoutes); 
+app.use("/api/poem", poemRoutes);
+app.use('/api/upvote', upvoteRoutes);
+app.use('/api/comment', commentRoutes);
+
 
 // Test route to check if server is running
 app.get('/', (req, res) => {

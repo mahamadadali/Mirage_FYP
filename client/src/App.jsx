@@ -7,15 +7,20 @@ import LogIn from "./pages/LogIn";
 import Header from "./components/Header";
 import FooterCom from "./components/Footer";
 import Explore from "./pages/Explore";
-import MyPosts from "./pages/MyPosts";
+
 import MyDocuments from "./pages/MyDocuments";
 import Prompts from "./pages/Prompts";
 import Help from "./pages/Help";
 import GenrePage from "./pages/GenrePage";
+import CreatePoem from "./pages/CreatePoem";
+import UpdatePoem from "./pages/UpdatePoem";
+import PoemPage from "./pages/PoemPage";
+import ScrollToTop from "./components/ScrollToTop";
 
 const App = () => {
   return (
   <BrowserRouter>
+  <ScrollToTop />
   <Header />
   <Routes>
     <Route path = "/" element ={<Home />} /> 
@@ -23,13 +28,16 @@ const App = () => {
     <Route path = "/dashboard" element ={<Dashboard />} /> 
     <Route path = "/sign-up" element ={<SignUp />} />
     <Route path = "/log-in" element ={<LogIn />} />
-    <Route path="/myposts" element ={<MyPosts />} />
+   
     <Route path="/mydocuments" element ={<MyDocuments />} />
     <Route path="/prompts" element ={<Prompts />} />
     <Route path="/help" element ={<Help />} />
     <Route path = "/explore" element ={<Explore />}/>  
     {/* Dynamic route for each genre page */}
     <Route path="/genre/:genreName" element={<GenrePage />} />
+    <Route path="/create-poem" element ={<CreatePoem />} />
+    <Route path="/update-poem/:poemId" element = {<UpdatePoem />} />
+    <Route path="/poem/:poemSlug" element = {<PoemPage />} />
   </Routes>
 <FooterCom />
   </BrowserRouter>

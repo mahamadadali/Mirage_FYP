@@ -1,5 +1,8 @@
 {
   "dependencies": {
-    "cors": "^2.8.5"
+    "cors": "^2.8.5",
+    "flowbite": "^2.5.2",
+    "react-quill": "^2.0.0",
+    "tailwind-scrollbar": "^3.1.0"
   }
 }

@@ -5,16 +5,16 @@ import { updateStart, updateSuccess, updateFailure } from "../redux/user/userSli
 import { deleteStart, deleteSuccess, deleteFailure, signOutSuccess } from "../redux/user/userSlice";
 import { useDispatch } from "react-redux";
 import { HiOutlineExclamationCircle } from "react-icons/hi";
-import { useNavigate } from "react-router-dom"; // Import useNavigate
+import { useNavigate, Link } from "react-router-dom"; 
 
 const DashProfile = () => {
-  const currentUser  = useSelector((state) => state.user.currentUser );
+  const { currentUser, error, loading } = useSelector((state) => state.user );
   const [updateUserSuccess, setUpdateUserSuccess] = useState(null);
   const [updateUserError, setUpdateUserError] = useState(null);
   const [formData, setFormData] = useState({});
   const [showModal, setShowModal] = useState(false);
   const dispatch = useDispatch();
-  const navigate = useNavigate(); // Create navigate function
+  const navigate = useNavigate(); 
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.id]: e.target.value });
@@ -132,9 +132,28 @@ const DashProfile = () => {
             onChange={handleChange}
           />
 
-          <Button type="submit" style={{ color: 'white', backgroundColor: '#F4ACB7' }}>
-            Submit
+          <Button type="submit" style={{ color: 'white', backgroundColor: '#F4ACB7' }}
+          disabled={loading}>
+           {loading ? "Loading..." : "update" }
           </Button>
+          {currentUser  && !currentUser.isAdmin && ( // Check if the user is logged in and not an admin
+        <Link to="/create-poem">
+          <Button 
+            type="button" 
+            style={{ 
+              color: 'white', 
+              backgroundColor: '#F4ACB7', 
+              display: 'flex', 
+              justifyContent: 'center', 
+              alignItems: 'center', 
+              width: '100%' 
+            }}
+          >
+            Create a Poem
+          </Button>
+        </Link>
+      )}
+
         </div>
       </form>
       <div className="text-[#9D818 9D8189] flex justify-between mt-5 mb-2">
@@ -174,6 +193,8 @@ const DashProfile = () => {
           </div>
         </Modal.Body>
       </Modal>
+
+      
     </div>
   );
 };

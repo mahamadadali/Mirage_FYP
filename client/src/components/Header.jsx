@@ -8,6 +8,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { signOutSuccess } from '../redux/user/userSlice.js';
 
 
+
 const Header = () => {
 
 
@@ -93,7 +94,7 @@ style={{ backgroundColor: '#9D8189' }}>
             )}
 
         </div>
-
+{/*}
 
         <Navbar.Collapse >
             <Navbar.Link active = {path == "/"} as={"div"}>
@@ -104,6 +105,7 @@ style={{ backgroundColor: '#9D8189' }}>
                 <Link to="/about"> About</Link>
             </Navbar.Link>
         </Navbar.Collapse>
+        {*/}
 
        </Navbar>
         </div>

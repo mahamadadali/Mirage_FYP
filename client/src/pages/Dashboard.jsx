@@ -2,6 +2,9 @@ import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import DashSidebar from '../components/DashSidebar';
 import DashProfile from '../components/DashProfile';
+import DashPoems from '../components/DashPoems';
+import DashUsers from '../components/DashUsers';
+import DashPoemsAdmin from '../components/DashPoemsAdmin';
 
 const Dashboard = () => {
   const location = useLocation();
@@ -19,15 +22,21 @@ const Dashboard = () => {
   console.log(tab);
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row"> 
-      <div className="md:w-56">
+    <div className="min-h-screen flex flex-col md:flex-row" > 
+      <div className="md:w-56" >
         {/* Sidebar */}
         <DashSidebar />
       </div>
 
 
       {tab === 'profile' ? <DashProfile /> : <div className="flex-1"> 
-        <h1>Dashboard Content</h1>
+        
+
+        {tab === 'poems' && <DashPoems />}
+
+        {tab === 'users' && <DashUsers />}
+
+        {tab === 'allpoems' && <DashPoemsAdmin/>}
     
       </div>}
     </div>
