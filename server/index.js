@@ -8,7 +8,8 @@ import authRoutes from './routes/auth.route.js';
 import helpRoutes from './routes/help.route.js';
 import cookieParser from 'cookie-parser';
 import { initializeCollaboration } from './utils/CollaborationHandler.js'; // Adjust path if necessary
-import documentRoutes from './routes/document.route.js'; 
+import documentRoutes from './routes/document.route.js';
+import http from 'http'; // Import the http module
 
 dotenv.config();
 
@@ -17,22 +18,23 @@ mongoose.connect(process.env.MONGO)
   .then(() => console.log('MongoDB is Connected!'))
   .catch(err => console.log(err));
 
-  const app = express()
-  const server = http.createServer(app);
-  const io = new Server(server, {
+const app = express();
+const server = http.createServer(app);
+const io = new Server(server, {
   cors: {
     origin: '*', // Adjust origin as needed for your frontend
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
   },
 });
-  app.use(express.json());
 
-  app.use(cors());
-  app.use(cookieParser());
+app.use(express.json());
+app.use(cors());
+app.use(cookieParser());
+
 // Routes
 app.use("/api/user", userRoutes);
 app.use("/api/auth", authRoutes);
-app.use("/spi/documents");
+app.use("/spi/documents", documentRoutes); // Fix: Add documentRoutes
 app.use('/api', helpRoutes);  // Use help routes with '/api' prefix
 
 // Initialize CollaborationHandler
@@ -55,6 +57,6 @@ app.use((err, req, res, next) => {
 });
 
 // Start server on port 3000
-app.listen(3000, () => {
+server.listen(3000, () => {
   console.log("Server is running on port 3000!!");
 });
