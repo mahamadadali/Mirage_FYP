@@ -1,11 +1,14 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
+import { Server } from 'socket.io';
 import cors from 'cors';  // Import CORS package
 import userRoutes from './routes/user.route.js';
 import authRoutes from './routes/auth.route.js';
 import helpRoutes from './routes/help.route.js';
 import cookieParser from 'cookie-parser';
+import { initializeCollaboration } from './utils/CollaborationHandler.js'; // Adjust path if necessary
+import documentRoutes from './routes/document.route.js'; 
 
 dotenv.config();
 
@@ -15,6 +18,13 @@ mongoose.connect(process.env.MONGO)
   .catch(err => console.log(err));
 
   const app = express()
+  const server = http.createServer(app);
+  const io = new Server(server, {
+  cors: {
+    origin: '*', // Adjust origin as needed for your frontend
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  },
+});
   app.use(express.json());
 
   app.use(cors());
@@ -22,7 +32,11 @@ mongoose.connect(process.env.MONGO)
 // Routes
 app.use("/api/user", userRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/spi/documents");
 app.use('/api', helpRoutes);  // Use help routes with '/api' prefix
+
+// Initialize CollaborationHandler
+initializeCollaboration(io);
 
 // Test route to check if server is running
 app.get('/', (req, res) => {

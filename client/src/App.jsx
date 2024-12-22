@@ -12,6 +12,9 @@ import MyDocuments from "./pages/MyDocuments";
 import Prompts from "./pages/Prompts";
 import Help from "./pages/Help";
 import GenrePage from "./pages/GenrePage";
+import DocumentEditor from "./pages/DocumentEditor";
+
+
 
 const App = () => {
   return (
@@ -26,6 +29,7 @@ const App = () => {
     <Route path="/myposts" element ={<MyPosts />} />
     <Route path="/mydocuments" element ={<MyDocuments />} />
     <Route path="/prompts" element ={<Prompts />} />
+    <Route path="/documenteditor" element ={<DocumentEditor />} />
     <Route path="/help" element ={<Help />} />
     <Route path = "/explore" element ={<Explore />}/>  
     {/* Dynamic route for each genre page */}
