@@ -4,7 +4,8 @@ import {
   getDocumentById,
   updateDocumentContent,
   deleteDocument,
-} from '../controllers/document.controller.js';
+  fetchDocuments,  // Ensure this is imported correctly
+} from '../controllers/document.controller.js'; // Correct path
 
 const router = express.Router();
 
@@ -29,6 +30,19 @@ router.post('/', async (req, res, next) => {
 router.get('/:id', async (req, res, next) => {
   try {
     await getDocumentById(req, res);
+  } catch (error) {
+    next(error);
+  }
+});
+
+/**
+ * @route   GET /api/documents
+ * @desc    Fetch Documents
+ * @access  Public or Protected (adjust as needed)
+ */
+router.get('/', async (req, res, next) => {
+  try {
+    await fetchDocuments(req, res); // Call the fetchDocuments function
   } catch (error) {
     next(error);
   }

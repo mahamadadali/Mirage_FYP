@@ -34,7 +34,7 @@ app.use(cookieParser());
 // Routes
 app.use("/api/user", userRoutes);
 app.use("/api/auth", authRoutes);
-app.use("/spi/documents", documentRoutes); // Fix: Add documentRoutes
+app.use("/api/documents", documentRoutes); // Fix: Add documentRoutes
 app.use('/api', helpRoutes);  // Use help routes with '/api' prefix
 
 // Initialize CollaborationHandler
