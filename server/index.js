@@ -2,14 +2,14 @@ import express from 'express';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import { Server } from 'socket.io';
-import cors from 'cors';  // Import CORS package
+import cors from 'cors';  
 import userRoutes from './routes/user.route.js';
 import authRoutes from './routes/auth.route.js';
 import helpRoutes from './routes/help.route.js';
 import cookieParser from 'cookie-parser';
-import { initializeCollaboration } from './utils/CollaborationHandler.js'; // Adjust path if necessary
+import { initializeCollaboration } from './utils/CollaborationHandler.js'; 
 import documentRoutes from './routes/document.route.js';
-import http from 'http'; // Import the http module
+import http from 'http'; 
 
 dotenv.config();
 

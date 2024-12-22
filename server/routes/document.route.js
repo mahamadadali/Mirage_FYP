@@ -1,7 +1,8 @@
 import express from 'express';
 import {
   createDocument,
-  getDocumentById,
+  getDocumentByDocId,
+  getDocumentsByOwner,
   updateDocumentContent,
   deleteDocument,
   fetchDocuments,  // Ensure this is imported correctly
@@ -29,7 +30,7 @@ router.post('/', async (req, res, next) => {
  */
 router.get('/:id', async (req, res, next) => {
   try {
-    await getDocumentById(req, res);
+    await getDocumentsByOwner(req, res);
   } catch (error) {
     next(error);
   }
