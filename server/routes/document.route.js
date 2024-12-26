@@ -28,7 +28,7 @@ router.post('/', async (req, res, next) => {
  * @desc    Get a document by ID
  * @access  Public or Protected (adjust as needed)
  */
-router.get('/:id', async (req, res, next) => {
+router.get('/owner/:id', async (req, res, next) => {
   try {
     await getDocumentsByOwner(req, res);
   } catch (error) {
