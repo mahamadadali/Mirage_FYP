@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Sidebar } from 'flowbite-react';
 import { useSelector } from 'react-redux';
-import { HiUser , HiChartPie, HiOutlineUserGroup } from 'react-icons/hi';
-import { Link, useLocation } from 'react-router-dom'; 
+import { HiUser, HiChartPie, HiOutlineUserGroup, HiAnnotation } from 'react-icons/hi';
+import { Link, useLocation } from 'react-router-dom';
 import { FiEdit } from "react-icons/fi";
 import { AiOutlineFileText } from "react-icons/ai";
 import { FaBook, FaBookOpen, FaSearch } from "react-icons/fa";
@@ -10,11 +10,11 @@ import { MdHelpOutline } from "react-icons/md";
 import { BsLightbulb } from "react-icons/bs";
 
 
-const DashSidebar = () => { 
-  const { currentUser }   = useSelector((state) => state.user);
+const DashSidebar = () => {
+  const { currentUser } = useSelector((state) => state.user);
   const location = useLocation();
   const [tab, setTab] = useState('');
- 
+
 
   useEffect(() => {
     const urlParams = new URLSearchParams(location.search);
@@ -26,10 +26,10 @@ const DashSidebar = () => {
   }, [location.search]);
 
   return (
-    <Sidebar style={{ backgroundColor: '#FFCAD4' }} className="w-full p-2"> 
+    <Sidebar style={{ backgroundColor: '#FFCAD4' }} className="w-full p-2">
       <Sidebar.Items >
         <Sidebar.ItemGroup>
-           {currentUser  && (
+          {currentUser.isAdmin && (
             <Link to="/dashboard?tab=dash">
               <Sidebar.Item
                 active={tab === 'dash'}
@@ -41,12 +41,29 @@ const DashSidebar = () => {
               </Sidebar.Item>
             </Link>
           )}
-          {currentUser  && (
-            <div className="my-2"> 
+
+          {currentUser && !currentUser.isAdmin && (
+            <div className="my-2">
+              <Link to="/dashboard?tab=dashboardUser">
+                <Sidebar.Item
+                  active={tab === 'dashboardUser'}
+                  icon={HiChartPie}
+                  as="div"
+                  className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
+                >
+                  Dashboard
+                </Sidebar.Item>
+              </Link>
+            </div>
+
+          )}
+
+          {currentUser && (
+            <div className="my-2">
               <Link to="/dashboard?tab=profile">
                 <Sidebar.Item
                   active={tab === 'profile'}
-                  icon={HiUser }
+                  icon={HiUser}
                   label={currentUser.isAdmin ? 'Admin' : 'User'}
                   as="div"
                   className="flex items-center gap-2 text-black hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
@@ -56,107 +73,119 @@ const DashSidebar = () => {
               </Link>
             </div>
           )}
-          {currentUser  && !currentUser.isAdmin &&  (
-             <div className="my-2"> 
-            <Link to="/dashboard?tab=poems">
-              <Sidebar.Item
-                active={tab === 'poems'}
-                icon={FiEdit}
-                as="div"
-                className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
-              >
-                My Posts
-              </Sidebar.Item>
-            </Link>
+          {currentUser && !currentUser.isAdmin && (
+            <div className="my-2">
+              <Link to="/dashboard?tab=poems">
+                <Sidebar.Item
+                  active={tab === 'poems'}
+                  icon={FiEdit}
+                  as="div"
+                  className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
+                >
+                  My Posts
+                </Sidebar.Item>
+              </Link>
             </div>
 
           )}
-          
-          {currentUser.isAdmin &&  (
-             <div className="my-2"> 
-            <Link to="/dashboard?tab=users">
-              <Sidebar.Item
-                active={tab === 'users'}
-                icon={HiOutlineUserGroup}
-                as="div"
-                className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
-              >
-               All Users
-              </Sidebar.Item>
-            </Link>
+
+          {currentUser.isAdmin && (
+            <div className="my-2">
+              <Link to="/dashboard?tab=users">
+                <Sidebar.Item
+                  active={tab === 'users'}
+                  icon={HiOutlineUserGroup}
+                  as="div"
+                  className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
+                >
+                  All Users
+                </Sidebar.Item>
+              </Link>
             </div>
-            
+
           )}
 
 
-{currentUser.isAdmin &&  (
-             <div className="my-2"> 
-            <Link to="/dashboard?tab=allpoems">
-              <Sidebar.Item
-                active={tab === 'allpoems'}
-                icon={FaBookOpen}
-                as="div"
-                className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
-              >
-                All Poems
-              </Sidebar.Item>
-            </Link>
-            </div>
-            
+          {currentUser.isAdmin && (
+            <>
+              <div className="my-2">
+                <Link to="/dashboard?tab=allpoems">
+                  <Sidebar.Item
+                    active={tab === 'allpoems'}
+                    icon={FaBookOpen}
+                    as="div"
+                    className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
+                  >
+                    All Poems
+                  </Sidebar.Item>
+                </Link>
+
+                <Link to="/dashboard?tab=comments">
+                  <Sidebar.Item
+                    active={tab === 'comments'}
+                    icon={HiAnnotation}
+                    as="div"
+                    className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
+                  >
+                    All Comments
+                  </Sidebar.Item>
+                </Link>
+              </div>
+            </>
           )}
-          
-          
-          {currentUser  && !currentUser.isAdmin &&  (
-            <div className="my-2"> 
-            <Link to="/mydocuments">
-              <Sidebar.Item
-                active={tab === 'mydocuments'}
-                icon={AiOutlineFileText}
-                as="div"
-                className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
-              >
-                My Documents
-              </Sidebar.Item>
-            </Link>
+
+
+          {currentUser && !currentUser.isAdmin && (
+            <div className="my-2">
+              <Link to="/mydocuments">
+                <Sidebar.Item
+                  active={tab === 'mydocuments'}
+                  icon={AiOutlineFileText}
+                  as="div"
+                  className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
+                >
+                  My Documents
+                </Sidebar.Item>
+              </Link>
             </div>
-          )}{currentUser  && !currentUser.isAdmin && (
+          )}{currentUser && !currentUser.isAdmin && (
             <div className="my-2"> {/* Added margin for gap between items */}
-            <Link to="/explore">
-              <Sidebar.Item
-                active={tab === 'explore'}
-                icon={FaSearch}
-                as="div"
-                className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
-              >
-                Explore
-              </Sidebar.Item>
-            </Link>
+              <Link to="/explore">
+                <Sidebar.Item
+                  active={tab === 'explore'}
+                  icon={FaSearch}
+                  as="div"
+                  className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
+                >
+                  Explore
+                </Sidebar.Item>
+              </Link>
             </div>
-          )}{currentUser  && !currentUser.isAdmin && (
+          )}{currentUser && !currentUser.isAdmin && (
             <div className="my-2"> {/* Added margin for gap between items */}
-            <Link to="/prompts">
-              <Sidebar.Item
-                active={tab === 'prompts'}
-                icon={BsLightbulb}
-                as="div"
-                className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
-              >
-                Prompts
-              </Sidebar.Item>
-            </Link>
+              <Link to="/prompts">
+                <Sidebar.Item
+                  active={tab === 'prompts'}
+                  icon={BsLightbulb}
+                  as="div"
+                  className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
+                >
+                  Prompts
+                </Sidebar.Item>
+              </Link>
             </div>
-          )}{currentUser  && (
+          )}{currentUser && (
             <div className="my-2"> {/* Added margin for gap between items */}
-            <Link to="/help">
-              <Sidebar.Item
-                active={tab === 'help'}
-                icon={MdHelpOutline}
-                as="div"
-                className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
-              >
-                Help
-              </Sidebar.Item>
-            </Link>
+              <Link to="/help">
+                <Sidebar.Item
+                  active={tab === 'help'}
+                  icon={MdHelpOutline}
+                  as="div"
+                  className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
+                >
+                  Help
+                </Sidebar.Item>
+              </Link>
             </div>
           )}
         </Sidebar.ItemGroup>

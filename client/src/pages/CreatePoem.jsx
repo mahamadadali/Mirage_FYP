@@ -2,7 +2,7 @@ import { Alert, Button, FileInput, Select, TextInput } from 'flowbite-react'
 import React, { useState } from 'react'
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const CreatePoem = () => {
 
@@ -92,6 +92,22 @@ const CreatePoem = () => {
             {PublishError}
           </Alert>
         )}
+
+                <Link to="/dashboard?tab=poems">
+          <Button 
+            type="button" 
+            style={{ 
+              color: 'white', 
+              backgroundColor: '#F4ACB7', 
+              display: 'flex', 
+              justifyContent: 'center', 
+              alignItems: 'center', 
+              width: '100%' 
+            }}
+          >
+           Back
+          </Button>
+        </Link>
 
       </form>
      

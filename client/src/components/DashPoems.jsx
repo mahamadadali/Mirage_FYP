@@ -4,7 +4,6 @@ import { HiOutlineExclamationCircle } from 'react-icons/hi';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 
-
 const DashPoems = () => {
   const { currentUser } = useSelector((state) => state.user);
   const [userPoems, setUserPoems] = useState([]);
@@ -12,15 +11,11 @@ const DashPoems = () => {
   const [showModal, setShowModal] = useState(false);
   const [PoemIdToDelete, setPoemIdToDelete] = useState("");
 
-  console.log(userPoems);
-
   useEffect(() => {
     const fetchPoems = async () => {
       try {
-        const res = await fetch(`/api/poem/getpoems?userId=${currentUser?._id}`); 
+        const res = await fetch(`/api/poem/getpoems?userId=${currentUser?._id}`);
         const data = await res.json();
-
-        console.log(data.poems.length);
 
         if (res.ok) {
           setUserPoems(data.poems);
@@ -29,7 +24,7 @@ const DashPoems = () => {
           }
         }
       } catch (error) {
-        console.log(error.message)
+        console.log(error.message);
       }
     };
     if (currentUser) {
@@ -41,7 +36,7 @@ const DashPoems = () => {
     const startIndex = userPoems.length;
 
     try {
-      const res = await fetch (`/api/poem/getpoems?userId=${currentUser._id}&startIndex=${startIndex}`);
+      const res = await fetch(`/api/poem/getpoems?userId=${currentUser._id}&startIndex=${startIndex}`);
       const data = await res.json();
 
       if (res.ok) {
@@ -55,14 +50,12 @@ const DashPoems = () => {
     }
   };
 
-  const handleDeletePoem = async (req, res, next) => {
+  const handleDeletePoem = async () => {
     setShowModal(false);
 
-
     try {
-      const res = await fetch(`/api/poem/deletepoem/${PoemIdToDelete}/${currentUser._id}`, 
-        {
-          method: "DELETE",
+      const res = await fetch(`/api/poem/deletepoem/${PoemIdToDelete}/${currentUser._id}`, {
+        method: "DELETE",
       });
 
       const data = await res.json();
@@ -71,7 +64,7 @@ const DashPoems = () => {
         console.log(data.message);
       } else {
         setUserPoems((prev) =>
-        prev.filter((poem) => poem._id !== PoemIdToDelete)
+          prev.filter((poem) => poem._id !== PoemIdToDelete)
         );
       }
     } catch (error) {
@@ -79,14 +72,19 @@ const DashPoems = () => {
     }
   };
 
+  // Function to get the first two lines of the poem content
+  const getPreviewContent = (content) => {
+    const sanitizedContent = content.replace(/<[^>]*>/g, ''); // Remove HTML tags
+    const lines = sanitizedContent.replace(/\r?\n|\r/g, '\n').trim().split('\n'); // Normalize line breaks
+    return lines.slice(0, 2).join('\n'); // Get the first two lines
+  };
+
   return (
     <div className='table-auto overflow-x-scroll md:mx-auto p-5 scrollbar scrollbar-track-slate-100 scrollbar'>
-
       {currentUser && userPoems.length > 0 ? (
         <>
-
           <Table>
-            <Table.Head >
+            <Table.Head>
               <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Date Updated</Table.HeadCell>
               <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Post Title</Table.HeadCell>
               <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Genre</Table.HeadCell>
@@ -97,16 +95,18 @@ const DashPoems = () => {
             </Table.Head>
 
             {userPoems.map((poem) => (
-              <Table.Body className='divide-y'>
-                <Table.Row className='bg-white dark:border-gray-700 '>
+              <Table.Body className='divide-y' key={poem._id}>
+                <Table.Row className='bg-white dark:border-gray-700'>
                   <Table.Cell>
                     {new Date(poem.updatedAt).toLocaleDateString()}
                   </Table.Cell>
 
                   <Table.Cell>
-                    <Link to={`/poem/${poem.slug}`} >
+                    <Link to={`/poem/${poem.slug}`} className="text-lg font-semibold hover:text-blue-500">
                       {poem.title}
                     </Link>
+
+                  
                   </Table.Cell>
 
                   <Table.Cell>
@@ -114,15 +114,15 @@ const DashPoems = () => {
                   </Table.Cell>
 
                   <Table.Cell>
-    <span 
-        onClick={() => { // Changed Onclick to onClick (case-sensitive)
-            setShowModal(true);
-            setPoemIdToDelete(poem._id);
-        }}
-        className='font-medium text-red-500 hover:underline cursor-pointer' >
-        Delete
-    </span>
-</Table.Cell>
+                    <span
+                      onClick={() => {
+                        setShowModal(true);
+                        setPoemIdToDelete(poem._id);
+                      }}
+                      className='font-medium text-red-500 hover:underline cursor-pointer'>
+                      Delete
+                    </span>
+                  </Table.Cell>
 
                   <Table.Cell>
                     <Link to={`/update-poem/${poem._id}`}>
@@ -132,8 +132,6 @@ const DashPoems = () => {
                 </Table.Row>
               </Table.Body>
             ))}
-
-
           </Table>
 
           {showMore && (
@@ -145,8 +143,7 @@ const DashPoems = () => {
         </>
       ) : (<p>You have not created any poems yet</p>)}
 
-
-<Modal
+      <Modal
         show={showModal}
         onClose={() => setShowModal(false)}
         popup
@@ -170,8 +167,6 @@ const DashPoems = () => {
           </div>
         </Modal.Body>
       </Modal>
-
-
     </div>
   );
 };

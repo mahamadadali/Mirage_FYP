@@ -2,7 +2,7 @@ import { Alert, Button, FileInput, Select, TextInput } from 'flowbite-react'
 import React, { useEffect, useState } from 'react'
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 
 const UpdatePoem = () => {
@@ -43,7 +43,9 @@ const UpdatePoem = () => {
 
 
   const handleSubmit = async (e) => {
+  
     e.preventDefault();
+   
     try {
       const res = await fetch(`/api/poem/updatepoem/${formData._id}/${currentUser._id}`, {
         method: 'PUT',
@@ -125,6 +127,22 @@ const UpdatePoem = () => {
             {PublishError}
           </Alert>
         )}
+
+<Link to="/dashboard?tab=poems">
+          <Button 
+            type="button" 
+            style={{ 
+              color: 'white', 
+              backgroundColor: '#F4ACB7', 
+              display: 'flex', 
+              justifyContent: 'center', 
+              alignItems: 'center', 
+              width: '100%' 
+            }}
+          >
+           Back
+          </Button>
+        </Link>
 
       </form>
      

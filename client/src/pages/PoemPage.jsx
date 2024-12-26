@@ -12,9 +12,7 @@ const PoemPage = () => {
     const [poem, setPoem] = useState(null);
 
     console.log('PoemSlug:', poemSlug);  
- //   console.log(poem._id);
-
-    // Fetch poem data
+ 
     useEffect(() => {
         const fetchPoem = async () => {
             try {
@@ -66,7 +64,7 @@ const PoemPage = () => {
                 </h1>
 
                 <Link to={`/search?genres=${poem.genres}`} className="self-center mt-5">
-                    <Button color="gray" pill size="sm" className="hover:bg-gray-300 transition duration-300">
+                    <Button color="gray" pill size="sm" style={{ color: 'white', backgroundColor: '#F4ACB7' }}>
                         {poem && poem.genres}
                     </Button>
                 </Link>
@@ -82,12 +80,27 @@ const PoemPage = () => {
                 </div>
 
                 {/* Upvote button section */}
-                {poem && <UpvoteButton poemId={poem._id} />}  {/* Render UpvoteButton only if poem exists */}
+                {poem && <UpvoteButton poemId={poem._id} />}  
 
                 {/* Comment section */}
                 <div className="mt-10">
                     <CommentSection poemId={poem._id} />
                 </div>
+                <Link to="/dashboard?tab=poems">
+          <Button 
+            type="button" 
+            style={{ 
+              color: 'white', 
+              backgroundColor: '#F4ACB7', 
+              display: 'flex', 
+              justifyContent: 'center', 
+              alignItems: 'center', 
+              width: '100%' 
+            }}
+          >
+           Back
+          </Button>
+        </Link>
             </div>
         </main>
     );
