@@ -136,24 +136,7 @@ const DashProfile = () => {
           disabled={loading}>
            {loading ? "Loading..." : "update" }
           </Button>
-          {currentUser  && !currentUser.isAdmin && ( // Check if the user is logged in and not an admin
-        <Link to="/create-poem">
-          <Button 
-            type="button" 
-            style={{ 
-              color: 'white', 
-              backgroundColor: '#F4ACB7', 
-              display: 'flex', 
-              justifyContent: 'center', 
-              alignItems: 'center', 
-              width: '100%' 
-            }}
-          >
-            Create a Poem
-          </Button>
-        </Link>
-      )}
-
+          
         </div>
       </form>
       <div className="text-[#9D818 9D8189] flex justify-between mt-5 mb-2">

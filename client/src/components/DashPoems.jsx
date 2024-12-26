@@ -1,6 +1,7 @@
 import { Table, Modal, Button } from 'flowbite-react';
 import React, { useEffect, useState } from 'react';
 import { HiOutlineExclamationCircle } from 'react-icons/hi';
+import { MdPadding } from 'react-icons/md';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 
@@ -81,6 +82,28 @@ const DashPoems = () => {
 
   return (
     <div className='table-auto overflow-x-scroll md:mx-auto p-5 scrollbar scrollbar-track-slate-100 scrollbar'>
+      {/*  */}
+      <div>
+      {currentUser  && !currentUser.isAdmin && ( // Check if the user is logged in and not an admin
+              <Link to="/create-poem">
+                <Button 
+                  type="button" 
+                  style={{ 
+                    color: 'white', 
+                    backgroundColor: '#F4ACB7', 
+                    display: 'flex', 
+                    justifyContent: 'center', 
+                    alignItems: 'center', 
+                    width: '100%' 
+                  }}
+                >
+                  Create a Poem
+                </Button>
+              </Link>
+            )}
+          </div>
+          {/*  */}
+          <br />
       {currentUser && userPoems.length > 0 ? (
         <>
           <Table>
