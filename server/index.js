@@ -6,10 +6,14 @@ import cors from 'cors';  // Import CORS package
 import userRoutes from './routes/user.route.js';
 import authRoutes from './routes/auth.route.js';
 import helpRoutes from './routes/help.route.js';
+import poemRoutes from './routes/poem.route.js';
+import upvoteRoutes from './routes/upvote.route.js'; 
+import commentRoutes from './routes/comment.route.js';
 import cookieParser from 'cookie-parser';
 import { initializeCollaboration } from './utils/CollaborationHandler.js'; // Adjust path if necessary
 import documentRoutes from './routes/document.route.js';
 import http from 'http'; // Import the http module
+
 
 dotenv.config();
 
@@ -34,8 +38,11 @@ app.use(cookieParser());
 // Routes
 app.use("/api/user", userRoutes);
 app.use("/api/auth", authRoutes);
-app.use("/api/documents", documentRoutes); // Fix: Add documentRoutes
-app.use('/api', helpRoutes);  // Use help routes with '/api' prefix
+app.use('/api', helpRoutes); 
+app.use("/api/poem", poemRoutes);
+app.use('/api/upvote', upvoteRoutes);
+app.use('/api/comment', commentRoutes);
+
 
 // Initialize CollaborationHandler
 initializeCollaboration(io);
