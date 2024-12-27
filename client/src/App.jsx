@@ -16,6 +16,7 @@ import CreatePoem from "./pages/CreatePoem";
 import UpdatePoem from "./pages/UpdatePoem";
 import PoemPage from "./pages/PoemPage";
 import ScrollToTop from "./components/ScrollToTop";
+import DocumentEditor from "./pages/DocumentEditor"
 
 const App = () => {
   return (
