@@ -32,7 +32,7 @@ const App = () => {
    
     <Route path="/mydocuments" element ={<MyDocuments />} />
     <Route path="/prompts" element ={<Prompts />} />
-    <Route path="/documenteditor" element ={<DocumentEditor />} />
+    {/* <Route path="/documenteditor" element ={<DocumentEditor />} /> */}
     <Route path="/help" element ={<Help />} />
     <Route path = "/explore" element ={<Explore />}/>  
     {/* Dynamic route for each genre page */}

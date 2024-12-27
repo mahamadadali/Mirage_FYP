@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
+import { useSelector } from "react-redux";
 import { useLocation } from 'react-router-dom';
 import DashSidebar from '../components/DashSidebar';
 import DocumentItem from '../components/DocumentItem';
 
 const MyDocuments = () => {
+  const currentUser  = useSelector((state) => state.user.currentUser );
   const location = useLocation();
   const [tab, setTab] = useState('');
   const [documents, setDocuments] = useState([]);
@@ -11,10 +13,17 @@ const MyDocuments = () => {
   const [newDocumentName, setNewDocumentName] = useState(''); // Updated to match the schema field
 
   // Fetch documents dynamically (replace with real API)
-  const fetchDocuments = async () => {
+  const fetchDocumentsByOwner = async () => {
+    // console.log('Current user ID:', currentUser._id);
+    
+    if (!currentUser?._id) {
+      console.error('User ID not found');
+      return;
+    }
     try {
       setIsLoading(true);
-      const response = await fetch('/api/documents');
+      const response = await fetch(`/api/documents/`);
+      // const response = await fetch(`/api/documents/owner/${currentUser._id}`);
       if (!response.ok) {
         throw new Error('Failed to fetch documents');
       }
@@ -39,7 +48,7 @@ const MyDocuments = () => {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ name: newDocumentName, collaborators: [] }), // Use "name" to match schema
+        body: JSON.stringify({ owner: currentUser._id, name: newDocumentName, collaborators: [] }), // Use "name" to match schema
       });
 
       if (!response.ok) {
@@ -63,8 +72,8 @@ const MyDocuments = () => {
     }
 
     // Fetch documents when the component mounts
-    fetchDocuments();
-  }, [location.search]);
+    fetchDocumentsByOwner();
+  }, [location.search, currentUser]);
 
   if (isLoading) {
     return <div>Loading documents...</div>;
