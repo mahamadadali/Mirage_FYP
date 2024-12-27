@@ -1,0 +1,152 @@
+import { errorHandler } from "../utils/error.js";
+import Poem from "../models/poem.model.js";
+
+export const createPoem = async (req, res, next) => {
+    if (!req.user) {
+        return next(errorHandler(403, "You are not authorized to create a poem"));
+    }
+
+
+    if (!req.body.title || !req.body.content) {
+        return next(errorHandler(400, "Title and content are required"));
+    }
+
+    const slug = req.body.title.split(' ').join('-').toLowerCase().replace(/[^a-zA-Z0-9-]/g, '');
+
+    const newPoem = new Poem({
+        ...req.body, 
+        slug,
+        userId: req.user.id,
+    });
+
+    try {
+        const savedPoem = await newPoem.save();
+        res.status(201).json(savedPoem);
+    } catch (error) {
+       next(error); 
+    }
+
+};
+
+
+export const getPoems = async (req, res, next) => {
+
+    try {
+
+        const startIndex = parseInt(req.query.startIndex) ||  0;
+        
+        const limit = parseInt(req.query.limit) || 9;
+
+        const sortDirection = req.query.order === 'asc' ? 1 : -1;
+
+        const poems = await Poem.find({
+            ...(req.query.userId && { userId: req.query.userId}),
+            ...(req.query.genres && { genre: req.query.genres}),
+            ...(req.query.slug && { slug: req.query.slug}),
+            ...(req.query.poemId && { _id: req.query.poemId}),
+            ...(req.query.searchTerm && { 
+                $or: [
+                    { title: {$regex: req.query.searchTerm, $options: 'i'} },
+                    { content: {$regex: req.query.searchTerm, $options: 'i'} },  
+
+                ],
+            }),
+        }).sort({ updatedAt: sortDirection }).skip(startIndex).limit(limit);
+
+        const totalPoems = await Poem.countDocuments();
+
+        const now = new Date();
+
+        const oneMonthAgo = new Date(
+            now.getFullYear(),
+            now.getMonth() -1,
+            now.getDate()
+        );
+
+        const lastMonthPoems = await Poem.find({
+            createdAt: { $gte: oneMonthAgo },
+        })
+
+        res.status(200).json({
+            poems,
+            totalPoems,
+            lastMonthPoems,
+        });
+        
+
+    } catch (error) {
+        next(error);
+        }
+};
+
+
+export const deletePoem = async (req, res, next) => {
+    if (!req.user.isAdmin && req.user.id !== req.params.userId) {
+        return next(errorHandler(403, "You are not Authorized to Delete this Poem"));
+    }
+
+    try {
+        await Poem.findByIdAndDelete(req.params.poemId);
+        res.status(200).json("Post has been Deleted")
+    } catch (error) {
+        next(error);
+    }
+};
+
+
+
+export const updatePoem = async (req, res, next) => {
+    if (!req.user || req.user.id !== req.params.userId) {
+        return next(errorHandler(403, "You are not authorized to update this poem"));
+    }
+
+    try {
+        const updatedPoem = await Poem.findByIdAndUpdate(req.params.poemId, {
+         $set: {
+            title: req.body.title,
+            content: req.body.content,
+            genres: req.body.genres,
+         },   
+        },
+        { new: true}
+    );
+    res.status(200).json(updatedPoem);
+    } catch (error) {
+        next(error);
+    }
+};
+
+
+export const getAllPoemsForAdmin = async (req, res, next) => {
+    if (!req.user.isAdmin) {
+        return next(errorHandler(403, "UnAuthorized"));
+    }
+
+    try {
+        const startIndex = parseInt(req.query.startIndex) || 0;
+        const limit = parseInt(req.query.limit) || 9;
+        const sortDirection = req.query.order === 'asc' ? 1 : -1;
+
+        const poems = await Poem.find()
+            .sort({ updatedAt: sortDirection })
+            .skip(startIndex)
+            .limit(limit);
+
+        const totalPoems = await Poem.countDocuments();
+
+        const now = new Date();
+        const oneMonthAgo = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate());
+
+        const lastMonthPoems = await Poem.countDocuments({
+            createdAt: { $gte: oneMonthAgo },
+        });
+
+        res.status(200).json({
+            poems,
+            totalPoems,
+            lastMonthPoems,
+        });
+    } catch (error) {
+        next(error);
+    }
+};
