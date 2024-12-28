@@ -17,6 +17,7 @@ export const createPoem = async (req, res, next) => {
         ...req.body, 
         slug,
         userId: req.user.id,
+        collaboratorId: null,
     });
 
     try {
@@ -44,6 +45,7 @@ export const getPoems = async (req, res, next) => {
             ...(req.query.genres && { genre: req.query.genres}),
             ...(req.query.slug && { slug: req.query.slug}),
             ...(req.query.poemId && { _id: req.query.poemId}),
+            ...(req.query.collaboratorId && { collaboratorId: req.query.collaboratorId}),
             ...(req.query.searchTerm && { 
                 $or: [
                     { title: {$regex: req.query.searchTerm, $options: 'i'} },

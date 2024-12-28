@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import DashSidebar from '../components/DashSidebar';
 import DashProfile from '../components/DashProfile';
 import DashPoems from '../components/DashPoems';
+import DashDocuments from '../components/DashDocuments';
 import DashUsers from '../components/DashUsers';
 import DashPoemsAdmin from '../components/DashPoemsAdmin';
 import DashComments from '../components/DashComments';
@@ -36,6 +37,8 @@ const Dashboard = () => {
         
 
         {tab === 'poems' && <DashPoems />}
+
+        {tab === 'documents' && <DashDocuments />}
 
         {tab === 'users' && <DashUsers />}
 

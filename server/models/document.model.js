@@ -1,43 +1,46 @@
 import mongoose from 'mongoose';
 
-const docSchema = new mongoose.Schema(
-  {
-    name: {
-      type: String,
-      required: [true, 'Document name is required'],
-      trim: true,
-    },
-    owner: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'User',
-      required: [true, 'Document owner is required'],
-    },
-    collaborators: [
-      {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'User',
-      },
-    ],
-    content: {
-      type: Array,
-      default: [
-        {
-          type: 'paragraph',
-          children: [
-            { text: 'This is a simple rich text editor! Much better than a ' },
-            { text: '<textarea>', code: true },
-            { text: '!' },
-          ],
+const documentSchema = new mongoose.Schema(
+    {
+        userId: {
+            type:String,
+            required: true,
         },
-      ],
-      required: true,
-    },
-  },
-  {
-    timestamps: true,
-  }
+        content: {
+            type: String,
+            required: true,
+        },
+
+        prompt: {
+            type: String,
+            required: true,
+        },
+
+        collaboratorId: {
+            type:String,
+            // required: true,
+        },
+
+        title: {
+            type: String,
+            required: true,
+        },
+
+        genres: {
+            type: String,
+            default: 'uncategorized',
+
+        },
+        slug: {
+            type: String,
+            required: true,
+            unique: true,
+        },
+
+    }, { timestamps: true }
+
 );
 
-const DocModel = mongoose.model('Document', docSchema);
+const Document = mongoose.model('Document', documentSchema);
 
-export default DocModel;
+export default Document;

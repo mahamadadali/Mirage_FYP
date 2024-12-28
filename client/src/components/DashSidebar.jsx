@@ -137,7 +137,7 @@ const DashSidebar = () => {
 
           {currentUser && !currentUser.isAdmin && (
             <div className="my-2">
-              <Link to="/mydocuments">
+              <Link to="/dashboard?tab=documents">
                 <Sidebar.Item
                   active={tab === 'mydocuments'}
                   icon={AiOutlineFileText}

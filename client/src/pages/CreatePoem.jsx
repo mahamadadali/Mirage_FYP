@@ -14,7 +14,7 @@ const CreatePoem = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    try {
+    try { 
       const res = await fetch('/api/poem/create', {
         method: 'POST',
         headers: {
@@ -40,13 +40,43 @@ const CreatePoem = () => {
     }
   };
 
+  const handleDraft = async (e) => {
+    e.preventDefault();
+    try {
+      const token = localStorage.getItem('authToken');
+      const res = await fetch('http://localhost:3000/api/document/createdoc', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`, // Include the token
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json ();
+
+      if(!res.ok) {
+        setPublishError(data.message);
+        return;
+      }
+
+      if(res.ok) {
+        setPublishError(null);
+        navigate(`/document/${data.slug}`);
+      }
+
+    } catch (error) {
+      setPublishError('Something went wrong');
+    }
+  };
+
   return (
     <div className='p-3 max-w-3xl mx-auto min-h-screen'>
       <h1 className="text-center text-3xl my-7 font-bold" style={{ color: '#9D8189' }}> 
         Create your Poem 
         </h1>
 
-      <form className="flex flex-col gap-4" onSubmit={handleSubmit}>  
+      <form className="flex flex-col gap-4" >  
 
         <div className="flex flex-col gap-4 sm:flex-row justify-between">
           <TextInput 
@@ -61,7 +91,7 @@ const CreatePoem = () => {
           <Select
           onChange={(e) => setFormData({...formData, genres: e.target.value})}
           >
-            <option value="uncategorized">Select a Genre</option>
+            <option value="" disabled selected>Select a Genre</option>
             <option value="classic">Classic</option>
             <option value="Nature">Nature</option>
             <option value="Inspirational">Inspirational</option>
@@ -74,6 +104,15 @@ const CreatePoem = () => {
           </Select>
         </div> 
 
+        <TextInput 
+          type="text"
+          placeholder="Prompt/Inspiration"
+          required
+          id="prompt"
+          className="flex-1"
+          onChange={(e) => setFormData({...formData, prompt: e.target.value})}
+          />
+
         <ReactQuill 
         theme="snow"
         className="h-72 mb-12"
@@ -83,7 +122,13 @@ const CreatePoem = () => {
         }}
         />
 
-        <Button type= "submit" style={{ color: 'white', backgroundColor: '#F4ACB7' }}>
+      <Button type= "button" style={{ color: 'white', backgroundColor: '#F4ACB7' }} onClick={handleDraft}>
+          Draft
+        </Button>
+        <Link to="/dashboard?tab=documents">
+        </Link>
+
+        <Button type= "submit" style={{ color: 'white', backgroundColor: '#F4ACB7' }} onClick={handleSubmit}>
           Publish
         </Button>
 
@@ -92,7 +137,6 @@ const CreatePoem = () => {
             {PublishError}
           </Alert>
         )}
-
                 <Link to="/dashboard?tab=poems">
           <Button 
             type="button" 
