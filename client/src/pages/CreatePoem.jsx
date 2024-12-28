@@ -43,12 +43,10 @@ const CreatePoem = () => {
   const handleDraft = async (e) => {
     e.preventDefault();
     try {
-      const token = localStorage.getItem('authToken');
       const res = await fetch('http://localhost:3000/api/document/createdoc', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`, // Include the token
         },
         body: JSON.stringify(formData),
       });
