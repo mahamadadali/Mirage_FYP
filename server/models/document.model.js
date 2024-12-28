@@ -7,7 +7,8 @@ const documentSchema = new mongoose.Schema(
             required: true,
         },
         content: {
-            type: String,
+            // type: String,
+            type: Object,
             required: true,
         },
 
