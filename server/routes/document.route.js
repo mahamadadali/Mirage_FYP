@@ -7,7 +7,7 @@ import { createDocument, deleteDocument, getAllDocumentsForAdmin, getDocuments, 
 const router = express.Router(); 
 
 
-router.post('/createdoc', verifyUser , createDocument);
+router.post('/create', verifyUser , createDocument);
 router.get('/getdocuments', getDocuments); 
 router.delete('/deletedocument/:documentId/:userId', verifyUser, deleteDocument);
 router.put('/updatedocument/:documentId/:userId', verifyUser, updateDocument);

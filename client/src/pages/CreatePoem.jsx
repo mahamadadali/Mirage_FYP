@@ -43,7 +43,7 @@ const CreatePoem = () => {
   const handleDraft = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch('http://localhost:3000/api/document/createdoc', {
+      const res = await fetch('api/document/create', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
