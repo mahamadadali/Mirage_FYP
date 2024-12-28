@@ -53,7 +53,7 @@ const DashPoemsAdmin = () => {
     const handleDeletePoem = async () => {
         try {
             
-            const userId = currentUser .id; // Replace with the actual way to access the user ID
+            const userId = currentUser .id; 
     
             const res = await fetch(`/api/poem/deletepoem/${poemIdToDelete}/${userId}`, {
                 method: "DELETE",

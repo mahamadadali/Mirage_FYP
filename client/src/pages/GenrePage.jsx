@@ -35,7 +35,7 @@ const GenrePage = () => {
       </div>
 
       {/* Genre Title and Description */}
-      <h1 className="text-4xl font-bold text-center capitalize">
+      <h1 className="text-4xl font-bold text-center capitalize" style={{ color: '#9D8189' }}>
         {genreName} Poetry
       </h1>
       <p className="text-lg text-center mt-4">

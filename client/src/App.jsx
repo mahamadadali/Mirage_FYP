@@ -8,7 +8,7 @@ import Header from "./components/Header";
 import FooterCom from "./components/Footer";
 import Explore from "./pages/Explore";
 
-// import MyDocuments from "./pages/MyDocuments";
+// import
 import Prompts from "./pages/Prompts";
 import Help from "./pages/Help";
 import GenrePage from "./pages/GenrePage";
@@ -34,7 +34,6 @@ const App = () => {
    
     {/* <Route path="/mydocuments" element ={<MyDocuments />} /> */}
     <Route path="/prompts" element ={<Prompts />} />
-    {/* <Route path="/documenteditor" element ={<DocumentEditor />} /> */}
     <Route path="/help" element ={<Help />} />
     <Route path = "/explore" element ={<Explore />}/>  
     {/* Dynamic route for each genre page */}

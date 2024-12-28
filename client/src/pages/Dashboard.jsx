@@ -9,6 +9,8 @@ import DashPoemsAdmin from '../components/DashPoemsAdmin';
 import DashComments from '../components/DashComments';
 import DashboardComp from '../components/DashboardComp';
 import DashboardUserComp from '../components/DashboardUserComp';
+import DashHelp from '../components/DashHelp';
+import DashHelpAdmin from '../components/DashHelpAdmin';
 
 const Dashboard = () => {
   const location = useLocation();
@@ -41,6 +43,10 @@ const Dashboard = () => {
         {tab === 'documents' && <DashDocuments />}
 
         {tab === 'users' && <DashUsers />}
+
+        {tab === 'help' && <DashHelp />}
+
+        {tab === 'allhelp' && <DashHelpAdmin />}
 
         {tab === 'allpoems' && <DashPoemsAdmin/>}
 

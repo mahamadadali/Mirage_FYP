@@ -24,11 +24,23 @@ export const submitComplaint = async (req, res, next) => {
   }
 };
 
+// Fetch currentuser complaints
 export const getUserComplaints = async (req, res, next) => {
   const { username } = req.user;
 
   try {
     const complaints = await Help.find({ username });
+    res.status(200).json({ complaints });
+  } catch (error) {
+    console.error(error);
+    next(error);
+  }
+};
+
+// Fetch all complaints
+export const getAllComplaints = async (req, res, next) => {
+  try {
+    const complaints = await Help.find(); 
     res.status(200).json({ complaints });
   } catch (error) {
     console.error(error);

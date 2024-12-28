@@ -1,5 +1,39 @@
 import express from 'express';
 import HelpRequest from '../models/help.model.js';  // Import the HelpRequest model
+import cors from 'cors';
+import { verifyUser  } from '../utils/verifyUser.js';;
+
+const app = express();
+
+// Middleware to parse JSON bodies
+app.use(express.json());
+
+// Configure CORS
+const corsOptions = {
+  origin: 'http://localhost:5173',  // Allow requests from the frontend
+  credentials: true,  // Allow cookies to be sent along with the request
+};
+
+app.use(cors(corsOptions));  // Apply CORS middleware
+
+// JWT Authentication Middleware to get the user from the token
+const authenticateJWT = (req, res, next) => {
+  const token = req.cookies.token;  // Assume token is stored in cookies
+
+  if (!token) {
+    return res.status(401).json({ success: false, message: 'Access denied. No token provided.' });
+  }
+
+  jwt.verify(token, process.env.JWT_SECRET, (err, user) => { // Use your JWT secret here
+    if (err) {
+      return res.status(403).json({ success: false, message: 'Invalid token.' });
+    }
+    req.user = user;  // Attach the user to the request object
+    next();  // Proceed to the next middleware/route handler
+  });
+};
+
+// Create a router
 const router = express.Router();
 
 // POST route to handle help requests
@@ -26,6 +60,26 @@ router.post('/help/send-request', async (req, res) => {
   } catch (error) {
     console.error(error);
     return res.status(500).json({ success: false, message: 'Failed to send help request.' });
+  }
+});
+
+// GET route to fetch complaints of the currently logged-in user
+router.get('/help/user-complaints', verifyUser, async (req, res) => {
+  const { username } = req.user;  // Get the username of the currently logged-in user
+
+  try {
+    // Fetch all complaints from the database for this user
+    const complaints = await HelpRequest.find({ username });
+
+    if (!complaints || complaints.length === 0) {
+      return res.status(404).json({ success: false, message: 'No complaints found.' });
+    }
+
+    // Send the complaints as a response
+    res.status(200).json({ success: true, complaints });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ success: false, message: 'Failed to fetch complaints.' });
   }
 });
 
