@@ -1,5 +1,5 @@
 import { Alert, Button, Select, TextInput } from 'flowbite-react';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import ReactQuill from 'react-quill';
 import { io } from 'socket.io-client';
 import 'react-quill/dist/quill.snow.css';
@@ -14,16 +14,17 @@ const UpdateDocument = () => {
   });
   const [publishError, setPublishError] = useState(null);
   const [socket, setSocket] = useState(null);
+  const quillRef = useRef(null); // Reference to ReactQuill
   const { currentUser } = useSelector((state) => state.user);
   const navigate = useNavigate();
   const { documentId } = useParams();
 
   useEffect(() => {
-    const s = io("http://localhost:3000");  // Connect to your backend socket server
+    const s = io("http://localhost:3000"); // Connect to the backend socket server
     setSocket(s);
 
     return () => {
-      s.disconnect();  // Clean up socket connection on unmount
+      s.disconnect(); // Clean up socket connection on unmount
     };
   }, []);
 
@@ -32,14 +33,12 @@ const UpdateDocument = () => {
       try {
         const res = await fetch(`/api/document/getdocuments?documentId=${documentId}`);
         const data = await res.json();
-  
-        // console.log("API Response:", data); // Debugging: Log full API response
-  
+
         if (!res.ok) {
           setPublishError(data.message);
           return;
         }
-  
+
         if (data.documents && data.documents.length > 0) {
           const document = data.documents[0];
           setFormData({
@@ -47,11 +46,6 @@ const UpdateDocument = () => {
             genres: document.genres || "uncategorized",
             content: document.content || "",
           });
-          // console.log("Updated formData:", {
-          //   title: document.title,
-          //   genres: document.genres,
-          //   content: document.content,
-          // }); // Debugging: Log filtered formData
         } else {
           setPublishError("Document not found.");
         }
@@ -60,59 +54,51 @@ const UpdateDocument = () => {
         setPublishError("Failed to fetch document data.");
       }
     };
-  
+
     fetchDocument();
   }, [documentId]);
-  
-  // Handle real-time document updates from other users
-  useEffect(() => {
-    if (socket == null || formData.content == null) return;
 
+  // Handle real-time updates
+  useEffect(() => {
+    if (socket == null || quillRef.current == null) return;
+
+    const editor = quillRef.current.getEditor(); // Get the Quill editor instance
+
+    // Load the initial document content
     socket.on("load-document", (documentContent) => {
-      setFormData((prev) => ({
-        ...prev,
-        content: documentContent,
-      }));
+      editor.setContents(editor.clipboard.convert(documentContent)); // Update editor content
     });
 
+    // Emit an event to join the document room
     socket.emit("get-document", documentId);
 
-    // Listen for content changes and update the formData
-    const handleReceiveChanges = (delta) => {
-      console.log("Sending recieve change:", delta); 
-      setFormData((prev) => ({
-        ...prev,
-        content: prev.content + delta,
-      }));
+    // Listen for changes from other clients
+    socket.on("receive-changes", (delta) => {
+      editor.updateContents(delta); // Apply the received changes
+    });
+
+    // Emit changes when the content is updated locally
+    const handleEditorChange = (delta, oldDelta, source) => {
+      if (source !== "user") return; // Only emit changes made by the user
+      socket.emit("send-changes", delta);
     };
-    
-    socket.on("receive-changes", handleReceiveChanges);
+
+    editor.on("text-change", handleEditorChange);
 
     return () => {
-      socket.off("receive-changes", handleReceiveChanges);
+      editor.off("text-change", handleEditorChange);
+      socket.off("receive-changes");
     };
   }, [socket, documentId]);
-
-  // Emit changes when user edits content
-  const handleChange = (value) => {
-    setFormData((prev) => ({
-      ...prev,
-      content: value,
-    }));
-    if (socket) {
-      console.log("Sending content change:", value); 
-      socket.emit("send-changes", value);  // Send changes to other users
-    }
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
-      const res = await fetch(`/api/document/updatedocument/${formData._id}/${currentUser._id}`, {
-        method: 'PUT',
+      const res = await fetch(`/api/document/updatedocument/${documentId}/${currentUser._id}`, {
+        method: "PUT",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(formData),
       });
@@ -132,7 +118,7 @@ const UpdateDocument = () => {
 
   return (
     <div className="p-3 max-w-3xl mx-auto min-h-screen">
-      <h1 className="text-center text-3xl my-7 font-bold" style={{ color: '#9D8189' }}>
+      <h1 className="text-center text-3xl my-7 font-bold" style={{ color: "#9D8189" }}>
         Update your Document
       </h1>
 
@@ -164,28 +150,15 @@ const UpdateDocument = () => {
           </Select>
         </div>
 
-        {/* <ReactQuill
-          theme="snow"
-          className="h-72 mb-12"
-          required
-          
-          onChange={(value) => setFormData({ ...formData, content: value })}
-          value={formData.content}
-        /> */}
-
         <ReactQuill
           theme="snow"
           className="h-72 mb-12"
-          required
-          onChange={(value) => {
-            console.log("Content updated:", value); // Debugging: Log ReactQuill value
-            setFormData((prev) => ({ ...prev, content: value }));
-          }}
+          ref={quillRef} // Attach the ref to ReactQuill
           value={formData.content || ""}
+          onChange={(value) => setFormData((prev) => ({ ...prev, content: value }))}
         />
 
-
-        <Button type="submit" style={{ color: 'white', backgroundColor: '#F4ACB7' }}>
+        <Button type="submit" style={{ color: "white", backgroundColor: "#F4ACB7" }}>
           Update Document
         </Button>
 
@@ -199,12 +172,12 @@ const UpdateDocument = () => {
           <Button
             type="button"
             style={{
-              color: 'white',
-              backgroundColor: '#F4ACB7',
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              width: '100%',
+              color: "white",
+              backgroundColor: "#F4ACB7",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              width: "100%",
             }}
           >
             Back
@@ -216,6 +189,3 @@ const UpdateDocument = () => {
 };
 
 export default UpdateDocument;
-
-
-
