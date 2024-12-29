@@ -2,12 +2,12 @@ import Notification from '../models/notification.model.js'; // Import the Notifi
 
 // Controller to create a new notification
 export const createNotification = async (req, res) => {
-    const { reciever, sender, doc, notification, message } = req.body;
-    console.log("reqbody"+ req.body);
+    const { receiver, sender, doc, notification, message } = req.body;
+
     try {
         // Create a new notification document
         const newNotification = new Notification({
-            reciever,
+            receiver,
             sender,
             doc,
             notification,
