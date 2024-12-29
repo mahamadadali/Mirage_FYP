@@ -7,7 +7,7 @@ const router = express.Router();
 
 
 router.post('/create', verifyUser , createDocument);
-router.get('/getdocuments', getDocuments); 
+router.get('/getdocuments', verifyUser, getDocuments); 
 router.delete('/deletedocument/:documentId/:userId', verifyUser, deleteDocument);
 router.put('/updatedocument/:documentId/:userId', verifyUser, updateDocument);
 router.get('/admin/getdocuments', verifyUser , getAllDocumentsForAdmin);

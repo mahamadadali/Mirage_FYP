@@ -5,6 +5,8 @@ import { io } from 'socket.io-client';
 import 'react-quill/dist/quill.snow.css';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
+import { Modal } from "flowbite-react";
+
 
 const UpdateDocument = () => {
   const [formData, setFormData] = useState({
@@ -17,7 +19,9 @@ const UpdateDocument = () => {
   const quillRef = useRef(null); // Reference to ReactQuill
   const { currentUser } = useSelector((state) => state.user);
   const navigate = useNavigate();
-  const { documentId } = useParams();
+  const { document, documentId } = useParams();
+  const [showCollaboratorModal, setShowCollaboratorModal] = useState(false); // Modal state
+  // const [setReceiver, receiver] = useState("");
 
   useEffect(() => {
     const s = io("http://localhost:3000"); // Connect to the backend socket server
@@ -33,7 +37,8 @@ const UpdateDocument = () => {
       try {
         const res = await fetch(`/api/document/getdocuments?documentId=${documentId}`);
         const data = await res.json();
-
+        console.log("data: "+JSON.stringify(data));
+        console.log("usr: "+JSON.stringify(currentUser));
         if (!res.ok) {
           setPublishError(data.message);
           return;
@@ -41,6 +46,17 @@ const UpdateDocument = () => {
 
         if (data.documents && data.documents.length > 0) {
           const document = data.documents[0];
+          // setReceiver(document.userId); 
+          // Check if the current user is the owner or collaborator
+          if (
+            document.userId !== currentUser._id &&
+            !document.collaboratorId.includes(currentUser._id)
+          ) {
+            setShowCollaboratorModal(true); // Show modal if not authorized
+            return;
+          }
+  
+
           setFormData({
             title: document.title || "",
             genres: document.genres || "uncategorized",
@@ -79,6 +95,7 @@ const UpdateDocument = () => {
 
     // Emit changes when the content is updated locally
     const handleEditorChange = (delta, oldDelta, source) => {
+      console.log("source msg "+source);
       if (source !== "user") return; // Only emit changes made by the user
       socket.emit("send-changes", delta);
     };
@@ -115,6 +132,41 @@ const UpdateDocument = () => {
       setPublishError("Something went wrong");
     }
   };
+
+  const handleSendRequest = async () => {
+    try {
+      // Construct notification data
+      const notificationData = {
+        sender: currentUser._id,
+        receiver: "676f0cf873a060877cddf21f", // Assuming document.userId is the owner's ID
+        doc: documentId,
+        notification: "Access Request",
+        message: "A user has requested access to edit this document.",
+      };
+      console.log("receiver: "+JSON.stringify(notificationData));
+      // Make a POST request to the backend to create a new notification
+      const res = await fetch("/api/notifications/createNotification", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(notificationData),
+      });
+  
+      const data = await res.json();
+  
+      if (!res.ok) {
+        console.log("res: "+JSON.stringify(res));
+        throw new Error(data.message || "Failed to send request");
+      }
+  
+      alert("Request to access this document has been sent.");
+    } catch (error) {
+      console.error("Error sending access request:", error);
+      alert("Failed to send the request.");
+    }
+  };
+    
 
   return (
     <div className="p-3 max-w-3xl mx-auto min-h-screen">
@@ -184,6 +236,47 @@ const UpdateDocument = () => {
           </Button>
         </Link>
       </form>
+
+       {/* Collaborator Modal */}
+{/* Collaborator Modal */}
+<Modal show={showCollaboratorModal} onClose={() => navigate("/dashboard?tab=documents")}>
+  <Modal.Header>
+    Access Denied
+  </Modal.Header>
+  <Modal.Body>
+    <div className="text-center">
+      <p>You are not authorized to access or edit this document. Only collaborators can modify it.</p>
+    </div>
+  </Modal.Body>
+  <Modal.Footer style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
+    {/* Back to Dashboard Button with inline CSS */}
+    <Button
+      onClick={() => navigate("/dashboard?tab=documents")}
+      style={{
+        backgroundColor: '#007bff', // Blue background
+        color: '#fff', // White text
+        border: '1px solid #007bff', // Blue border
+        padding: '10px 20px', // Padding for better button size
+      }}
+    >
+      Back to Dashboard
+    </Button>
+    
+    {/* Send Request Button with inline CSS */}
+    <Button
+    variant="primary"
+    onClick={handleSendRequest}
+    style={{
+      backgroundColor: '#28a745', // Green background
+      color: '#fff', // White text
+      border: '1px solid #28a745', // Green border
+      padding: '10px 20px', // Padding for better button size
+    }}
+  >
+    Send Request
+  </Button>
+  </Modal.Footer>
+</Modal>
     </div>
   );
 };

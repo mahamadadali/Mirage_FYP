@@ -12,6 +12,7 @@ import upvoteRoutes from './routes/upvote.route.js';
 import commentRoutes from './routes/comment.route.js';
 import cookieParser from 'cookie-parser';
 import Document from './models/document.model.js';
+import notificationRoutes from './routes/notification.route.js';
 import http from 'http';
 
 dotenv.config();
@@ -87,6 +88,7 @@ app.use("/api/user", userRoutes);
 app.use("/api/auth", authRoutes);
 app.use('/api', helpRoutes);
 app.use("/api/poem", poemRoutes);
+app.use("/api/notifications", notificationRoutes);
 app.use("/api/document", documentRoutes);
 app.use('/api/upvote', upvoteRoutes);
 app.use('/api/comment', commentRoutes);
