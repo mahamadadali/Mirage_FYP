@@ -17,8 +17,7 @@ const documentSchema = new mongoose.Schema(
         },
 
         collaboratorId: {
-            type:String,
-            // required: true,
+            type: [String],
         },
 
         title: {
