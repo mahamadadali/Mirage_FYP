@@ -1,157 +1,157 @@
-// import { errorHandler } from "../utils/error.js";
-// import Document from "../models/document.model.js";
+import { errorHandler } from "../utils/error.js";
+import Document from "../models/document.model.js";
 
-// export const createDocument = async (req, res, next) => {
-//     if (!req.user) {
-//         return next(errorHandler(403, "You are not authorized to create a document"));
-//     }
-
-
-//     if (!req.body.title || !req.body.content) {
-//         return next(errorHandler(400, "Title and content are required"));
-//     }
-
-//     const slug = req.body.title.split(' ').join('-').toLowerCase().replace(/[^a-zA-Z0-9-]/g, '');
-
-//     const newDocument = new Document({
-//         ...req.body, 
-//         slug,
-//         userId: req.user.id,
-//         collaboratorId: null,
-//     });
-
-//     try {
-//         const savedDocument = await newDocument.save();
-//         res.status(201).json(savedDocument);
-//     } catch (error) {
-//        next(error); 
-//     }
-
-// };
+export const createDocument = async (req, res, next) => {
+    if (!req.user) {
+        return next(errorHandler(403, "You are not authorized to create a document"));
+    }
 
 
-// export const getDocuments = async (req, res, next) => {
+    if (!req.body.title || !req.body.content) {
+        return next(errorHandler(400, "Title and content are required"));
+    }
 
-//     try {
+    const slug = req.body.title.split(' ').join('-').toLowerCase().replace(/[^a-zA-Z0-9-]/g, '');
+    const collaboratorId = req.body.collaboratorId || null;
+    const newDocument = new Document({
+        ...req.body, 
+        slug,
+        userId: req.user.id,
+        collaboratorId: collaboratorId || null,
+    });
 
-//         const startIndex = parseInt(req.query.startIndex) ||  0;
+    try {
+        const savedDocument = await newDocument.save();
+        res.status(201).json(savedDocument);
+    } catch (error) {
+       next(error); 
+    }
+
+};
+
+
+export const getDocuments = async (req, res, next) => {
+
+    try {
+
+        const startIndex = parseInt(req.query.startIndex) ||  0;
         
-//         const limit = parseInt(req.query.limit) || 9;
+        const limit = parseInt(req.query.limit) || 9;
 
-//         const sortDirection = req.query.order === 'asc' ? 1 : -1;
+        const sortDirection = req.query.order === 'asc' ? 1 : -1;
 
-//         const documents = await Document.find({
-//             ...(req.query.userId && { userId: req.query.userId}),
-//             ...(req.query.genres && { genre: req.query.genres}),
-//             ...(req.query.slug && { slug: req.query.slug}),
-//             ...(req.query.documentId && { _id: req.query.documentId}),
-//             ...(req.query.collaboratorId && { collaboratorId: req.query.collaboratorId}),
-//             ...(req.query.searchTerm && { 
-//                 $or: [
-//                     { title: {$regex: req.query.searchTerm, $options: 'i'} },
-//                     { content: {$regex: req.query.searchTerm, $options: 'i'} },  
+        const documents = await Document.find({
+            ...(req.query.userId && { userId: req.query.userId}),
+            ...(req.query.genres && { genre: req.query.genres}),
+            ...(req.query.slug && { slug: req.query.slug}),
+            ...(req.query.documentId && { _id: req.query.documentId}),
+            ...(req.query.collaboratorId && { collaboratorId: req.query.collaboratorId}),
+            ...(req.query.searchTerm && { 
+                $or: [
+                    { title: {$regex: req.query.searchTerm, $options: 'i'} },
+                    { content: {$regex: req.query.searchTerm, $options: 'i'} },  
 
-//                 ],
-//             }),
-//         }).sort({ updatedAt: sortDirection }).skip(startIndex).limit(limit);
+                ],
+            }),
+        }).sort({ updatedAt: sortDirection }).skip(startIndex).limit(limit);
 
-//         const totalDocuments = await Document.countDocuments();
+        const totalDocuments = await Document.countDocuments();
 
-//         const now = new Date();
+        const now = new Date();
 
-//         const oneMonthAgo = new Date(
-//             now.getFullYear(),
-//             now.getMonth() -1,
-//             now.getDate()
-//         );
+        const oneMonthAgo = new Date(
+            now.getFullYear(),
+            now.getMonth() -1,
+            now.getDate()
+        );
 
-//         const lastMonthDocuments = await Document.find({
-//             createdAt: { $gte: oneMonthAgo },
-//         })
+        const lastMonthDocuments = await Document.find({
+            createdAt: { $gte: oneMonthAgo },
+        })
 
-//         res.status(200).json({
-//             documents,
-//             totalDocuments,
-//             lastMonthDocuments,
-//         });
+        res.status(200).json({
+            documents,
+            totalDocuments,
+            lastMonthDocuments,
+        });
         
 
-//     } catch (error) {
-//         next(error);
-//         }
-// };
+    } catch (error) {
+        next(error);
+        }
+};
 
 
-// export const deleteDocument = async (req, res, next) => {
-//     if (!req.user.isAdmin && req.user.id !== req.params.userId) {
-//         return next(errorHandler(403, "You are not Authorized to Delete this Document"));
-//     }
+export const deleteDocument = async (req, res, next) => {
+    if (!req.user.isAdmin && req.user.id !== req.params.userId) {
+        return next(errorHandler(403, "You are not Authorized to Delete this Document"));
+    }
 
-//     try {
-//         await Document.findByIdAndDelete(req.params.documentId);
-//         res.status(200).json("Post has been Deleted")
-//     } catch (error) {
-//         next(error);
-//     }
-// };
-
-
-
-// export const updateDocument = async (req, res, next) => {
-//     if (!req.user || req.user.id !== req.params.userId) {
-//         return next(errorHandler(403, "You are not authorized to update this document"));
-//     }
-
-//     try {
-//         const updatedDocument = await Document.findByIdAndUpdate(req.params.documentId, {
-//          $set: {
-//             title: req.body.title,
-//             content: req.body.content,
-//             genres: req.body.genres,
-//          },   
-//         },
-//         { new: true}
-//     );
-//     res.status(200).json(updatedDocument);
-//     } catch (error) {
-//         next(error);
-//     }
-// };
+    try {
+        await Document.findByIdAndDelete(req.params.documentId);
+        res.status(200).json("Post has been Deleted")
+    } catch (error) {
+        next(error);
+    }
+};
 
 
-// export const getAllDocumentsForAdmin = async (req, res, next) => {
-//     if (!req.user.isAdmin) {
-//         return next(errorHandler(403, "UnAuthorized"));
-//     }
 
-//     try {
-//         const startIndex = parseInt(req.query.startIndex) || 0;
-//         const limit = parseInt(req.query.limit) || 9;
-//         const sortDirection = req.query.order === 'asc' ? 1 : -1;
+export const updateDocument = async (req, res, next) => {
+    if (!req.user || req.user.id !== req.params.userId) {
+        return next(errorHandler(403, "You are not authorized to update this document"));
+    }
 
-//         const documents = await Document.find()
-//             .sort({ updatedAt: sortDirection })
-//             .skip(startIndex)
-//             .limit(limit);
+    try {
+        const updatedDocument = await Document.findByIdAndUpdate(req.params.documentId, {
+         $set: {
+            title: req.body.title,
+            content: req.body.content,
+            genres: req.body.genres,
+         },   
+        },
+        { new: true}
+    );
+    res.status(200).json(updatedDocument);
+    } catch (error) {
+        next(error);
+    }
+};
 
-//         const totalDocuments = await Document.countDocuments();
 
-//         const now = new Date();
-//         const oneMonthAgo = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate());
+export const getAllDocumentsForAdmin = async (req, res, next) => {
+    if (!req.user.isAdmin) {
+        return next(errorHandler(403, "UnAuthorized"));
+    }
 
-//         const lastMonthDocuments = await Document.countDocuments({
-//             createdAt: { $gte: oneMonthAgo },
-//         });
+    try {
+        const startIndex = parseInt(req.query.startIndex) || 0;
+        const limit = parseInt(req.query.limit) || 9;
+        const sortDirection = req.query.order === 'asc' ? 1 : -1;
 
-//         res.status(200).json({
-//             documents,
-//             totalDocuments,
-//             lastMonthDocuments,
-//         });
-//     } catch (error) {
-//         next(error);
-//     }
-// };
+        const documents = await Document.find()
+            .sort({ updatedAt: sortDirection })
+            .skip(startIndex)
+            .limit(limit);
+
+        const totalDocuments = await Document.countDocuments();
+
+        const now = new Date();
+        const oneMonthAgo = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate());
+
+        const lastMonthDocuments = await Document.countDocuments({
+            createdAt: { $gte: oneMonthAgo },
+        });
+
+        res.status(200).json({
+            documents,
+            totalDocuments,
+            lastMonthDocuments,
+        });
+    } catch (error) {
+        next(error);
+    }
+};
 
 
 
@@ -301,147 +301,147 @@
 // //   }
 // // };
 
-import { errorHandler } from "../utils/error.js";
-import Document from "../models/document.model.js";
+// import { errorHandler } from "../utils/error.js";
+// import Document from "../models/document.model.js";
 
-export const createDocument = async (req, res, next) => {
-    if (!req.user) {
-        return next(errorHandler(403, "You are not authorized to create a document"));
-    }
+// export const createDocument = async (req, res, next) => {
+//     if (!req.user) {
+//         return next(errorHandler(403, "You are not authorized to create a document"));
+//     }
 
-    if (!req.body.title || !req.body.content || !req.body.prompt) {
-        return next(errorHandler(400, "Title, content, and prompt are required"));
-    }
+//     if (!req.body.title || !req.body.content || !req.body.prompt) {
+//         return next(errorHandler(400, "Title, content, and prompt are required"));
+//     }
 
-    const slug = req.body.title.split(' ').join('-').toLowerCase().replace(/[^a-zA-Z0-9-]/g, '');
+//     const slug = req.body.title.split(' ').join('-').toLowerCase().replace(/[^a-zA-Z0-9-]/g, '');
 
-    const newDocument = new Document({
-        ...req.body,
-        slug,
-        userId: req.user.id,
-        collaboratorId: req.body.collaboratorId || null,
-    });
+//     const newDocument = new Document({
+//         ...req.body,
+//         slug,
+//         userId: req.user.id,
+//         collaboratorId: req.body.collaboratorId || null,
+//     });
 
-    try {
-        const savedDocument = await newDocument.save();
-        res.status(201).json(savedDocument);
-    } catch (error) {
-        next(error);
-    }
-};
+//     try {
+//         const savedDocument = await newDocument.save();
+//         res.status(201).json(savedDocument);
+//     } catch (error) {
+//         next(error);
+//     }
+// };
 
-export const getDocuments = async (req, res, next) => {
-    try {
-        const startIndex = parseInt(req.query.startIndex) || 0;
-        const limit = parseInt(req.query.limit) || 9;
-        const sortDirection = req.query.order === 'asc' ? 1 : -1;
+// export const getDocuments = async (req, res, next) => {
+//     try {
+//         const startIndex = parseInt(req.query.startIndex) || 0;
+//         const limit = parseInt(req.query.limit) || 9;
+//         const sortDirection = req.query.order === 'asc' ? 1 : -1;
 
-        const documents = await Document.find({
-            ...(req.query.userId && { userId: req.query.userId }),
-            ...(req.query.genres && { genres: req.query.genres }),
-            ...(req.query.slug && { slug: req.query.slug }),
-            ...(req.query.documentId && { _id: req.query.documentId }),
-            ...(req.query.collaboratorId && { collaboratorId: req.query.collaboratorId }),
-            ...(req.query.searchTerm && {
-                $or: [
-                    { title: { $regex: req.query.searchTerm, $options: 'i' } },
-                    { "content.text": { $regex: req.query.searchTerm, $options: 'i' } },
-                ],
-            }),
-        })
-            .sort({ updatedAt: sortDirection })
-            .skip(startIndex)
-            .limit(limit);
+//         const documents = await Document.find({
+//             ...(req.query.userId && { userId: req.query.userId }),
+//             ...(req.query.genres && { genres: req.query.genres }),
+//             ...(req.query.slug && { slug: req.query.slug }),
+//             ...(req.query.documentId && { _id: req.query.documentId }),
+//             ...(req.query.collaboratorId && { collaboratorId: req.query.collaboratorId }),
+//             ...(req.query.searchTerm && {
+//                 $or: [
+//                     { title: { $regex: req.query.searchTerm, $options: 'i' } },
+//                     { "content.text": { $regex: req.query.searchTerm, $options: 'i' } },
+//                 ],
+//             }),
+//         })
+//             .sort({ updatedAt: sortDirection })
+//             .skip(startIndex)
+//             .limit(limit);
 
-        const totalDocuments = await Document.countDocuments();
-        const now = new Date();
-        const oneMonthAgo = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate());
+//         const totalDocuments = await Document.countDocuments();
+//         const now = new Date();
+//         const oneMonthAgo = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate());
 
-        const lastMonthDocuments = await Document.countDocuments({
-            createdAt: { $gte: oneMonthAgo },
-        });
+//         const lastMonthDocuments = await Document.countDocuments({
+//             createdAt: { $gte: oneMonthAgo },
+//         });
 
-        res.status(200).json({
-            documents,
-            totalDocuments,
-            lastMonthDocuments,
-        });
-    } catch (error) {
-        next(error);
-    }
-};
+//         res.status(200).json({
+//             documents,
+//             totalDocuments,
+//             lastMonthDocuments,
+//         });
+//     } catch (error) {
+//         next(error);
+//     }
+// };
 
-export const deleteDocument = async (req, res, next) => {
-    if (!req.user.isAdmin && req.user.id !== req.params.userId) {
-        return next(errorHandler(403, "You are not authorized to delete this document"));
-    }
+// export const deleteDocument = async (req, res, next) => {
+//     if (!req.user.isAdmin && req.user.id !== req.params.userId) {
+//         return next(errorHandler(403, "You are not authorized to delete this document"));
+//     }
 
-    try {
-        await Document.findByIdAndDelete(req.params.documentId);
-        res.status(200).json("Document has been deleted");
-    } catch (error) {
-        next(error);
-    }
-};
+//     try {
+//         await Document.findByIdAndDelete(req.params.documentId);
+//         res.status(200).json("Document has been deleted");
+//     } catch (error) {
+//         next(error);
+//     }
+// };
 
-export const updateDocument = async (req, res, next) => {
-    if (!req.user || req.user.id !== req.params.userId) {
-        return next(errorHandler(403, "You are not authorized to update this document"));
-    }
+// export const updateDocument = async (req, res, next) => {
+//     if (!req.user || req.user.id !== req.params.userId) {
+//         return next(errorHandler(403, "You are not authorized to update this document"));
+//     }
 
-    if (!req.body.title || !req.body.content || !req.body.prompt) {
-        return next(errorHandler(400, "Title, content, and prompt are required"));
-    }
+//     if (!req.body.title || !req.body.content || !req.body.prompt) {
+//         return next(errorHandler(400, "Title, content, and prompt are required"));
+//     }
 
-    try {
-        const updatedDocument = await Document.findByIdAndUpdate(
-            req.params.documentId,
-            {
-                $set: {
-                    title: req.body.title,
-                    content: req.body.content,
-                    prompt: req.body.prompt,
-                    genres: req.body.genres,
-                },
-            },
-            { new: true }
-        );
-        res.status(200).json(updatedDocument);
-    } catch (error) {
-        next(error);
-    }
-};
+//     try {
+//         const updatedDocument = await Document.findByIdAndUpdate(
+//             req.params.documentId,
+//             {
+//                 $set: {
+//                     title: req.body.title,
+//                     content: req.body.content,
+//                     prompt: req.body.prompt,
+//                     genres: req.body.genres,
+//                 },
+//             },
+//             { new: true }
+//         );
+//         res.status(200).json(updatedDocument);
+//     } catch (error) {
+//         next(error);
+//     }
+// };
 
-export const getAllDocumentsForAdmin = async (req, res, next) => {
-    if (!req.user.isAdmin) {
-        return next(errorHandler(403, "Unauthorized"));
-    }
+// export const getAllDocumentsForAdmin = async (req, res, next) => {
+//     if (!req.user.isAdmin) {
+//         return next(errorHandler(403, "Unauthorized"));
+//     }
 
-    try {
-        const startIndex = parseInt(req.query.startIndex) || 0;
-        const limit = parseInt(req.query.limit) || 9;
-        const sortDirection = req.query.order === 'asc' ? 1 : -1;
+//     try {
+//         const startIndex = parseInt(req.query.startIndex) || 0;
+//         const limit = parseInt(req.query.limit) || 9;
+//         const sortDirection = req.query.order === 'asc' ? 1 : -1;
 
-        const documents = await Document.find()
-            .sort({ updatedAt: sortDirection })
-            .skip(startIndex)
-            .limit(limit);
+//         const documents = await Document.find()
+//             .sort({ updatedAt: sortDirection })
+//             .skip(startIndex)
+//             .limit(limit);
 
-        const totalDocuments = await Document.countDocuments();
+//         const totalDocuments = await Document.countDocuments();
 
-        const now = new Date();
-        const oneMonthAgo = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate());
+//         const now = new Date();
+//         const oneMonthAgo = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate());
 
-        const lastMonthDocuments = await Document.countDocuments({
-            createdAt: { $gte: oneMonthAgo },
-        });
+//         const lastMonthDocuments = await Document.countDocuments({
+//             createdAt: { $gte: oneMonthAgo },
+//         });
 
-        res.status(200).json({
-            documents,
-            totalDocuments,
-            lastMonthDocuments,
-        });
-    } catch (error) {
-        next(error);
-    }
-};
+//         res.status(200).json({
+//             documents,
+//             totalDocuments,
+//             lastMonthDocuments,
+//         });
+//     } catch (error) {
+//         next(error);
+//     }
+// };
