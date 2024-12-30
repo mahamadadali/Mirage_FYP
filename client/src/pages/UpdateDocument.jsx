@@ -21,6 +21,7 @@ const UpdateDocument = () => {
   const navigate = useNavigate();
   const { documentId } = useParams();
   const [showCollaboratorModal, setShowCollaboratorModal] = useState(false); // Modal state
+   const [Documents, setDocuments] = useState([]);
 
   useEffect(() => {
     const s = io("http://localhost:3000"); // Connect to the backend socket server
@@ -38,6 +39,7 @@ const UpdateDocument = () => {
         const data = await res.json();
         // console.log("data: "+JSON.stringify(data));
         // console.log("usr: "+JSON.stringify(currentUser));
+        console.log("API Response:", data);
         if (!res.ok) {
           setPublishError(data.message);
           return;
@@ -45,6 +47,12 @@ const UpdateDocument = () => {
 
         if (data.documents && data.documents.length > 0) {
           const document = data.documents[0];
+
+            // Log to verify that the document is set correctly
+            console.log("Document data:", document);
+
+            setDocuments(data.documents);  // Set documents state
+
 
           // Check if the current user is the owner or collaborator
           if (
@@ -72,6 +80,11 @@ const UpdateDocument = () => {
 
     fetchDocument();
   }, [documentId]);
+
+  
+  useEffect(() => {
+    console.log("Documents state:", Documents);
+  }, [Documents]); 
 
   // Handle real-time updates
   useEffect(() => {
@@ -131,41 +144,6 @@ const UpdateDocument = () => {
       setPublishError("Something went wrong");
     }
   };
-
-  const handleSendRequest = async () => {
-    try {
-      // Construct notification data
-      const notificationData = {
-        sender: currentUser._id,
-        receiver: document.userId, // Assuming document.userId is the owner's ID
-        doc: documentId,
-        notification: "Access Request",
-        message: "A user has requested access to edit this document.",
-      };
-  
-      // Make a POST request to the backend to create a new notification
-      const res = await fetch("http://localhost:3000/api/notifications/createNotification", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(notificationData),
-      });
-  
-      const data = await res.json();
-  
-      if (!res.ok) {
-        throw new Error(data.message || "Failed to send request");
-      }
-  
-      alert("Request to access this document has been sent.");
-    } catch (error) {
-      console.error("Error sending access request:", error);
-      alert("Failed to send the request.");
-    }
-  };
-  
-  
 
   return (
     <div className="p-3 max-w-3xl mx-auto min-h-screen">
@@ -262,19 +240,68 @@ const UpdateDocument = () => {
     </Button>
     
     {/* Send Request Button with inline CSS */}
-    {/* // Replace the alert inside the button handler with handleSendRequest */}
-  <Button
-    variant="primary"
-    onClick={handleSendRequest}
-    style={{
-      backgroundColor: '#28a745', // Green background
-      color: '#fff', // White text
-      border: '1px solid #28a745', // Green border
-      padding: '10px 20px', // Padding for better button size
-    }}
-  >
-    Send Request
-  </Button>
+    {/* <Button
+      variant="primary"
+      onClick={() => {
+        alert("Request to access this document has been sent.");
+      }}
+      style={{
+        backgroundColor: '#28a745', // Green background
+        color: '#fff', // White text
+        border: '1px solid #28a745', // Green border
+        padding: '10px 20px', // Padding for better button size
+      }}
+    >
+      Send Request
+    </Button> */}
+
+<Button
+  variant="primary"
+  onClick={async () => {
+    try {
+      // Assuming the receiver (document owner) is the userId of the document
+      const receiverId = Documents.length > 0 ? Documents[0].userId : null;
+      if (!receiverId) {
+        alert("Document owner not found.");
+        return;
+      }
+      const response = await fetch(`/api/notifications/createNotification`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          receiver: receiverId, // Receiver is the document owner
+          sender: currentUser._id, // Sender is the current user
+          doc: documentId, // Document ID
+          notification: "access_request", // Type of notification
+          message: `${currentUser.username} has requested access to edit the document.`,
+        }),
+      });
+      console.log(JSON.stringify(response.body));
+      const data = await response.json();
+
+      if (!response.ok) {
+        alert(`Error: ${data.message}`);
+        return;
+      }
+
+      alert("Request to access this document has been sent.");
+    } catch (error) {
+      console.error("Error sending request:", error.message);
+      alert("Failed to send request. Please try again later.");
+    }
+  }}
+  style={{
+    backgroundColor: "#28a745", // Green background
+    color: "#fff", // White text
+    border: "1px solid #28a745", // Green border
+    padding: "10px 20px", // Padding for better button size
+  }}
+>
+  Send Request
+</Button>
+
   </Modal.Footer>
 </Modal>
     </div>

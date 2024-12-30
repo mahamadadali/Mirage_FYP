@@ -33,14 +33,16 @@ export const createNotification = async (req, res) => {
 };
 
 // Controller to get all notifications for a specific receiver
+// Controller to get notifications for a specific receiver
 export const getNotifications = async (req, res) => {
-    const { reciever } = req.params;
+    const { receiver } = req.params;
 
     try {
-        // Find all notifications for the receiver
-        const notifications = await Notification.find({ reciever });
+        // Fetch the latest three notifications for the receiver
+        const notifications = await Notification.find({ receiver })
+            .sort({ createdAt: -1 }) // Sort by newest first
+            .limit(3);
 
-        // Respond with the list of notifications
         res.status(200).json({
             success: true,
             data: notifications
@@ -50,6 +52,27 @@ export const getNotifications = async (req, res) => {
         res.status(500).json({
             success: false,
             message: 'Failed to fetch notifications',
+            error: error.message
+        });
+    }
+};
+
+// Controller to get all notifications for a specific receiver
+export const getAllNotifications = async (req, res) => {
+    const { receiver } = req.params;
+
+    try {
+        const notifications = await Notification.find({ receiver }).sort({ createdAt: -1 });
+
+        res.status(200).json({
+            success: true,
+            data: notifications
+        });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            success: false,
+            message: 'Failed to fetch all notifications',
             error: error.message
         });
     }
