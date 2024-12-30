@@ -17,7 +17,7 @@ const DashDocuments = () => {
   useEffect(() => {
     const fetchDocuments = async () => {
       try {
-        const res = await fetch(`/api/document/getdocuments?userId=${currentUser?._id}`);
+        const res = await fetch(`/api/document/getdocuments?userId=${currentUser?._id}&collaboratorId=${currentUser?._id}`);
         const data = await res.json();
 
         if (res.ok) {
@@ -33,7 +33,7 @@ const DashDocuments = () => {
 
     const fetchCollabDocuments = async () => {
       try {
-        const res = await fetch(`/api/document/getdocumentsforcollaboration`);
+        const res = await fetch(`/api/document/getdocumentsforcollaboration?userId=${currentUser?._id}`);
         const data = await res.json();
 
         if (res.ok) {
@@ -152,7 +152,7 @@ const handleSendCollaborationRequest = async (documentId, ownerId) => {
   return (
     <div className='table-auto overflow-x-scroll md:mx-auto p-5 scrollbar scrollbar-track-slate-100 scrollbar'>
       {/* My Documents Table */}
-      {currentUser && userDocuments.length > 0 ? (
+      {/* {currentUser && userDocuments.length > 0 ? (
         <>
           <h2 className="text-xl font-semibold">Your Drafts and Collaborations</h2><br />
           <Table>
@@ -204,7 +204,72 @@ const handleSendCollaborationRequest = async (documentId, ownerId) => {
         </>
       ) : (
         <p>You have not created any drafts yet</p>
-      )}
+      )} */}
+
+      {/* Your Drafts and Collaborations Table */}
+{currentUser && userDocuments.length > 0 ? (
+  <>
+    <h2 className="text-xl font-semibold">Your Drafts and Collaborations</h2><br />
+    <Table>
+      <Table.Head>
+        <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Date Updated</Table.HeadCell>
+        <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Post Title</Table.HeadCell>
+        <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Genre</Table.HeadCell>
+        <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Role</Table.HeadCell>
+        <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Delete</Table.HeadCell>
+        <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>
+          <span>Edit</span>
+        </Table.HeadCell>
+      </Table.Head>
+
+      {userDocuments.map((document) => (
+        <Table.Body className="divide-y" key={document._id}>
+          <Table.Row className="bg-white dark:border-gray-700">
+            <Table.Cell>{new Date(document.updatedAt).toLocaleDateString()}</Table.Cell>
+            <Table.Cell>
+              <Link to={`/document/${document.slug}`} className="text-lg font-semibold hover:text-blue-500">
+                {document.title}
+              </Link>
+            </Table.Cell>
+            <Table.Cell>{document.genres}</Table.Cell>
+            <Table.Cell>
+              {document.userId === currentUser._id
+                ? "Owner"
+                : document.collaboratorId?.includes(currentUser._id)
+                ? "Collaborator"
+                : "N/A"}
+            </Table.Cell>
+            <Table.Cell>
+              <span
+                onClick={() => {
+                  setShowModal(true);
+                  setDocumentIdToDelete(document._id);
+                }}
+                className="font-medium text-red-500 hover:underline cursor-pointer"
+              >
+                Delete
+              </span>
+            </Table.Cell>
+            <Table.Cell>
+              <Link to={`/update-document/${document._id}`}>
+                <span className="font-medium text-teal-500 hover:underline cursor-pointer">Edit</span>
+              </Link>
+            </Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      ))}
+    </Table>
+
+    {showMore && (
+      <button className="w-full text-teal-500 self-center text-sm py-7" onClick={handleShowMore}>
+        Show More
+      </button>
+    )}
+  </>
+) : (
+  <p>You have not created any drafts yet</p>
+)}
+
 
       {/* Collaboration Requests Table */}
       <div className="mt-8">
