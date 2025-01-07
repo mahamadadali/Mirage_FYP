@@ -1,5 +1,7 @@
 import { errorHandler } from "../utils/error.js";
 import Poem from "../models/poem.model.js";
+import Upvote from "../models/upvote.model.js";
+import Comment from "../models/comment.model.js";
 
 export const createPoem = async (req, res, next) => {
     if (!req.user) {
@@ -82,16 +84,27 @@ export const getPoems = async (req, res, next) => {
 
 export const deletePoem = async (req, res, next) => {
     if (!req.user.isAdmin && req.user.id !== req.params.userId) {
-        return next(errorHandler(403, "You are not Authorized to Delete this Poem"));
+        return next(errorHandler(403, "You are not authorized to delete this poem"));
     }
 
     try {
-        await Poem.findByIdAndDelete(req.params.poemId);
-        res.status(200).json("Post has been Deleted")
+        const deletedPoem = await Poem.findByIdAndDelete(req.params.poemId);
+
+        if (!deletedPoem) {
+            return next(errorHandler(404, "Poem not found"));
+        }
+
+       
+        await Upvote.deleteMany({ poemId: req.params.poemId });
+
+        await Comment.deleteMany({ poemId: req.params.poemId });
+
+        res.status(200).json("Poem and its associated upvotes and comments have been deleted");
     } catch (error) {
         next(error);
     }
 };
+
 
 
 
