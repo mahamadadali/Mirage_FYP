@@ -4,21 +4,20 @@ import {
     createNotification,
     getNotifications,
     deleteNotification,
-    getAllNotifications
+    getAllNotifications,
+    getNotificationCount,
+    markNotificationsAsRead
 } from '../controllers/notification.controller.js'; // Import the controller functions
 
 
 const router = express.Router();
 
-// Route to create a new notification
+
 router.post('/createNotification', verifyUser, createNotification);
-
-// Route to get all notifications for a specific receiver
-router.get('/:reciever', verifyUser, getNotifications);
+router.get('/count/:receiver', getNotificationCount);
+router.get('/:receiver', verifyUser, getNotifications);
 router.get('/all/:receiver', verifyUser, getAllNotifications);
-
-
-// Route to delete a notification by its ID
+router.patch('/markAsRead/:receiver', markNotificationsAsRead);
 router.delete('/:id', verifyUser, deleteNotification);
 
 export default router;

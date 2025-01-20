@@ -173,7 +173,7 @@ const Help = () => {
       dispatch(sendHelpRequestStart());
 
       // Update the URL to match the backend server's URL (port 3000)
-      const res = await fetch("http://localhost:3000/api/help/send-request", {
+      const res = await fetch("http://localhost:3000/api/send-request", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -207,15 +207,15 @@ const Help = () => {
         <DashSidebar />
       </div>
       <div className="flex-1 min-h-screen mt-20 px-4">
-        <div className="mb-4">
+        {/* <div className="mb-4">
           <button
             onClick={handleBack}
             className="flex items-center text-[#3D3A4B] text-lg font-bold"
           >
             <IoIosArrowBack className="mr-2" /> {/* Icon added */}
-            Back
+            {/* Back
           </button>
-        </div>
+        </div> */} 
 
         <div className="flex p-4 max-w-3xl mx-auto flex-col text-center">
           <div className="flex-1">

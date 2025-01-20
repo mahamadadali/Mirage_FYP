@@ -27,7 +27,7 @@ const GenrePage = () => {
        <div className="mb-4">
         <button
           onClick={handleBack}
-          className="flex items-center text-[#3D3A4B] text-lg font-bold"
+          className="flex items-center text-[#3D3A4B] text-s"
         >
           <IoIosArrowBack className="mr-2" /> {/* Icon added */}
           Back

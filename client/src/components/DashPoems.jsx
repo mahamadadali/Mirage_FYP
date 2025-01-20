@@ -112,9 +112,9 @@ const DashPoems = () => {
               <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Post Title</Table.HeadCell>
               <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Genre</Table.HeadCell>
               <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Delete</Table.HeadCell>
-              <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>
+              {/* <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>
                 <span> Edit</span>
-              </Table.HeadCell>
+              </Table.HeadCell> */}
             </Table.Head>
 
             {userPoems.map((poem) => (
@@ -147,11 +147,11 @@ const DashPoems = () => {
                     </span>
                   </Table.Cell>
 
-                  <Table.Cell>
+                  {/* <Table.Cell>
                     <Link to={`/update-poem/${poem._id}`}>
                       <span className='font-medium text-teal-500 hover:underline cursor-pointer'>Edit</span>
                     </Link>
-                  </Table.Cell>
+                  </Table.Cell> */}
                 </Table.Row>
               </Table.Body>
             ))}

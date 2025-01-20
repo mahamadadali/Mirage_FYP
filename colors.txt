@@ -1,0 +1,4 @@
+FFCAD4 - bg pink for divs and boxes
+3D3A4B - gray
+9D8189 - header footer bg headings
+F4ACB7 - button

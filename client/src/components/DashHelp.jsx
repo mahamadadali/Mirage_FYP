@@ -13,7 +13,7 @@ const DashHelp = () => {
     dispatch(fetchUserComplaintsStart());
 
     try {
-      const res = await fetch("/api/help/user-complaints", {
+      const res = await fetch("/api/user-complaints", {
         method: "GET",
         credentials: "include", // Ensure cookies are sent for auth
       });

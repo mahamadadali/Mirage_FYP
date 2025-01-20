@@ -12,7 +12,7 @@ export const createPoem = async (req, res, next) => {
     }
 
     const slug = req.body.title.split(' ').join('-').toLowerCase().replace(/[^a-zA-Z0-9-]/g, '');
-    const collaboratorIds = req.body.collaboratorIds || [];
+    const collaboratorIds = req.body.collaboratorIds || [""];
     const newPoem = new Poem({
         ...req.body, 
         slug,

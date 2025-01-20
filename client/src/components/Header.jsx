@@ -1,18 +1,51 @@
 import { Button, Navbar, TextInput, Dropdown, DropdownDivider, Avatar } from 'flowbite-react';
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { AiOutlineSearch, AiOutlineBell } from 'react-icons/ai'; // Added AiOutlineBell
-import { FaUser } from 'react-icons/fa';
+import { FaUserCircle } from 'react-icons/fa';
 import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from 'react-redux';
 import { signOutSuccess } from '../redux/user/userSlice.js';
 import { BiBell } from 'react-icons/bi';
+import { useState, useEffect } from 'react';
+import { HiOutlineUser } from "react-icons/hi";
+
+const NotificationDropdown = ({ notifications, onSeeAllClick }) => {
+  return (
+    <div className="absolute right-0 mt-2 w-72 bg-white shadow-lg rounded-md z-50" style={{ backgroundColor: '#FFFFFF' }}>
+      <div className="p-4">
+        <h3 className="text-lg font-semibold" style={{ color: '#3D3A4B' }}>Notifications</h3>
+        {notifications.length === 0 ? (
+          <p className="text-sm mt-2" style={{ color: '#3D3A4B' }}>No new notifications</p>
+        ) : (
+          notifications.map((notif) => (
+            <div key={notif._id} className="py-2 border-b last:border-b-0" style={{ borderColor: '#9D8189' }}>
+              <p style={{ color: '#3D3A4B' }}>{notif.notification}</p>
+              {notif.message && <small style={{ color: '#9D8189' }}>{notif.message}</small>}
+            </div>
+          ))
+        )}
+        {notifications.length > 0 && (
+          <button 
+            onClick={onSeeAllClick} 
+            className="block w-full text-center mt-4 py-2 text-sm font-semibold rounded-md"
+            style={{ backgroundColor: '#FFCAD4', color: '#3D3A4B' }}
+          >
+            See All
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};
 
 const Header = () => {
   const path = useLocation().pathname;
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { currentUser } = useSelector(state => state.user);
+  const [notificationCount, setNotificationCount] = useState(0);
+  const [notifications, setNotifications] = useState([]);
+  const [isDropdownOpen, setDropdownOpen] = useState(false);
 
   const handleSignOut = async () => {
     try {
@@ -34,6 +67,54 @@ const Header = () => {
     }
   };
 
+  useEffect(() => {
+    const fetchNotificationCount = async () => {
+      try {
+        const res = await fetch(`/api/notifications/count/${currentUser._id}`);
+        const data = await res.json();
+        setNotificationCount(data.count);
+      } catch (error) {
+        console.log(error.message);
+      }
+    };
+
+    if (currentUser) {
+      fetchNotificationCount();
+    }
+  }, [currentUser]);
+
+  const fetchNotifications = async () => {
+    try {
+      const res = await fetch(`/api/notifications/${currentUser._id}`);
+      const data = await res.json();
+      setNotifications(data.data);
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
+
+  const handleBellClick = () => {
+    setDropdownOpen(!isDropdownOpen);
+    if (!isDropdownOpen) {
+      fetchNotifications();
+    }
+  };
+
+  const markNotificationsAsRead = async () => {
+    try {
+      await fetch(`/api/notifications/markAsRead/${currentUser.username}`, {
+        method: 'PATCH',
+      });
+      setNotifications(notifications.map((notif) => ({ ...notif, isRead: true })));
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
+
+  const handleSeeAllClick = () => {
+    navigate('/notifications');
+  };
+
   return (
     <div>
       <Navbar
@@ -49,19 +130,27 @@ const Header = () => {
           </span>
         </Link>
 
-        <div className="flex gap-4 md:order-2">
-          {/* Notification Bell */}
-          <button className="text-white text-xl relative">
-            <BiBell/>
-            {/* Badge for notifications */}
-            <span className="absolute top-0 right-0 inline-flex items-center justify-center px-1 py-0.5 text-xs font-bold leading-none text-white bg-red-600 rounded-full">
-              10000
-            </span>
-          </button>
+        <div className="flex gap-4 md:order-2 relative">
+          <div>
+            <button className="text-white text-xl relative" onClick={handleBellClick}>
+              <BiBell />
+              {notificationCount > 0 && (
+                <span className="absolute top-0 right-0 inline-flex items-center justify-center px-1 py-0.5 text-xs font-bold leading-none text-white bg-red-600 rounded-full">
+                  {notificationCount}
+                </span>
+              )}
+            </button>
+
+            {isDropdownOpen && (
+              <NotificationDropdown 
+                notifications={notifications} 
+                onSeeAllClick={handleSeeAllClick} 
+              />
+            )}
+          </div>
 
           {currentUser ? (
             <Dropdown
-              FaUser={false}
               inline
               label={
                 <Avatar
@@ -82,7 +171,7 @@ const Header = () => {
             </Dropdown>
           ) : (
             <Link to="/log-in">
-              <Button className="text-[#F4ACB7]  font-bold py-2 px-4 border-b-2 border-[#FFCAD4] hover:bg-[#F4ACB7] hover:text-white transition duration-300">
+              <Button className="text-[#F4ACB7] font-bold py-2 px-4 border-b-2 border-[#FFCAD4] hover:bg-[#F4ACB7] hover:text-white transition duration-300">
                 Log In
               </Button>
             </Link>

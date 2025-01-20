@@ -21,6 +21,10 @@ const notificationSchema = new mongoose.Schema(
         message: {
             type: String,
         },
+        isRead: {
+            type: Boolean,
+            default: false, // Track whether the notification has been read
+        },
     },
     { timestamps: true }
 );
