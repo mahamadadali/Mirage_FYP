@@ -272,7 +272,7 @@ const DashHelpAdmin = () => {
     setError("");
 
     try {
-      const res = await fetch("http://localhost:3000/api/get-all"); // unauthorized error
+      const res = await fetch(`/api/get-all`); // unauthorized error
       const data = await res.json();
 
       if (!res.ok) {
