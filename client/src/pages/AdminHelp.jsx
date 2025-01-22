@@ -8,7 +8,7 @@ const AdminPage = () => {
   useEffect(() => {
     const fetchComplaints = async () => {
       try {
-        const response = await axios.get('http://localhost:3000/api/help/all-complaints', { withCredentials: true });
+        const response = await axios.get('http://localhost:3000/api/get-all', { withCredentials: true });
         setComplaints(response.data.complaints);
         setLoading(false);
       } catch (error) {
