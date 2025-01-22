@@ -137,7 +137,7 @@ const DashSidebar = () => {
 
           {currentUser && !currentUser.isAdmin && (
             <div className="my-2">
-              <Link to="/mydocuments">
+              <Link to="/dashboard?tab=documents">
                 <Sidebar.Item
                   active={tab === 'mydocuments'}
                   icon={AiOutlineFileText}
@@ -176,7 +176,7 @@ const DashSidebar = () => {
             </div>
           )}{currentUser && (
             <div className="my-2"> {/* Added margin for gap between items */}
-              <Link to="/help">
+              <Link to="/dashboard?tab=help">
                 <Sidebar.Item
                   active={tab === 'help'}
                   icon={MdHelpOutline}

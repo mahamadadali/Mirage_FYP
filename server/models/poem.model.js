@@ -11,6 +11,15 @@ const poemSchema = new mongoose.Schema(
             required: true,
         },
 
+        prompt: {
+            type: String,
+            required: true,
+        },
+
+        collaboratorId: {
+            type: [String],
+        },
+
         title: {
             type: String,
             required: true,

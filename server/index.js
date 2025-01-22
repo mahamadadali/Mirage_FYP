@@ -1,15 +1,19 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
-import cors from 'cors';  // Import CORS package
+import { Server } from 'socket.io';
+import cors from 'cors';
 import userRoutes from './routes/user.route.js';
 import authRoutes from './routes/auth.route.js';
 import helpRoutes from './routes/help.route.js';
 import poemRoutes from './routes/poem.route.js';
-import upvoteRoutes from './routes/upvote.route.js'; 
+import documentRoutes from './routes/document.route.js';
+import upvoteRoutes from './routes/upvote.route.js';
 import commentRoutes from './routes/comment.route.js';
 import cookieParser from 'cookie-parser';
-
+import Document from './models/document.model.js';
+import notificationRoutes from './routes/notification.route.js';
+import http from 'http';
 
 dotenv.config();
 
@@ -18,23 +22,80 @@ mongoose.connect(process.env.MONGO)
   .then(() => console.log('MongoDB is Connected!'))
   .catch(err => console.log(err));
 
-  const app = express()
-  app.use(express.json());
+const app = express();
+const server = http.createServer(app);
 
-  app.use(cors());
-  app.use(cookieParser());
+// Initialize Socket.io with HTTP server
+const io = new Server(server, {
+  cors: {
+    origin: "http://localhost:5173",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+  },
+});
+
+const defaultValue = "";
+
+io.on("connection", (socket) => {
+  console.log("New client connected");
+  // console.log("socket.client.conn"+ socket.client.conn,"request:"+ socket.client.request);
+
+  socket.on("get-document", async (documentId) => {
+    try {
+      const document = await findOrCreateDocument(documentId);
+      socket.join(documentId);
+      socket.emit("load-document", document.data);
+
+      socket.on("send-changes", (delta) => {
+        console.log(delta);
+        socket.broadcast.to(documentId).emit("receive-changes", delta);
+      });
+
+      socket.on("save-document", async (data) => {
+        await Document.findByIdAndUpdate(documentId, { data });
+      });
+    } catch (error) {
+      console.error("Error handling document:", error.message);
+    }
+  });
+
+  socket.on("disconnect", () => {
+    console.log("Client disconnected");
+  });
+});
+
+async function findOrCreateDocument(id) {
+  if (!id) return;
+
+  try {
+    let document = await Document.findById(id);
+    if (!document) {
+      document = await Document.create({ _id: id, content: defaultValue });
+    }
+    return document;
+  } catch (error) {
+    console.error("Error finding/creating document:", error.message);
+    throw error;
+  }
+}
+
+// Middleware
+app.use(express.json());
+app.use(cors());
+app.use(cookieParser());
+
 // Routes
 app.use("/api/user", userRoutes);
 app.use("/api/auth", authRoutes);
-app.use('/api', helpRoutes); 
+app.use('/api', helpRoutes);
 app.use("/api/poem", poemRoutes);
+app.use("/api/notifications", notificationRoutes);
+app.use("/api/document", documentRoutes);
 app.use('/api/upvote', upvoteRoutes);
 app.use('/api/comment', commentRoutes);
 
-
-// Test route to check if server is running
+// Test route
 app.get('/', (req, res) => {
-    res.send("Hello from node API server!");
+  res.send("Hello from node API server!");
 });
 
 // Error handling middleware
@@ -48,7 +109,26 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Start server on port 3000
-app.listen(3000, () => {
-  console.log("Server is running on port 3000!!");
+// Start the server
+server.listen(3000, () => {
+  console.log("Server is running on port 3000!");
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -27,7 +27,7 @@ const GenrePage = () => {
        <div className="mb-4">
         <button
           onClick={handleBack}
-          className="flex items-center text-[#3D3A4B] text-lg font-bold"
+          className="flex items-center text-[#3D3A4B] text-s"
         >
           <IoIosArrowBack className="mr-2" /> {/* Icon added */}
           Back
@@ -35,7 +35,7 @@ const GenrePage = () => {
       </div>
 
       {/* Genre Title and Description */}
-      <h1 className="text-4xl font-bold text-center capitalize">
+      <h1 className="text-4xl font-bold text-center capitalize" style={{ color: '#9D8189' }}>
         {genreName} Poetry
       </h1>
       <p className="text-lg text-center mt-4">

@@ -8,14 +8,17 @@ import Header from "./components/Header";
 import FooterCom from "./components/Footer";
 import Explore from "./pages/Explore";
 
-import MyDocuments from "./pages/MyDocuments";
+// import
 import Prompts from "./pages/Prompts";
 import Help from "./pages/Help";
 import GenrePage from "./pages/GenrePage";
 import CreatePoem from "./pages/CreatePoem";
 import UpdatePoem from "./pages/UpdatePoem";
 import PoemPage from "./pages/PoemPage";
+import UpdateDocument from "./pages/UpdateDocument";
+import DocumentPage from "./pages/DocumentPage";
 import ScrollToTop from "./components/ScrollToTop";
+import DocumentEditor from "./pages/DocumentEditor"
 
 const App = () => {
   return (
@@ -29,7 +32,7 @@ const App = () => {
     <Route path = "/sign-up" element ={<SignUp />} />
     <Route path = "/log-in" element ={<LogIn />} />
    
-    <Route path="/mydocuments" element ={<MyDocuments />} />
+    {/* <Route path="/mydocuments" element ={<MyDocuments />} /> */}
     <Route path="/prompts" element ={<Prompts />} />
     <Route path="/help" element ={<Help />} />
     <Route path = "/explore" element ={<Explore />}/>  
@@ -38,6 +41,8 @@ const App = () => {
     <Route path="/create-poem" element ={<CreatePoem />} />
     <Route path="/update-poem/:poemId" element = {<UpdatePoem />} />
     <Route path="/poem/:poemSlug" element = {<PoemPage />} />
+    <Route path="/update-document/:documentId" element = {<UpdateDocument />} />
+    <Route path="/document/:documentSlug" element = {<DocumentPage />} />
   </Routes>
 <FooterCom />
   </BrowserRouter>

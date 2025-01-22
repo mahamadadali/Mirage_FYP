@@ -1,18 +1,21 @@
 import { Spinner } from 'flowbite-react';
 import React, { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router-dom';
+import { HiOutlineChatBubbleOvalLeft } from 'react-icons/hi2';
+import DashSidebar from '../components/DashSidebar';
 import CommentSection from '../components/CommentSection';
-import UpvoteButton from '../components/UpvoteButton';  // Import UpvoteButton component
-import { Button } from 'flowbite-react';
+import UpvoteButton from '../components/UpvoteButton';
 
 const PoemPage = () => {
     const { poemSlug } = useParams();
+    const navigate = useNavigate();
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
     const [poem, setPoem] = useState(null);
+    const [likeCount, setLikeCount] = useState(0);
+    const [commentCount, setCommentCount] = useState(0);
 
-    console.log('PoemSlug:', poemSlug);  
- 
+    // Fetch poem data and initial counts
     useEffect(() => {
         const fetchPoem = async () => {
             try {
@@ -24,9 +27,10 @@ const PoemPage = () => {
                     setLoading(false);
                     return;
                 }
-
-                setPoem(data.poems[0]);
-                console.log('Poem Data:', data.poems[0]);  // Log the poem data
+                const poemData = data.poems[0];
+                setPoem(poemData);
+                setLikeCount(poemData.likes || 0);
+                setCommentCount(poemData.commentsCount || 0); // Assuming backend sends comments count
                 setLoading(false);
                 setError(false);
             } catch (error) {
@@ -38,6 +42,38 @@ const PoemPage = () => {
 
         fetchPoem();
     }, [poemSlug]);
+
+    const handleBack = () => {
+        navigate(-1); // Navigate back to the previous page
+    };
+
+    const toggleLike = async () => {
+        try {
+            const endpoint = poem?.likedByUser ? '/api/poem/removeLike' : '/api/poem/addLike';
+            const res = await fetch(endpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ poemId: poem._id }),
+            });
+
+            if (res.ok) {
+                setLikeCount((prev) => (poem.likedByUser ? prev - 1 : prev + 1));
+                // Toggle the liked status in the poem data
+                setPoem({ ...poem, likedByUser: !poem.likedByUser });
+            } else {
+                console.error('Failed to toggle like');
+            }
+        } catch (error) {
+            console.error('Error toggling like:', error);
+        }
+    };
+
+    // Function to update comment count
+    const updateCommentCount = (newCount) => {
+        setCommentCount(newCount);
+    };
 
     if (loading)
         return (
@@ -54,55 +90,65 @@ const PoemPage = () => {
         );
 
     return (
-        <main className="flex justify-center items-center min-h-screen bg-gray-100">
-            <div className="p-10 w-full max-w-7xl mx-auto  rounded-lg shadow-lg min-h-[80vh]">
-                <h1
-                    className="text-4xl mt-10 text-center font-serif max-w-2xl mx-auto lg:text-5xl"
-                    style={{ color: '#913247', textShadow: '2px 2px 4px rgba(0, 0, 0, 0.3)' }}
-                >
-                    {poem && poem.title}
-                </h1>
-
-                <Link to={`/search?genres=${poem.genres}`} className="self-center mt-5">
-                    <Button color="gray" pill size="sm" style={{ color: 'white', backgroundColor: '#F4ACB7' }}>
-                        {poem && poem.genres}
-                    </Button>
-                </Link>
-
-                <div className="flex justify-between p-3 border-b border-slate-500 mx-auto w-full">
-                    <span className="text-gray-700">{poem && new Date(poem.createdAt).toLocaleDateString()}</span>
-                    <span className="text-gray-700">{poem && (poem.content.length / 1000).toFixed(0)} mins read</span>
-                </div>
-
-                {/* Poem content section */}
-                <div className="flex justify-center items-center p-5 w-full poem-content bg-white rounded-lg shadow-md mt-5 max-w-3xl mx-auto">
-                    <div className="text-center" dangerouslySetInnerHTML={{ __html: poem && poem.content }} />
-                </div>
-
-                {/* Upvote button section */}
-                {poem && <UpvoteButton poemId={poem._id} />}  
-
-                {/* Comment section */}
-                <div className="mt-10">
-                    <CommentSection poemId={poem._id} />
-                </div>
-                <Link to="/dashboard?tab=poems">
-          <Button 
-            type="button" 
-            style={{ 
-              color: 'white', 
-              backgroundColor: '#F4ACB7', 
-              display: 'flex', 
-              justifyContent: 'center', 
-              alignItems: 'center', 
-              width: '100%' 
-            }}
-          >
-           Back
-          </Button>
-        </Link>
+        <div className="min-h-screen flex flex-col md:flex-row">
+            {/* Sidebar */}
+            <div className="md:w-56 md:flex-shrink-0">
+                <DashSidebar />
             </div>
-        </main>
+
+            {/* Main Content */}
+            <main className="flex-1 flex justify-center items-start bg-gray-50 p-6">
+                <div className="w-full max-w-3xl mx-auto rounded-lg shadow-lg bg-white p-6">
+                    {/* Poem Title */}
+                    <h1
+                        className="text-3xl text-center font-serif mb-4 mt-6 capitalize"
+                        style={{ color: '#913247', textShadow: '1px 1px 2px rgba(0, 0, 0, 0.2)' }}
+                    >
+                        {poem?.title?.toUpperCase()}
+                    </h1>
+
+                    {/* Metadata */}
+                    <div className="flex justify-between text-sm text-gray-600 border-b pb-2 mb-4">
+                        <span>
+                            {/* Genres */}
+                            {poem?.genres && (
+                                <div className="text-center mb-4">
+                                    <Link to={`/search?genres=${poem.genres}`}>
+                                        <button
+                                            style={{
+                                                backgroundColor: '#F4ACB7',
+                                                color: 'white',
+                                            }}
+                                            className="px-3 py-1 rounded-full text-sm"
+                                        >
+                                            {poem.genres}
+                                        </button>
+                                    </Link>
+                                </div>
+                            )}
+                        </span>
+                        <span className="text-right">
+                            {new Date(poem?.createdAt).toLocaleDateString()}
+                            <br />
+                            {(poem?.content.length / 1000).toFixed(0)} mins read
+                        </span>
+                    </div>
+
+                    {/* Poem Content */}
+                    <div className="poem-content p-4 bg-gray-100 rounded-lg shadow-sm mb-6">
+                        <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: poem?.content }} />
+                    </div>
+
+                    {/* Upvote and Comment Icons */}
+                    <div>
+                    {poem && <UpvoteButton poemId={poem._id} />}
+                    <br />
+                    {poem && <CommentSection poemId={poem._id} updateCommentCount={updateCommentCount} />}
+                    
+                    </div>
+                </div>
+            </main>
+        </div>
     );
 };
 

@@ -1,37 +1,19 @@
 import { useState, useEffect } from 'react';
+import { useSelector } from "react-redux";
 import { useLocation } from 'react-router-dom';
 import DashSidebar from '../components/DashSidebar';
-import DashProfile from '../components/DashProfile';
+import DocumentItem from '../components/DocumentItem';
 
-const Dashboard = () => {
-  const location = useLocation();
-  const [tab, setTab] = useState('');
-
-  useEffect(() => {
-    const urlParams = new URLSearchParams(location.search);
-    const tabFromUrl = urlParams.get('tab');
-
-    if (tabFromUrl) {
-      setTab(tabFromUrl);
-    }
-  }, [location.search]);
-
-  console.log(tab);
+const MyDocuments = () => {
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row"> 
+    <div className="min-h-screen flex flex-col md:flex-row">
+      {/* Sidebar */}
       <div className="md:w-56">
-        {/* Sidebar */}
         <DashSidebar />
       </div>
-
-
-      {tab === 'profile' ? <DashProfile /> : <div className="flex-1"> 
-        <h1>My Documents</h1>
-    
-      </div>}
     </div>
   );
-}
+};
 
-export default Dashboard;
+export default MyDocuments;
