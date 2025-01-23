@@ -6,7 +6,7 @@ import 'react-quill/dist/quill.snow.css';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { Modal } from "flowbite-react";
-
+import { FaCog, FaPaperPlane } from "react-icons/fa";
 
 const UpdateDocument = () => {
   const [formData, setFormData] = useState({
@@ -145,6 +145,11 @@ const UpdateDocument = () => {
     }
   };
 
+  const handleSettingsClick = () => {
+    navigate('/settings'); // Navigate to the settings page when the button is clicked
+  };
+
+
   return (
     <div className="p-3 max-w-3xl mx-auto min-h-screen">
       <h1 className="text-center text-3xl my-7 font-bold" style={{ color: "#9D8189" }}>
@@ -187,7 +192,7 @@ const UpdateDocument = () => {
           onChange={(value) => setFormData((prev) => ({ ...prev, content: value }))}
         />
 
-        <Button type="submit" style={{ color: "white", backgroundColor: "#F4ACB7" }}>
+        {/* <Button type="submit" style={{ color: "white", backgroundColor: "#F4ACB7" }}>
           Update Document
         </Button>
 
@@ -195,23 +200,73 @@ const UpdateDocument = () => {
           <Alert className="mt-5" color="failure">
             {publishError}
           </Alert>
-        )}
+        )} */}
 
-        <Link to="/dashboard?tab=documents">
-          <Button
-            type="button"
-            style={{
-              color: "white",
-              backgroundColor: "#F4ACB7",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              width: "100%",
-            }}
-          >
-            Back
-          </Button>
-        </Link>
+<div
+  style={{
+    display: "flex",
+    justifyContent: "center",
+    gap: "20px",
+    marginTop: "20px",
+  }}
+>
+  {/* Update Document Button */}
+  <Button
+    type="submit"
+    style={{
+      color: "white",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: "#F4ACB7",
+      padding: "5px 15px",
+      borderRadius: "5px",
+      fontSize: "14px",
+      height: "40px", // Consistent height
+    }}
+  >
+    Update
+  </Button>
+
+  {/* Publish Button */}
+  <Button
+    style={{
+      color: "white",
+      backgroundColor: "#F4ACB7",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: "8px 20px",
+      borderRadius: "5px",
+      fontSize: "14px",
+      height: "40px", // Consistent height
+    }}
+  >
+    Publish
+  </Button>
+
+  {/* Settings Icon Button */}
+  <Button
+    style={{
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: "#F4ACB7",
+      color: "white",
+      borderRadius: "5px", // Match rectangular button style
+      width: "40px", // Width matches height for square shape
+      height: "40px", // Consistent height
+      fontSize: "20px",
+    }}
+    title="Settings"
+    onClick={handleSettingsClick}
+  >
+    <FaCog />
+  </Button>
+</div>
+
+
+        {/* here */}
       </form>
 
        {/* Collaborator Modal */}

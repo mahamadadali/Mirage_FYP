@@ -13,4 +13,5 @@ router.put('/updatedocument/:documentId/:userId', verifyUser, updateDocument);
 router.get('/admin/getdocuments', verifyUser , getAllDocumentsForAdmin);
 router.get("/getdocumentsforcollaboration", verifyUser, getDocumentsForCollaboration);
 
+
 export default router; 
