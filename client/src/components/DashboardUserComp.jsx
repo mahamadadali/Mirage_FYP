@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaUser } from "react-icons/fa";
 import { Button } from 'flowbite-react'; // Assuming you're using Flowbite for buttons
+import UpvoteButton from '../components/UpvoteButton';
 
 export default function DashboardUserComp() {
     const [poems, setPoems] = useState([]);
@@ -54,55 +55,35 @@ export default function DashboardUserComp() {
         fetchPoems();
     }, []);
 
-    const handleUpvote = async (poemId) => {
+    const toggleLike = async () => {
         try {
-            await fetch(`/api/upvote/add`, {
-                method: "POST",
+            const endpoint = poem?.likedByUser ? '/api/poem/removeLike' : '/api/poem/addLike';
+            const res = await fetch(endpoint, {
+                method: 'POST',
                 headers: {
-                    "Content-Type": "application/json",
-                    Authorization: `Bearer ${localStorage.getItem("token")}`,
+                    'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ poemId }),
+                body: JSON.stringify({ poemId: poem._id }),
             });
 
-            setPoems((prevPoems) =>
-                prevPoems.map((poem) =>
-                    poem._id === poemId
-                        ? { ...poem, upvoteCount: poem.upvoteCount + 1, hasUpvoted: true }
-                        : poem
-                )
-            );
+            if (res.ok) {
+                setLikeCount((prev) => (poem.likedByUser ? prev - 1 : prev + 1));
+                // Toggle the liked status in the poem data
+                setPoem({ ...poem, likedByUser: !poem.likedByUser });
+            } else {
+                console.error('Failed to toggle like');
+            }
         } catch (error) {
-            console.error("Error upvoting:", error);
+            console.error('Error toggling like:', error);
         }
     };
 
-    const handleRemoveUpvote = async (poemId) => {
-        try {
-            await fetch(`/api/upvote/remove`, {
-                method: "DELETE",
-                headers: {
-                    "Content-Type": "application/json",
-                    Authorization: `Bearer ${localStorage.getItem("token")}`,
-                },
-                body: JSON.stringify({ poemId }),
-            });
-
-            setPoems((prevPoems) =>
-                prevPoems.map((poem) =>
-                    poem._id === poemId
-                        ? { ...poem, upvoteCount: poem.upvoteCount - 1, hasUpvoted: false }
-                        : poem
-                )
-            );
-        } catch (error) {
-            console.error("Error removing upvote:", error);
-        }
-    };
 
     return (
         <div className="p-4">
-            <h1 className="text-4xl font-bold text-center mb-8">Poem Stream</h1>
+            <h1 className="text-4xl font-bold text-center dark:text-white mb-8"
+            style={{ color: '#9D8189' }}>Poem Stream</h1>
+          
             <div className="space-y-6">
                 {poems.map((poem) => (
                     <div
@@ -119,8 +100,9 @@ export default function DashboardUserComp() {
 
                         {/* Poem Title and Genre */}
                         <Link to={`/poem/${poem.slug}`}>
-                            <h2 className="text-3xl font-bold mb-2 hover:text-blue-500 transition">
-                                {poem.title}
+                            <h2 className="text-3xl font-bold mb-2 hover:text-blue-500 transition"
+                               style={{ color: '#9D8189' }}>        
+                        {poem.title}
                             </h2>
                         </Link>
                         <p className="text-sm text-gray-600 mb-4">{poem.genres}</p>
@@ -134,14 +116,8 @@ export default function DashboardUserComp() {
                         <div className="flex items-center justify-between">
                             {/* Upvote Button */}
                             <div className="flex items-center space-x-4">
-                                <Button
-                                    onClick={poem.hasUpvoted ? () => handleRemoveUpvote(poem._id) : () => handleUpvote(poem._id)}
-                                    color={poem.hasUpvoted ? 'red' : 'green'}
-                                    pill
-                                >
-                                    {poem.hasUpvoted ? 'Remove Upvote' : 'Upvote'}
-                                </Button>
-                                <p className="mt-2 text-xl">{poem.upvoteCount} Upvotes</p>
+                            {poem && <UpvoteButton poemId={poem._id} />}
+                                
                             </div>
 
                             {/* Comment Button */}

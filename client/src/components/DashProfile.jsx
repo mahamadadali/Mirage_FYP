@@ -98,7 +98,9 @@ const DashProfile = () => {
 
   return (
     <div className="max-w-lg mx-auto p-3 w-full">
-      <h1 className="my-7 text-center text-3xl">Profile</h1>
+      <h1 className="my-7 text-4xl font-bold text-center dark:text-white mb-8"
+        style={{ color: '#9D8189' }}>Profile</h1>
+      
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-2">
         <div className="w-32 h-32 self-center cursor-pointer shadow-md overflow-hidden rounded-full">
