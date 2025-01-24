@@ -402,3 +402,50 @@ export const getAllDocumentsForAdmin = async (req, res, next) => {
     }
 };
 
+export const getCollaborators = async (req, res, next) => {
+    const { documentId } = req.params;
+
+    try {
+        const document = await Document.findById(documentId);
+
+        if (!document) {
+            return next(errorHandler(404, "Document not found"));
+        }
+
+        const collaborators = document.collaboratorId; // Array of collaborator user IDs
+        const users = await User.find({ '_id': { $in: collaborators } });
+
+        res.status(200).json({
+            collaborators: users,
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const removeCollaborator = async (req, res, next) => {
+    const { documentId, collaboratorId } = req.params;
+
+    try {
+        const document = await Document.findById(documentId);
+
+        if (!document) {
+            return next(errorHandler(404, "Document not found"));
+        }
+
+        // Check if the collaborator is already in the document
+        if (!document.collaboratorId.includes(collaboratorId)) {
+            return next(errorHandler(400, "Collaborator not found in this document"));
+        }
+
+        // Remove the collaborator from the list
+        document.collaboratorId = document.collaboratorId.filter(id => id !== collaboratorId);
+        await document.save();
+
+        res.status(200).json({
+            message: "Collaborator removed successfully",
+        });
+    } catch (error) {
+        next(error);
+    }
+};

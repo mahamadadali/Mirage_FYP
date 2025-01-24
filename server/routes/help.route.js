@@ -118,6 +118,6 @@ const router = express.Router();
 router.post('/send-request', verifyUser, submitComplaint);
 router.get('/user-complaints', verifyUser, getUserComplaints);
 router.get('/get-all', verifyUser, getAllComplaints);
-router.patch('/help/resolve/:id', verifyUser, resolveComplaint);
+router.patch('/help/resolve/:id', resolveComplaint);
 
 export default router;

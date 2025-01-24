@@ -18,6 +18,7 @@ import PoemPage from "./pages/PoemPage";
 import UpdateDocument from "./pages/UpdateDocument";
 import DocumentPage from "./pages/DocumentPage";
 import ScrollToTop from "./components/ScrollToTop";
+import SettingsPage from "./pages/SettingsPage";
 import DocumentEditor from "./pages/DocumentEditor"
 
 const App = () => {
@@ -31,6 +32,7 @@ const App = () => {
     <Route path = "/dashboard" element ={<Dashboard />} /> 
     <Route path = "/sign-up" element ={<SignUp />} />
     <Route path = "/log-in" element ={<LogIn />} />
+    <Route path="/settings" element ={<SettingsPage />} />
    
     {/* <Route path="/mydocuments" element ={<MyDocuments />} /> */}
     <Route path="/prompts" element ={<Prompts />} />
