@@ -5,6 +5,7 @@ import { HiOutlineChatBubbleOvalLeft } from 'react-icons/hi2';
 import DashSidebar from '../components/DashSidebar';
 import CommentSection from '../components/CommentSection';
 import UpvoteButton from '../components/UpvoteButton';
+import { IoIosArrowBack } from 'react-icons/io'; 
 
 const PoemPage = () => {
     const { poemSlug } = useParams();
@@ -95,6 +96,18 @@ const PoemPage = () => {
             <div className="md:w-56 md:flex-shrink-0">
                 <DashSidebar />
             </div>
+            
+            <div className="flex-1 min-h-screen mt-20 px-4">
+            
+                      <div className="mb-4">
+                              <button
+                                onClick={handleBack}
+                                className="flex items-center text-[#3D3A4B] text-s"
+                              >
+                                <IoIosArrowBack className="mr-2" />
+                                Back
+                              </button>
+                            </div>    
 
             {/* Main Content */}
             <main className="flex-1 flex justify-center items-start bg-gray-50 p-6">
@@ -139,15 +152,14 @@ const PoemPage = () => {
                         <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: poem?.content }} />
                     </div>
 
-                    {/* Upvote and Comment Icons */}
-                    <div>
-                    {poem && <UpvoteButton poemId={poem._id} />}
-                    <br />
-                    {poem && <CommentSection poemId={poem._id} updateCommentCount={updateCommentCount} />}
-                    
+                    <div className="flex items-center justify-between mt-4">
+  <div className="mr-6">{poem && <UpvoteButton poemId={poem._id} />}</div>
+  <div>{poem && <CommentSection poemId={poem._id} updateCommentCount={updateCommentCount} />}</div>
+
                     </div>
                 </div>
             </main>
+        </div>
         </div>
     );
 };

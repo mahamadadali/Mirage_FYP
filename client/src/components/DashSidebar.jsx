@@ -174,7 +174,7 @@ const DashSidebar = () => {
                 </Sidebar.Item>
               </Link>
             </div>
-          )}{currentUser && (
+          )}{currentUser && !currentUser.isAdmin && (
             <div className="my-2"> {/* Added margin for gap between items */}
               <Link to="/dashboard?tab=help">
                 <Sidebar.Item
@@ -188,6 +188,24 @@ const DashSidebar = () => {
               </Link>
             </div>
           )}
+          
+          {currentUser.isAdmin &&(
+            <div className="my-2"> {/* Added margin for gap between items */}
+              <Link to="/dashboard?tab=allhelp">
+                <Sidebar.Item
+                  active={tab === 'allhelp'}
+                  icon={MdHelpOutline}
+                  as="div"
+                  className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
+                >
+                  All Help
+                </Sidebar.Item>
+              </Link>
+            </div>
+          )}
+          
+          
+          
         </Sidebar.ItemGroup>
       </Sidebar.Items>
     </Sidebar>
