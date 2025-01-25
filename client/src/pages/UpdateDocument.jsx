@@ -146,7 +146,7 @@ const UpdateDocument = () => {
   };
 
   const handleSettingsClick = () => {
-    navigate('/settings'); // Navigate to the settings page when the button is clicked
+    navigate(`/settings/${documentId}`); // Navigate to the settings page when the button is clicked
   };
 
 

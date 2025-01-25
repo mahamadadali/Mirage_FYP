@@ -13,7 +13,7 @@ router.put('/updatedocument/:documentId/:userId', verifyUser, updateDocument);
 router.get('/admin/getdocuments', verifyUser , getAllDocumentsForAdmin);
 router.get("/getdocumentsforcollaboration", verifyUser, getDocumentsForCollaboration);
 
-router.get('/getcollaborators/:documentId', verifyUser, getCollaborators);
+router.get('/getcollaborators/:documentId', getCollaborators);
 router.delete('/removeCollaborator/:documentId/:collaboratorId', verifyUser, removeCollaborator);
 
 

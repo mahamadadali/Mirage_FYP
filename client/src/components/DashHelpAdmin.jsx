@@ -86,19 +86,20 @@ const DashHelpAdmin = () => {
                   <Table.Cell>{complaint.email}</Table.Cell>
                   <Table.Cell>{complaint.message}</Table.Cell>
                   <Table.Cell>
+                    
                     <Button
                       size="xs"
                       onClick={() => handleResolve(complaint._id)}
                       disabled={complaint.status === "resolved"}
-                      className={`${
-                        complaint.status === "resolved"
-                          ? "border-[#F4ACB7] bg-[#F4ACB7] text-white"
-                          : "border-[#F4ACB7] text-[#3D3A4B]"
-                      }`}
+                      style={{
+                        borderColor: '#F4ACB7',
+                        backgroundColor: complaint.status === "resolved" ? '#F4ACB7' : 'transparent',
+                        color: complaint.status === "resolved" ? 'white' : '#3D3A4B',
+                        cursor: complaint.status === "resolved" ? 'not-allowed' : 'pointer'
+                      }}
                     >
                       {complaint.status === "resolved" ? "Resolved" : "Pending"}
                     </Button>
-
                   </Table.Cell>
                 </Table.Row>
               ))}

@@ -1,26 +1,30 @@
-import express from 'express';
-import mongoose from 'mongoose';
-import dotenv from 'dotenv';
-import { Server } from 'socket.io';
-import cors from 'cors';
-import userRoutes from './routes/user.route.js';
-import authRoutes from './routes/auth.route.js';
-import helpRoutes from './routes/help.route.js';
-import poemRoutes from './routes/poem.route.js';
-import documentRoutes from './routes/document.route.js';
-import upvoteRoutes from './routes/upvote.route.js';
-import commentRoutes from './routes/comment.route.js';
-import cookieParser from 'cookie-parser';
-import Document from './models/document.model.js';
-import notificationRoutes from './routes/notification.route.js';
-import http from 'http';
+import express from "express";
+import mongoose from "mongoose";
+import dotenv from "dotenv";
+import { Server } from "socket.io";
+import cors from "cors";
+import passport from "passport";
+import session from "express-session";
+import cookieParser from "cookie-parser";
+import http from "http";
+import "./config/passport-config.js";
+import userRoutes from "./routes/user.route.js";
+import authRoutes from "./routes/auth.route.js";
+import helpRoutes from "./routes/help.route.js";
+import poemRoutes from "./routes/poem.route.js";
+import documentRoutes from "./routes/document.route.js";
+import upvoteRoutes from "./routes/upvote.route.js";
+import commentRoutes from "./routes/comment.route.js";
+import notificationRoutes from "./routes/notification.route.js";
+import Document from "./models/document.model.js";
+import "./config/passport-config.js"; // Import Google OAuth strategy setup
 
 dotenv.config();
 
 // Connect to MongoDB
 mongoose.connect(process.env.MONGO)
-  .then(() => console.log('MongoDB is Connected!'))
-  .catch(err => console.log(err));
+  .then(() => console.log("MongoDB is Connected!"))
+  .catch((err) => console.log(err));
 
 const app = express();
 const server = http.createServer(app);
@@ -35,9 +39,9 @@ const io = new Server(server, {
 
 const defaultValue = "";
 
+// Socket.io event handling
 io.on("connection", (socket) => {
   console.log("New client connected");
-  // console.log("socket.client.conn"+ socket.client.conn,"request:"+ socket.client.request);
 
   socket.on("get-document", async (documentId) => {
     try {
@@ -83,18 +87,32 @@ app.use(express.json());
 app.use(cors());
 app.use(cookieParser());
 
+// Session management (required for Passport.js)
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET || "your-secret-key",
+    resave: false,
+    saveUninitialized: true,
+    cookie: { secure: false }, // Set to true if using HTTPS in production
+  })
+);
+
+app.use(passport.initialize());
+app.use(passport.session());
+
 // Routes
 app.use("/api/user", userRoutes);
 app.use("/api/auth", authRoutes);
-app.use('/api', helpRoutes);
+app.use("/login", authRoutes);
+app.use("/api", helpRoutes);
 app.use("/api/poem", poemRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/document", documentRoutes);
-app.use('/api/upvote', upvoteRoutes);
-app.use('/api/comment', commentRoutes);
+app.use("/api/upvote", upvoteRoutes);
+app.use("/api/comment", commentRoutes);
 
 // Test route
-app.get('/', (req, res) => {
+app.get("/", (req, res) => {
   res.send("Hello from node API server!");
 });
 
@@ -113,22 +131,3 @@ app.use((err, req, res, next) => {
 server.listen(3000, () => {
   console.log("Server is running on port 3000!");
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
