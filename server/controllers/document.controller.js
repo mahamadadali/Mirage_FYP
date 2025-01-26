@@ -1,5 +1,6 @@
 import { errorHandler } from "../utils/error.js";
 import Document from "../models/document.model.js";
+import Notification from '../models/notification.model.js';  
 import User from "../models/user.model.js";
 
 export const createDocument = async (req, res, next) => {
@@ -29,225 +30,6 @@ export const createDocument = async (req, res, next) => {
     }
 
 };
-
-
-// // export const getDocuments = async (req, res, next) => {
-
-// //     try {
-
-// //         const startIndex = parseInt(req.query.startIndex) ||  0;
-        
-// //         const limit = parseInt(req.query.limit) || 9;
-
-// //         const sortDirection = req.query.order === 'asc' ? 1 : -1;
-
-// //         const documents = await Document.find({
-// //             ...(req.query.userId && { userId: req.query.userId}),
-// //             ...(req.query.genres && { genre: req.query.genres}),
-// //             ...(req.query.slug && { slug: req.query.slug}),
-// //             ...(req.query.documentId && { _id: req.query.documentId}),
-// //             ...(req.query.collaboratorId && { collaboratorIds: { $in: [req.query.collaboratorId]}}),
-// //             ...(req.query.searchTerm && { 
-// //                 $or: [
-// //                     { title: {$regex: req.query.searchTerm, $options: 'i'} },
-// //                     { content: {$regex: req.query.searchTerm, $options: 'i'} },  
-
-// //                 ],
-// //             }),
-// //         }).sort({ updatedAt: sortDirection }).skip(startIndex).limit(limit);
-
-// //         const totalDocuments = await Document.countDocuments();
-
-// //         const now = new Date();
-
-// //         const oneMonthAgo = new Date(
-// //             now.getFullYear(),
-// //             now.getMonth() -1,
-// //             now.getDate()
-// //         );
-
-// //         const lastMonthDocuments = await Document.find({
-// //             createdAt: { $gte: oneMonthAgo },
-// //         })
-
-// //         res.status(200).json({
-// //             documents,
-// //             totalDocuments,
-// //             lastMonthDocuments,
-// //         });
-        
-
-// //     } catch (error) {
-// //         next(error);
-// //         }
-// // };
-
-// export const getDocuments = async (req, res, next) => {
-//     try {
-//         const {
-//             userId,
-//             collaboratorId,
-//             genres,
-//             slug,
-//             documentId,
-//             searchTerm,
-//             order = 'desc',
-//             startIndex = 0,
-//             limit = 9,
-//         } = req.query;
-
-//         const sortDirection = order === 'asc' ? 1 : -1;
-
-//         // Construct query with both userId and collaboratorId conditions
-//         const query = {
-//             $or: [
-//                 { userId },
-//                 { collaboratorId },
-//             ],
-//             ...(genres && { genre: genres }),
-//             ...(slug && { slug }),
-//             ...(documentId && { _id: documentId }),
-//             ...(searchTerm && {
-//                 $or: [
-//                     { title: { $regex: searchTerm, $options: 'i' } },
-//                     { content: { $regex: searchTerm, $options: 'i' } },
-//                 ],
-//             }),
-//         };
-
-//         // Fetch documents
-//         const documents = await Document.find(query)
-//             .sort({ updatedAt: sortDirection })
-//             .skip(parseInt(startIndex))
-//             .limit(parseInt(limit));
-
-//         // Count total documents for pagination
-//         const totalDocuments = await Document.countDocuments(query);
-
-//         // Get documents created in the last month (optional part of response)
-//         const oneMonthAgo = new Date();
-//         oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
-//         const lastMonthDocuments = await Document.find({
-//             createdAt: { $gte: oneMonthAgo },
-//         });
-
-//         res.status(200).json({
-//             documents,
-//             totalDocuments,
-//             lastMonthDocuments,
-//         });
-//     } catch (error) {
-//         next(error);
-//     }
-// };
-
-
-// export const deleteDocument = async (req, res, next) => {
-//     if (!req.user.isAdmin && req.user.id !== req.params.userId) {
-//         return next(errorHandler(403, "You are not Authorized to Delete this Document"));
-//     }
-
-//     try {
-//         await Document.findByIdAndDelete(req.params.documentId);
-//         res.status(200).json("Post has been Deleted")
-//     } catch (error) {
-//         next(error);
-//     }
-// };
-
-
-
-// export const updateDocument = async (req, res, next) => {
-//     if (!req.user || req.user.id !== req.params.userId) {
-//         return next(errorHandler(403, "You are not authorized to update this document"));
-//     }
-
-//     try {
-//         const updatedDocument = await Document.findByIdAndUpdate(req.params.documentId, {
-//          $set: {
-//             title: req.body.title,
-//             content: req.body.content,
-//             genres: req.body.genres,
-//          },   
-//         },
-//         { new: true}
-//     );
-//     res.status(200).json(updatedDocument);
-//     } catch (error) {
-//         next(error);
-//     }
-// };
-
-
-// export const getAllDocumentsForAdmin = async (req, res, next) => {
-//     if (!req.user.isAdmin) {
-//         return next(errorHandler(403, "UnAuthorized"));
-//     }
-
-//     try {
-//         const startIndex = parseInt(req.query.startIndex) || 0;
-//         const limit = parseInt(req.query.limit) || 9;
-//         const sortDirection = req.query.order === 'asc' ? 1 : -1;
-
-//         const documents = await Document.find()
-//             .sort({ updatedAt: sortDirection })
-//             .skip(startIndex)
-//             .limit(limit);
-
-//         const totalDocuments = await Document.countDocuments();
-
-//         const now = new Date();
-//         const oneMonthAgo = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate());
-
-//         const lastMonthDocuments = await Document.countDocuments({
-//             createdAt: { $gte: oneMonthAgo },
-//         });
-
-//         res.status(200).json({
-//             documents,
-//             totalDocuments,
-//             lastMonthDocuments,
-//         });
-//     } catch (error) {
-//         next(error);
-//     }
-// };
-
-
-// // Collab Table
-// export const getDocumentsForCollaboration = async (req, res, next) => {
-//     if (!req.user) {
-//         return next(errorHandler(403, "You are not authorized"));
-//     }
-//     // console.log("msg:"+JSON.stringify(req.user._id));
-//     const {
-//         userId,
-//     } = req.query;
-//     try {
-//         // Find documents where neither the userId nor collaboratorId match the logged-in user
-//         const documents = await Document.find({
-//             $and: [
-//                 { userId: { $ne: userId } },  // Exclude documents where userId is the logged-in user
-//                 { collaboratorId: { $ne: userId } }  // Exclude documents where the logged-in user is a collaborator
-//             ]
-//         }).select('_id title prompt userId updatedAt'); // Include userId and other necessary fields
-
-//         // Fetch the usernames for each document's userId
-//         const documentsWithUsernames = await Promise.all(documents.map(async (document) => {
-//             const user = await User.findById(document.userId).select('username'); // Find user by userId
-//             return {
-//                 ...document.toObject(),
-//                 username: user.username, // Add username to the document data
-//             };
-//         }));
-
-//         res.status(200).json(documentsWithUsernames);
-//     } catch (error) {
-//         next(error);
-//     }
-// };
-
-
 export const getDocuments = async (req, res, next) => {
     try {
         const {
@@ -447,5 +229,88 @@ export const removeCollaborator = async (req, res, next) => {
         });
     } catch (error) {
         next(error);
+    }
+};
+
+// // Controller to add a user as a collaborator
+// export const addCollaborator = async (req, res, next) => {
+//     const { documentId, senderId } = req.params;
+  
+//     try {
+//       const document = await Document.findById(documentId);
+  
+//       if (!document) {
+//         return next(errorHandler(404, "Document not found"));
+//       }
+  
+//       // Add senderId to collaboratorIds
+//       if (document.collaboratorId.includes(senderId)) {
+//         return res.status(400).json({ message: "User is already a collaborator" });
+//       }
+  
+//       document.collaboratorId.push(senderId);
+//       await document.save();
+  
+//       // Optional: Update notification status to mark it as read (collaboration request accepted)
+//       await Notification.updateMany(
+//         { doc: documentId, sender: senderId, isRead: false },
+//         { $set: { isRead: true } }
+//       );
+  
+//       const newCollaborator = await User.findById(senderId);
+//       res.status(200).json({ message: "Collaborator added successfully", newCollaborator });
+//     } catch (error) {
+//       next(error);
+//     }
+//   };
+  
+export const addCollaborator = async (req, res, next) => {
+    const { documentId, senderId } = req.params;
+  
+    try {
+      const document = await Document.findById(documentId);
+  
+      if (!document) {
+        return next(errorHandler(404, "Document not found"));
+      }
+  
+      // Check if the user is already a collaborator
+      if (document.collaboratorId.includes(senderId)) {
+        // If user is already a collaborator, delete the notification
+        console.log("User is already a collaborator. Attempting to delete notification...");
+        
+        const notificationDeleted = await Notification.findOneAndDelete({
+          doc: documentId,
+          sender: senderId,
+          notification: 'access_request', // Ensure this is the correct type of notification
+        });
+
+        // Check if notification was deleted
+        if (notificationDeleted) {
+          console.log("Notification deleted successfully");
+        } else {
+          console.log("No notification found to delete");
+        }
+
+        // Respond with the "User is already a collaborator" message
+        return res.status(400).json({ message: "User is already a collaborator" });
+      }
+  
+      // Add senderId to collaboratorIds if not already a collaborator
+      document.collaboratorId.push(senderId);
+      await document.save();
+  
+      // Optional: Update notification status to mark it as read (collaboration request accepted)
+      await Notification.updateMany(
+        { doc: documentId, sender: senderId, isRead: false },
+        { $set: { isRead: true } }
+      );
+  
+      // Fetch the newly added collaborator's details
+      const newCollaborator = await User.findById(senderId);
+      res.status(200).json({ message: "Collaborator added successfully", newCollaborator });
+    } catch (error) {
+      console.error("Error in addCollaborator:", error);
+      next(error);
     }
 };

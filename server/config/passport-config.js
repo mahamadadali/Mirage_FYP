@@ -11,7 +11,6 @@ passport.use(
     },
     async (accessToken, refreshToken, profile, done) => {
         try {
-          // Find or create a user in your database
           let user = await User.findOne({ googleId: profile.id });
   
           if (!user) {
@@ -24,7 +23,6 @@ passport.use(
           }
   
           return done(null, user);
-          //return done(null,  { success: true, redirectTo: "/dashboard" }); // Pass the user to the next middleware
         } catch (error) {
           return done(error, null);
         }
@@ -33,7 +31,7 @@ passport.use(
   );
   
   passport.serializeUser((user, done) => {
-    done(null, user.id); // Save user ID in the session
+    done(null, user.id); 
   });
   
   passport.deserializeUser(async (id, done) => {
@@ -46,29 +44,3 @@ passport.use(
   });
   
   export default passport;
-//     async (issuer, profile, cb) => {
-//       // Log the Google profile for debugging
-//       console.log("Google profile:", profile);
-
-//       // Save the user in your database if needed
-//       // Example: Check if user exists, otherwise create a new one
-//       const user = {
-//         googleId: profile.id,
-//         displayName: profile.displayName,
-//         emails: profile.emails,
-//       };
-
-//       // Pass user to session
-//       cb(null, user);
-//     }
-//   )
-// );
-
-// // Serialize and deserialize user for session management
-// passport.serializeUser((user, done) => {
-//   done(null, user);
-// });
-
-// passport.deserializeUser((user, done) => {
-//   done(null, user);
-// });

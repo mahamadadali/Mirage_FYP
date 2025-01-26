@@ -6,7 +6,8 @@ import {
     deleteNotification,
     getAllNotifications,
     getNotificationCount,
-    markNotificationsAsRead
+    markNotificationsAsRead,
+    getPendingRequests
 } from '../controllers/notification.controller.js'; // Import the controller functions
 
 
@@ -19,5 +20,5 @@ router.get('/:receiver', verifyUser, getNotifications);
 router.get('/all/:receiver', verifyUser, getAllNotifications);
 router.patch('/markAsRead/:receiver', markNotificationsAsRead);
 router.delete('/:id', verifyUser, deleteNotification);
-
+router.get('/getPendingRequests/:documentId', getPendingRequests);
 export default router;

@@ -1,6 +1,6 @@
 import express from 'express'; 
 import { verifyUser  } from '../utils/verifyUser.js';
-import { createDocument, deleteDocument, getDocumentsForCollaboration, getAllDocumentsForAdmin, getDocuments, updateDocument, getCollaborators, removeCollaborator } from '../controllers/document.controller.js'; 
+import { createDocument, deleteDocument, getDocumentsForCollaboration, getAllDocumentsForAdmin, getDocuments, updateDocument, getCollaborators, removeCollaborator, addCollaborator } from '../controllers/document.controller.js'; 
 
 
 const router = express.Router(); 
@@ -15,6 +15,6 @@ router.get("/getdocumentsforcollaboration", verifyUser, getDocumentsForCollabora
 
 router.get('/getcollaborators/:documentId', getCollaborators);
 router.delete('/removeCollaborator/:documentId/:collaboratorId', verifyUser, removeCollaborator);
-
+router.post('/addCollaborator/:documentId/:senderId', addCollaborator);
 
 export default router; 
