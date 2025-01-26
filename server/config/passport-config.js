@@ -23,7 +23,8 @@ passport.use(
             console.log(profile);
           }
   
-          return done(null,  { success: true, redirectTo: "/dashboard" }); // Pass the user to the next middleware
+          return done(null, user);
+          //return done(null,  { success: true, redirectTo: "/dashboard" }); // Pass the user to the next middleware
         } catch (error) {
           return done(error, null);
         }
