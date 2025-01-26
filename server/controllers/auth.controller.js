@@ -88,10 +88,51 @@ export const getUserInfo = async (req, res, next) => {
     }
   };
 
+  export const googleCallback = (req, res) => {
+    try {
+      const token = jwt.sign(
+        { id: req.user._id, email: req.user.email, isAdmin: req.user.isAdmin },
+        process.env.JWT_SECRET,
+        { expiresIn: "7d" }
+      );
+  
+      // Set the token as a cookie
+      res.cookie("access_token", token, { httpOnly: true });
+  
+      // Redirect to the dashboard
+      res.redirect("http://localhost:5173/dashboard");
+    } catch (error) {
+      res.status(500).json({ success: false, message: "Authentication failed" });
+    }
+  };
 
 
-// export const googleCallback = (req, res) => {
+// // export const googleCallback = (req, res) => {
+// //   try {
+// //     // Generate a JWT token after successful authentication
+// //     const token = jwt.sign(
+// //       { id: req.user._id, email: req.user.email, isAdmin: req.user.isAdmin },
+// //       process.env.JWT_SECRET,
+// //       { expiresIn: "7d" }
+// //     );
+
+// //     // Respond with token or set a cookie
+// //     res
+// //       .status(200)
+// //       .cookie("access_token", token, { httpOnly: true })
+// //       .json({ success: true, token, user: req.user })
+// //       .redirect("http://localhost:5173/dashboard");
+// //   } catch (error) {
+// //     res.status(500).json({ success: false, message: "Authentication failed" });
+// //   }
+// // };
+// export const googleCallback = async (req, res) => {
 //   try {
+//     // Check if the user has been authenticated and a response has already been sent
+//     if (res.headersSent) {
+//       return; // Exit if a response has already been sent.
+//     }
+
 //     // Generate a JWT token after successful authentication
 //     const token = jwt.sign(
 //       { id: req.user._id, email: req.user.email, isAdmin: req.user.isAdmin },
@@ -103,40 +144,16 @@ export const getUserInfo = async (req, res, next) => {
 //     res
 //       .status(200)
 //       .cookie("access_token", token, { httpOnly: true })
-//       .json({ success: true, token, user: req.user })
-//       .redirect("http://localhost:5173/dashboard");
+//       .json({ success: true, token, user: req.user });
+
+//     // Return to avoid any further code execution
+//     return;
+
 //   } catch (error) {
-//     res.status(500).json({ success: false, message: "Authentication failed" });
+//     // If an error occurs, handle it and send a response
+//     if (!res.headersSent) {
+//       res.status(500).json({ success: false, message: "Authentication failed" });
+//     }
 //   }
 // };
-export const googleCallback = async (req, res) => {
-    try {
-      // Check if the user has been authenticated and a response has already been sent
-      if (res.headersSent) {
-        return; // Exit if a response has already been sent.
-      }
-  
-      // Generate a JWT token after successful authentication
-      const token = jwt.sign(
-        { id: req.user._id, email: req.user.email },
-        process.env.JWT_SECRET,
-        { expiresIn: "7d" }
-      );
-  
-      // Respond with token or set a cookie
-      res
-        .status(200)
-        .cookie("access_token", token, { httpOnly: true })
-        .json({ success: true, token, user: req.user });
-  
-      // Return to avoid any further code execution
-      return;
-  
-    } catch (error) {
-      // If an error occurs, handle it and send a response
-      if (!res.headersSent) {
-        res.status(500).json({ success: false, message: "Authentication failed" });
-      }
-    }
-  };
   
