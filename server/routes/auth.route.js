@@ -1,6 +1,6 @@
 import express from "express";
 import passport from "passport";
-import { signup, login, googleCallback } from "../controllers/auth.controller.js";
+import { signup, login, googleCallback, getUser } from "../controllers/auth.controller.js";
 
 
 const router = express.Router();
@@ -14,7 +14,7 @@ router.get(
   // Callback route for Google to redirect to after login
   router.get(
     "/google/callback",
-    passport.authenticate("google", { session: false }),
+    passport.authenticate("google", { session: true }),
     googleCallback
   );
 
@@ -28,6 +28,7 @@ router.get("/logout", (req, res) => {
   
   router.post("/signup", signup);
   router.post("/login", login);
+  router.get("/user", getUser);
   
   export default router;
 
