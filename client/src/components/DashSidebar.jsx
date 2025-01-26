@@ -25,6 +25,11 @@ const DashSidebar = () => {
     }
   }, [location.search]);
 
+  if (!currentUser) {
+    return <div>Loading...</div>; // or any other loading component
+  }
+  
+
   return (
     <Sidebar style={{ backgroundColor: '#FFCAD4' }} className="w-full p-2">
       <Sidebar.Items >
