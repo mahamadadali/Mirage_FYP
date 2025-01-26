@@ -87,3 +87,24 @@ export const getUserInfo = async (req, res, next) => {
       next(error);
     }
   };
+
+
+
+export const googleCallback = (req, res) => {
+  try {
+    // Generate a JWT token after successful authentication
+    const token = jwt.sign(
+      { id: req.user._id, email: req.user.email },
+      process.env.JWT_SECRET,
+      { expiresIn: "7d" }
+    );
+
+    // Respond with token or set a cookie
+    res
+      .status(200)
+      .cookie("access_token", token, { httpOnly: true })
+      .json({ success: true, token, user: req.user });
+  } catch (error) {
+    res.status(500).json({ success: false, message: "Authentication failed" });
+  }
+};

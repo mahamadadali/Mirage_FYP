@@ -3,11 +3,11 @@ import mongoose from "mongoose";
 import dotenv from "dotenv";
 import { Server } from "socket.io";
 import cors from "cors";
-import passport from "passport";
 import session from "express-session";
 import cookieParser from "cookie-parser";
 import http from "http";
-import "./config/passport-config.js";
+import passport from "passport";
+import passportConfig from "./config/passport-config.js";
 import userRoutes from "./routes/user.route.js";
 import authRoutes from "./routes/auth.route.js";
 import helpRoutes from "./routes/help.route.js";
@@ -17,7 +17,6 @@ import upvoteRoutes from "./routes/upvote.route.js";
 import commentRoutes from "./routes/comment.route.js";
 import notificationRoutes from "./routes/notification.route.js";
 import Document from "./models/document.model.js";
-import "./config/passport-config.js"; // Import Google OAuth strategy setup
 
 dotenv.config();
 
@@ -36,6 +35,7 @@ const io = new Server(server, {
     methods: ["GET", "POST", "PUT", "DELETE"],
   },
 });
+
 
 const defaultValue = "";
 
@@ -87,10 +87,11 @@ app.use(express.json());
 app.use(cors());
 app.use(cookieParser());
 
+
 // Session management (required for Passport.js)
 app.use(
   session({
-    secret: process.env.SESSION_SECRET || "your-secret-key",
+    secret: process.env.SESSION_SECRET || "N89df#2D$M~M*@bVdfq2!3lPaQ",
     resave: false,
     saveUninitialized: true,
     cookie: { secure: false }, // Set to true if using HTTPS in production
