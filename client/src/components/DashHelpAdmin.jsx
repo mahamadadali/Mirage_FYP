@@ -59,7 +59,8 @@ const DashHelpAdmin = () => {
   return (
     <div className="min-h-screen mt-20">
       <div className="p-4 max-w-5xl mx-auto">
-        <h1 className="text-3xl font-bold text-center mb-6">Admin Help Dashboard</h1>
+        <h1 className="text-3xl font-bold text-center mb-6"
+        style={{ color: '#9D8189' }}>Admin Help Dashboard</h1>
 
         {loading && (
           <div className="text-center">
@@ -76,9 +77,9 @@ const DashHelpAdmin = () => {
         {complaints.length > 0 && (
           <Table className="mt-4">
             <Table.Head>
-              <Table.HeadCell>Email</Table.HeadCell>
-              <Table.HeadCell>Complaint</Table.HeadCell>
-              <Table.HeadCell>Actions</Table.HeadCell>
+              <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Email</Table.HeadCell>
+              <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Complaint</Table.HeadCell>
+              <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Actions</Table.HeadCell>
             </Table.Head>
             <Table.Body>
               {complaints.map((complaint) => (
