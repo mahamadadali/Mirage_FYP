@@ -108,10 +108,10 @@ const DashPoems = () => {
         <>
           <Table>
             <Table.Head>
-              <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Date Updated</Table.HeadCell>
-              <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Post Title</Table.HeadCell>
-              <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Genre</Table.HeadCell>
-              <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Delete</Table.HeadCell>
+              <Table.HeadCell>Date Updated</Table.HeadCell>
+              <Table.HeadCell>Post Title</Table.HeadCell>
+              <Table.HeadCell>Genre</Table.HeadCell>
+              <Table.HeadCell>Delete</Table.HeadCell>
               {/* <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>
                 <span> Edit</span>
               </Table.HeadCell> */}

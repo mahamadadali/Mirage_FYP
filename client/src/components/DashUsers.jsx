@@ -73,17 +73,19 @@ const DashUsers = () => {
 
   return (
     <div className='table-auto overflow-x-scroll md:mx-auto p-5 scrollbar scrollbar-track-slate-100 scrollbar'>
+        <h1 className="text-3xl font-bold text-center mb-6"
+        style={{ color: '#9D8189' }}>All Users</h1>
 
       {currentUser.isAdmin && users.length > 0 ? (
         <>
 
           <Table hoverable className="shadow-md">
             <Table.Head >
-              <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Date Created</Table.HeadCell>
-              <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Username</Table.HeadCell>
-              <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Email</Table.HeadCell>
-              <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Admin</Table.HeadCell>
-              <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Delete</Table.HeadCell>
+              <Table.HeadCell>Date Created</Table.HeadCell>
+              <Table.HeadCell>Username</Table.HeadCell>
+              <Table.HeadCell>Email</Table.HeadCell>
+              <Table.HeadCell>Admin</Table.HeadCell>
+              <Table.HeadCell>Delete</Table.HeadCell>
             </Table.Head>
 
             {users.map((user) => (

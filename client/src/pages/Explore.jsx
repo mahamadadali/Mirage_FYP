@@ -51,8 +51,8 @@ const Explore = () => {
               <DashProfile />
             ) : (
               <div>
-                <h1 className="font-semibold dark:text-white text-4xl text-center"
-                style={{ color: '#9D8189' }}>Explore</h1>
+                <h1 className="text-3xl font-bold text-center mb-6"
+        style={{ color: '#9D8189' }}>Explore</h1>
               
                 {/* PoetryGenres component */}
                 <PoetryGenres />

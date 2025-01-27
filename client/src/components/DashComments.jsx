@@ -74,16 +74,18 @@ const DashComments = () => {
   return (
     <div className='table-auto overflow-x-scroll md:mx-auto p-5 scrollbar scrollbar-track-slate-100 scrollbar'>
 
+
+        <h1 className="text-3xl font-bold text-center mb-6"
+        style={{ color: '#9D8189' }}>All Comments</h1>
       {currentUser.isAdmin && comments.length > 0 ? (
         <>
 
           <Table hoverable className="shadow-md">
             <Table.Head >
-              <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Date Updated</Table.HeadCell>
-              <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Comment Content</Table.HeadCell>
-              <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>PostId</Table.HeadCell>
-              <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>UserId</Table.HeadCell>
-              <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Delete</Table.HeadCell>
+              <Table.HeadCell>Date Updated</Table.HeadCell>
+              <Table.HeadCell>Comment Content</Table.HeadCell>
+              <Table.HeadCell>PostId</Table.HeadCell>
+              <Table.HeadCell>Delete</Table.HeadCell>
             </Table.Head>
 
             {comments.map((comment) => (

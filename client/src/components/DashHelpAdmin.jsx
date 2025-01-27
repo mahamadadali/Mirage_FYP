@@ -77,9 +77,9 @@ const DashHelpAdmin = () => {
         {complaints.length > 0 && (
           <Table className="mt-4">
             <Table.Head>
-              <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Email</Table.HeadCell>
-              <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Complaint</Table.HeadCell>
-              <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>Actions</Table.HeadCell>
+              <Table.HeadCell>Email</Table.HeadCell>
+              <Table.HeadCell>Complaint</Table.HeadCell>
+              <Table.HeadCell>Actions</Table.HeadCell>
             </Table.Head>
             <Table.Body>
               {complaints.map((complaint) => (

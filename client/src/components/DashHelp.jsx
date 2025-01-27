@@ -39,8 +39,8 @@ const DashHelp = () => {
     <div className="min-h-screen mt-20 p-6">
       <div className="max-w-4xl mx-auto">
         <div className="flex justify-between items-center mb-4">
-        <h1 className="text-4xl font-bold text-center dark:text-white mb-8"
-            style={{ color: '#9D8189' }}>Help Dashboard</h1>
+        <h1 className="text-3xl font-bold text-center mb-6"
+        style={{ color: '#9D8189' }}>Help</h1>
           <Link to="/help">
             <Button style={{ backgroundColor: '#F4ACB7' }} className="hover:bg-[#913247] text-white">
               Get Help
