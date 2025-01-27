@@ -31,60 +31,60 @@ export const createDocument = async (req, res, next) => {
 
 };
 
-// export const getDocuments = async (req, res, next) => {
-//     try {
-//         const {
-//             userId,
-//             collaboratorId,
-//             genres,
-//             slug,
-//             documentId,
-//             searchTerm,
-//             order = 'desc',
-//             startIndex = 0,
-//             limit = 9,
-//         } = req.query;
+export const getDocuments = async (req, res, next) => {
+    try {
+        const {
+            userId,
+            collaboratorId,
+            genres,
+            slug,
+            documentId,
+            searchTerm,
+            order = 'desc',
+            startIndex = 0,
+            limit = 9,
+        } = req.query;
 
-//         const sortDirection = order === 'asc' ? 1 : -1;
+        const sortDirection = order === 'asc' ? 1 : -1;
 
-//         const query = {
-//             $or: [
-//                 { userId },
-//                 { collaboratorIds: { $in: [collaboratorId] } }, // Handle collaboratorId as an array
-//             ],
-//             ...(genres && { genres }), // Fix genre query condition
-//             ...(slug && { slug }),
-//             ...(documentId && { _id: documentId }),
-//             ...(searchTerm && {
-//                 $or: [
-//                     { title: { $regex: searchTerm, $options: 'i' } },
-//                     { content: { $regex: searchTerm, $options: 'i' } },
-//                 ],
-//             }),
-//         };
+        const query = {
+            $or: [
+                { userId },
+                { collaboratorIds: { $in: [collaboratorId] } }, // Handle collaboratorId as an array
+            ],
+            ...(genres && { genres }), // Fix genre query condition
+            ...(slug && { slug }),
+            ...(documentId && { _id: documentId }),
+            ...(searchTerm && {
+                $or: [
+                    { title: { $regex: searchTerm, $options: 'i' } },
+                    { content: { $regex: searchTerm, $options: 'i' } },
+                ],
+            }),
+        };
 
-//         const documents = await Document.find(query)
-//             .sort({ updatedAt: sortDirection })
-//             .skip(parseInt(startIndex))
-//             .limit(parseInt(limit));
+        const documents = await Document.find(query)
+            .sort({ updatedAt: sortDirection })
+            .skip(parseInt(startIndex))
+            .limit(parseInt(limit));
 
-//         const totalDocuments = await Document.countDocuments(query);
+        const totalDocuments = await Document.countDocuments(query);
 
-//         const oneMonthAgo = new Date();
-//         oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
-//         const lastMonthDocuments = await Document.find({
-//             createdAt: { $gte: oneMonthAgo },
-//         });
+        const oneMonthAgo = new Date();
+        oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
+        const lastMonthDocuments = await Document.find({
+            createdAt: { $gte: oneMonthAgo },
+        });
 
-//         res.status(200).json({
-//             documents,
-//             totalDocuments,
-//             lastMonthDocuments,
-//         });
-//     } catch (error) {
-//         next(error);
-//     }
-// };
+        res.status(200).json({
+            documents,
+            totalDocuments,
+            lastMonthDocuments,
+        });
+    } catch (error) {
+        next(error);
+    }
+};
 
 export const deleteDocument = async (req, res, next) => {
     if (!req.user.isAdmin && req.user.id !== req.params.userId) {
@@ -316,7 +316,7 @@ export const addCollaborator = async (req, res, next) => {
     }
 };
 
-export const getDocuments = async (req, res, next) => {
+export const getDocument = async (req, res, next) => {
     try {
         const {
             userId,

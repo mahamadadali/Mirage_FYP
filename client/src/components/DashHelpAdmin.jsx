@@ -59,8 +59,7 @@ const DashHelpAdmin = () => {
   return (
     <div className="min-h-screen mt-20">
       <div className="p-4 max-w-5xl mx-auto">
-        <h1 className="text-3xl font-bold text-center mb-6"
-        style={{ color: '#9D8189' }}>Admin Help Dashboard</h1>
+        <h1 className="text-3xl font-bold text-center mb-6">Admin Help Dashboard</h1>
 
         {loading && (
           <div className="text-center">
