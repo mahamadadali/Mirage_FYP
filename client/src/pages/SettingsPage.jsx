@@ -146,7 +146,7 @@ const SettingsPage = () => {
                       <Button
                         onClick={() => handleRemoveCollaborator(collaborator._id)}
                         style={{
-                          backgroundColor: "#e74c3c",
+                          backgroundColor: "#F4ACB7",
                           color: "#fff",
                           padding: "8px 20px",
                         }}
@@ -181,7 +181,7 @@ const SettingsPage = () => {
                         <Button
                           onClick={() => handleAddCollaborator(request.senderId)}
                           style={{
-                            backgroundColor: "#2ecc71", // Green background for add
+                            backgroundColor: "#F4ACB7", // Green background for add
                             color: "#fff",
                             padding: "8px 20px",
                           }}

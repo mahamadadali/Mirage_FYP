@@ -30,60 +30,61 @@ export const createDocument = async (req, res, next) => {
     }
 
 };
-export const getDocuments = async (req, res, next) => {
-    try {
-        const {
-            userId,
-            collaboratorId,
-            genres,
-            slug,
-            documentId,
-            searchTerm,
-            order = 'desc',
-            startIndex = 0,
-            limit = 9,
-        } = req.query;
 
-        const sortDirection = order === 'asc' ? 1 : -1;
+// export const getDocuments = async (req, res, next) => {
+//     try {
+//         const {
+//             userId,
+//             collaboratorId,
+//             genres,
+//             slug,
+//             documentId,
+//             searchTerm,
+//             order = 'desc',
+//             startIndex = 0,
+//             limit = 9,
+//         } = req.query;
 
-        const query = {
-            $or: [
-                { userId },
-                { collaboratorIds: { $in: [collaboratorId] } }, // Handle collaboratorId as an array
-            ],
-            ...(genres && { genres }), // Fix genre query condition
-            ...(slug && { slug }),
-            ...(documentId && { _id: documentId }),
-            ...(searchTerm && {
-                $or: [
-                    { title: { $regex: searchTerm, $options: 'i' } },
-                    { content: { $regex: searchTerm, $options: 'i' } },
-                ],
-            }),
-        };
+//         const sortDirection = order === 'asc' ? 1 : -1;
 
-        const documents = await Document.find(query)
-            .sort({ updatedAt: sortDirection })
-            .skip(parseInt(startIndex))
-            .limit(parseInt(limit));
+//         const query = {
+//             $or: [
+//                 { userId },
+//                 { collaboratorIds: { $in: [collaboratorId] } }, // Handle collaboratorId as an array
+//             ],
+//             ...(genres && { genres }), // Fix genre query condition
+//             ...(slug && { slug }),
+//             ...(documentId && { _id: documentId }),
+//             ...(searchTerm && {
+//                 $or: [
+//                     { title: { $regex: searchTerm, $options: 'i' } },
+//                     { content: { $regex: searchTerm, $options: 'i' } },
+//                 ],
+//             }),
+//         };
 
-        const totalDocuments = await Document.countDocuments(query);
+//         const documents = await Document.find(query)
+//             .sort({ updatedAt: sortDirection })
+//             .skip(parseInt(startIndex))
+//             .limit(parseInt(limit));
 
-        const oneMonthAgo = new Date();
-        oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
-        const lastMonthDocuments = await Document.find({
-            createdAt: { $gte: oneMonthAgo },
-        });
+//         const totalDocuments = await Document.countDocuments(query);
 
-        res.status(200).json({
-            documents,
-            totalDocuments,
-            lastMonthDocuments,
-        });
-    } catch (error) {
-        next(error);
-    }
-};
+//         const oneMonthAgo = new Date();
+//         oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
+//         const lastMonthDocuments = await Document.find({
+//             createdAt: { $gte: oneMonthAgo },
+//         });
+
+//         res.status(200).json({
+//             documents,
+//             totalDocuments,
+//             lastMonthDocuments,
+//         });
+//     } catch (error) {
+//         next(error);
+//     }
+// };
 
 export const deleteDocument = async (req, res, next) => {
     if (!req.user.isAdmin && req.user.id !== req.params.userId) {
@@ -119,36 +120,36 @@ export const updateDocument = async (req, res, next) => {
     }
 };
 
-export const getDocumentsForCollaboration = async (req, res, next) => {
-    if (!req.user) {
-        return next(errorHandler(403, "You are not authorized"));
-    }
+// export const getDocumentsForCollaboration = async (req, res, next) => {
+//     if (!req.user) {
+//         return next(errorHandler(403, "You are not authorized"));
+//     }
 
-    const { userId } = req.query;
+//     const { userId } = req.query;
 
-    try {
-        // Find documents where neither the userId nor collaboratorIds include the logged-in user
-        const documents = await Document.find({
-            $and: [
-                { userId: { $ne: userId } },  // Exclude documents where userId is the logged-in user
-                { collaboratorIds: { $ne: userId } },  // Exclude documents where the logged-in user is a collaborator
-            ],
-        }).select('_id title prompt userId updatedAt');
+//     try {
+//         // Find documents where neither the userId nor collaboratorIds include the logged-in user
+//         const documents = await Document.find({
+//             $and: [
+//                 { userId: { $ne: userId } },  // Exclude documents where userId is the logged-in user
+//                 { collaboratorIds: { $ne: userId } },  // Exclude documents where the logged-in user is a collaborator
+//             ],
+//         }).select('_id title prompt userId updatedAt');
 
-        // Fetch the usernames for each document's userId
-        const documentsWithUsernames = await Promise.all(documents.map(async (document) => {
-            const user = await User.findById(document.userId).select('username');
-            return {
-                ...document.toObject(),
-                username: user.username,
-            };
-        }));
+//         // Fetch the usernames for each document's userId
+//         const documentsWithUsernames = await Promise.all(documents.map(async (document) => {
+//             const user = await User.findById(document.userId).select('username');
+//             return {
+//                 ...document.toObject(),
+//                 username: user.username,
+//             };
+//         }));
 
-        res.status(200).json(documentsWithUsernames);
-    } catch (error) {
-        next(error);
-    }
-};
+//         res.status(200).json(documentsWithUsernames);
+//     } catch (error) {
+//         next(error);
+//     }
+// };
 
 export const getAllDocumentsForAdmin = async (req, res, next) => {
     if (!req.user.isAdmin) {
@@ -312,5 +313,95 @@ export const addCollaborator = async (req, res, next) => {
     } catch (error) {
       console.error("Error in addCollaborator:", error);
       next(error);
+    }
+};
+
+export const getDocuments = async (req, res, next) => {
+    try {
+        const {
+            userId,
+            collaboratorId,
+            genres,
+            slug,
+            documentId,
+            searchTerm,
+            order = 'desc',
+            startIndex = 0,
+            limit = 9,
+        } = req.query;
+
+        const sortDirection = order === 'asc' ? 1 : -1;
+
+        // Build query object
+        const query = {
+            ...(userId && { userId }), // Filter by userId if provided
+            ...(collaboratorId && { collaboratorId: { $in: [collaboratorId] } }), // Filter by collaboratorId
+            ...(genres && { genres }), // Filter by genres
+            ...(slug && { slug }), // Filter by slug
+            ...(documentId && { _id: documentId }), // Filter by documentId
+            ...(searchTerm && {
+                $or: [
+                    { title: { $regex: searchTerm, $options: 'i' } }, // Case-insensitive search on title
+                    { content: { $regex: searchTerm, $options: 'i' } }, // Case-insensitive search on content
+                ],
+            }),
+        };
+
+        // Fetch documents with pagination and sorting
+        const documents = await Document.find(query)
+            .sort({ updatedAt: sortDirection })
+            .skip(parseInt(startIndex))
+            .limit(parseInt(limit));
+
+        // Count total documents for pagination
+        const totalDocuments = await Document.countDocuments(query);
+
+        // Fetch documents created within the last month
+        const oneMonthAgo = new Date();
+        oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
+        const lastMonthDocuments = await Document.find({
+            createdAt: { $gte: oneMonthAgo },
+        });
+
+        res.status(200).json({
+            documents,
+            totalDocuments,
+            lastMonthDocuments,
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const getDocumentsForCollaboration = async (req, res, next) => {
+    if (!req.user) {
+        return next(errorHandler(403, "You are not authorized"));
+    }
+
+    const { userId } = req.query; // Logged-in user's ID
+
+    try {
+        // Find documents where the logged-in user is not the owner or collaborator
+        const documents = await Document.find({
+            $and: [
+                { userId: { $ne: userId } }, // Exclude documents where the user is the owner
+                { collaboratorId: { $ne: userId } }, // Exclude documents where the user is a collaborator
+            ],
+        }).select('_id title prompt userId updatedAt');
+
+        // Fetch usernames for each document's owner
+        const documentsWithUsernames = await Promise.all(
+            documents.map(async (document) => {
+                const user = await User.findById(document.userId).select('username');
+                return {
+                    ...document.toObject(),
+                    username: user ? user.username : "Unknown User", // Handle cases where the user doesn't exist
+                };
+            })
+        );
+
+        res.status(200).json(documentsWithUsernames);
+    } catch (error) {
+        next(error);
     }
 };
