@@ -120,37 +120,6 @@ export const updateDocument = async (req, res, next) => {
     }
 };
 
-// export const getDocumentsForCollaboration = async (req, res, next) => {
-//     if (!req.user) {
-//         return next(errorHandler(403, "You are not authorized"));
-//     }
-
-//     const { userId } = req.query;
-
-//     try {
-//         // Find documents where neither the userId nor collaboratorIds include the logged-in user
-//         const documents = await Document.find({
-//             $and: [
-//                 { userId: { $ne: userId } },  // Exclude documents where userId is the logged-in user
-//                 { collaboratorIds: { $ne: userId } },  // Exclude documents where the logged-in user is a collaborator
-//             ],
-//         }).select('_id title prompt userId updatedAt');
-
-//         // Fetch the usernames for each document's userId
-//         const documentsWithUsernames = await Promise.all(documents.map(async (document) => {
-//             const user = await User.findById(document.userId).select('username');
-//             return {
-//                 ...document.toObject(),
-//                 username: user.username,
-//             };
-//         }));
-
-//         res.status(200).json(documentsWithUsernames);
-//     } catch (error) {
-//         next(error);
-//     }
-// };
-
 export const getAllDocumentsForAdmin = async (req, res, next) => {
     if (!req.user.isAdmin) {
         return next(errorHandler(403, "UnAuthorized"));
@@ -233,38 +202,7 @@ export const removeCollaborator = async (req, res, next) => {
     }
 };
 
-// // Controller to add a user as a collaborator
-// export const addCollaborator = async (req, res, next) => {
-//     const { documentId, senderId } = req.params;
-  
-//     try {
-//       const document = await Document.findById(documentId);
-  
-//       if (!document) {
-//         return next(errorHandler(404, "Document not found"));
-//       }
-  
-//       // Add senderId to collaboratorIds
-//       if (document.collaboratorId.includes(senderId)) {
-//         return res.status(400).json({ message: "User is already a collaborator" });
-//       }
-  
-//       document.collaboratorId.push(senderId);
-//       await document.save();
-  
-//       // Optional: Update notification status to mark it as read (collaboration request accepted)
-//       await Notification.updateMany(
-//         { doc: documentId, sender: senderId, isRead: false },
-//         { $set: { isRead: true } }
-//       );
-  
-//       const newCollaborator = await User.findById(senderId);
-//       res.status(200).json({ message: "Collaborator added successfully", newCollaborator });
-//     } catch (error) {
-//       next(error);
-//     }
-//   };
-  
+
 export const addCollaborator = async (req, res, next) => {
     const { documentId, senderId } = req.params;
   
@@ -275,39 +213,39 @@ export const addCollaborator = async (req, res, next) => {
         return next(errorHandler(404, "Document not found"));
       }
   
-      // Check if the user is already a collaborator
+     
       if (document.collaboratorId.includes(senderId)) {
-        // If user is already a collaborator, delete the notification
+        
         console.log("User is already a collaborator. Attempting to delete notification...");
         
         const notificationDeleted = await Notification.findOneAndDelete({
           doc: documentId,
           sender: senderId,
-          notification: 'access_request', // Ensure this is the correct type of notification
+          notification: 'access_request', 
         });
 
-        // Check if notification was deleted
+       
         if (notificationDeleted) {
           console.log("Notification deleted successfully");
         } else {
           console.log("No notification found to delete");
         }
 
-        // Respond with the "User is already a collaborator" message
+       
         return res.status(400).json({ message: "User is already a collaborator" });
       }
   
-      // Add senderId to collaboratorIds if not already a collaborator
+      
       document.collaboratorId.push(senderId);
       await document.save();
   
-      // Optional: Update notification status to mark it as read (collaboration request accepted)
+      
       await Notification.updateMany(
         { doc: documentId, sender: senderId, isRead: false },
         { $set: { isRead: true } }
       );
   
-      // Fetch the newly added collaborator's details
+   
       const newCollaborator = await User.findById(senderId);
       res.status(200).json({ message: "Collaborator added successfully", newCollaborator });
     } catch (error) {
@@ -332,31 +270,30 @@ export const getDocument = async (req, res, next) => {
 
         const sortDirection = order === 'asc' ? 1 : -1;
 
-        // Build query object
         const query = {
-            ...(userId && { userId }), // Filter by userId if provided
-            ...(collaboratorId && { collaboratorId: { $in: [collaboratorId] } }), // Filter by collaboratorId
-            ...(genres && { genres }), // Filter by genres
-            ...(slug && { slug }), // Filter by slug
-            ...(documentId && { _id: documentId }), // Filter by documentId
+            ...(userId && { userId }), 
+            ...(collaboratorId && { collaboratorId: { $in: [collaboratorId] } }), 
+            ...(genres && { genres }), 
+            ...(slug && { slug }),
+            ...(documentId && { _id: documentId }), 
             ...(searchTerm && {
                 $or: [
-                    { title: { $regex: searchTerm, $options: 'i' } }, // Case-insensitive search on title
-                    { content: { $regex: searchTerm, $options: 'i' } }, // Case-insensitive search on content
+                    { title: { $regex: searchTerm, $options: 'i' } }, 
+                    { content: { $regex: searchTerm, $options: 'i' } }, 
                 ],
             }),
         };
 
-        // Fetch documents with pagination and sorting
+        
         const documents = await Document.find(query)
             .sort({ updatedAt: sortDirection })
             .skip(parseInt(startIndex))
             .limit(parseInt(limit));
 
-        // Count total documents for pagination
+        
         const totalDocuments = await Document.countDocuments(query);
 
-        // Fetch documents created within the last month
+        
         const oneMonthAgo = new Date();
         oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
         const lastMonthDocuments = await Document.find({
@@ -378,18 +315,18 @@ export const getDocumentsForCollaboration = async (req, res, next) => {
         return next(errorHandler(403, "You are not authorized"));
     }
 
-    const { userId } = req.query; // Logged-in user's ID
+    const { userId } = req.query; 
 
     try {
-        // Find documents where the logged-in user is not the owner or collaborator
+       
         const documents = await Document.find({
             $and: [
-                { userId: { $ne: userId } }, // Exclude documents where the user is the owner
-                { collaboratorId: { $ne: userId } }, // Exclude documents where the user is a collaborator
+                { userId: { $ne: userId } }, 
+                { collaboratorId: { $ne: userId } }, 
             ],
         }).select('_id title prompt userId updatedAt');
 
-        // Fetch usernames for each document's owner
+        
         const documentsWithUsernames = await Promise.all(
             documents.map(async (document) => {
                 const user = await User.findById(document.userId).select('username');

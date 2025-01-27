@@ -15,7 +15,7 @@ const DashHelpAdmin = () => {
     setError("");
 
     try {
-      const res = await fetch(`/api/get-all`); // unauthorized error
+      const res = await fetch(`/api/get-all`); 
       const data = await res.json();
 
       if (!res.ok) {
@@ -45,7 +45,7 @@ const DashHelpAdmin = () => {
         throw new Error(data.message || "Failed to update complaint status.");
       }
 
-      // Update the complaint status in the UI
+      
       setComplaints((prev) =>
         prev.map((complaint) =>
           complaint._id === id ? { ...complaint, status: "resolved" } : complaint

@@ -15,7 +15,7 @@ const DashHelp = () => {
     try {
       const res = await fetch("/api/user-complaints", {
         method: "GET",
-        credentials: "include", // Ensure cookies are sent for auth
+        credentials: "include", 
       });
 
       const data = await res.json();

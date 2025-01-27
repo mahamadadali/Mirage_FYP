@@ -7,13 +7,13 @@ import { Link } from 'react-router-dom';
 const DashDocuments = () => {
   const { currentUser } = useSelector((state) => state.user);
   const [userDocuments, setUserDocuments] = useState([]);
-  const [collabDocuments, setCollabDocuments] = useState([]); // For collaboration requests
+  const [collabDocuments, setCollabDocuments] = useState([]); 
   const [showMore, setShowMore] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [DocumentIdToDelete, setDocumentIdToDelete] = useState("");
   const [usernames, setUsernames] = useState({});
 
-  // Fetch the user's documents and collaboration documents
+  
   useEffect(() => {
     const fetchDocuments = async () => {
       try {
@@ -40,7 +40,7 @@ const DashDocuments = () => {
 
         if (res.ok) {
           setCollabDocuments(data);
-          // Fetch usernames for all collaborators
+       
           const usernamesData = {};
           for (const doc of data) {
             if (!usernamesData[doc.userId]) {
@@ -84,7 +84,7 @@ const DashDocuments = () => {
     }
   };
 
-  // Handle document deletion
+  
   const handleDeleteDocument = async () => {
     setShowModal(false);
 
@@ -107,7 +107,7 @@ const DashDocuments = () => {
     }
   };
 
-  // Get the user's username for the collaboration documents
+  
   const getUsername = async (userId) => {
     try {
       const res = await fetch(`/api/user/${userId}`);
@@ -123,20 +123,20 @@ const DashDocuments = () => {
     }
   };
 
-  // Handle sending a collaboration request with notification
+  
   const handleSendCollaborationRequest = async (documentId, ownerId) => {
     try {
-      // Send a notification to the document owner
+      
       const res = await fetch(`/api/notifications/createNotification`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          receiver: ownerId, // Owner of the document
-          sender: currentUser._id, // Current user sending the request
-          doc: documentId, // Document ID
-          notification: "access_request", // Type of notification
+          receiver: ownerId, 
+          sender: currentUser._id, 
+          doc: documentId,
+          notification: "access_request", 
           message: `${currentUser.username} has requested access to collaborate on your document.`,
         }),
       });
@@ -157,7 +157,7 @@ const DashDocuments = () => {
 
   return (
     <div className="table-auto overflow-x-scroll md:mx-auto p-5 scrollbar scrollbar-track-slate-100 scrollbar">
-      {/* Your Drafts and Collaborations Table */}
+     
       {currentUser && userDocuments.length > 0 ? (
         <>
 

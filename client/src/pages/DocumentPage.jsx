@@ -5,6 +5,7 @@ import { IoIosArrowBack } from 'react-icons/io';
 import CommentSection from '../components/CommentSection';
 import UpvoteButton from '../components/UpvoteButton';
 import { Button } from 'flowbite-react';
+import DashSidebar from '../components/DashSidebar';
 
 const DocumentPage = () => {
     const { documentSlug } = useParams();
@@ -38,7 +39,7 @@ const DocumentPage = () => {
     }, [documentSlug]);
 
     const handleBack = () => {
-        navigate(-1); // Navigates to the previous page
+        navigate(-1); 
     };
 
     if (loading)
@@ -56,6 +57,13 @@ const DocumentPage = () => {
         );
 
     return (
+        <div className="min-h-screen flex flex-col md:flex-row">
+            {/* Sidebar */}
+            <div className="md:w-56 md:flex-shrink-0">
+                <DashSidebar />
+            </div>
+            <div className="p-3 w-[70%] mx-auto min-h-screen">
+            
         <main className="flex justify-center items-center min-h-screen bg-gray-50">
             <div className="p-6 w-full max-w-3xl mx-auto rounded-lg shadow-lg bg-white">
                 {/* Back button */}
@@ -99,7 +107,7 @@ const DocumentPage = () => {
                     <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: document?.content }} />
                 </div>
 
-                {/* Upvote button */}
+                <div className="flex items-center justify-between mt-4">
                 <div className="flex justify-center mb-6">
                     {document && <UpvoteButton documentId={document._id} />}
                 </div>
@@ -108,8 +116,11 @@ const DocumentPage = () => {
                 <div className="mt-6">
                     {document && document._id && <CommentSection documentId={document._id} />}
                 </div>
+                </div>
             </div>
         </main>
+        </div>
+        </div>
     );
 };
 

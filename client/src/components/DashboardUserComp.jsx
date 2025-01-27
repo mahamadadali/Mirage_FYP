@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaUser } from "react-icons/fa";
-import { Button } from 'flowbite-react'; // Assuming you're using Flowbite for buttons
+import { Button } from 'flowbite-react'; 
 import UpvoteButton from '../components/UpvoteButton';
 
 export default function DashboardUserComp() {
@@ -13,22 +13,22 @@ export default function DashboardUserComp() {
                 const res = await fetch(`/api/poem/getpoems`);
                 const data = await res.json();
 
-                // Fetch user, upvote count, and comment count for each poem
+                
                 const updatedPoems = await Promise.all(
                     data.poems.map(async (poem) => {
-                        // Fetch upvote count
+                        
                         const upvoteRes = await fetch(`/api/upvote/count/${poem._id}`);
                         const upvoteData = await upvoteRes.json();
                         
-                        // Fetch user details (username)
+                       
                         const userRes = await fetch(`/api/user/${poem.userId}`);  
                         const userData = await userRes.json();
                         
-                        // Fetch comments count for this poem
+                     
                         const commentsRes = await fetch(`/api/comment/getPoemComments/${poem._id}`);
                         const commentsData = await commentsRes.json();
 
-                        // Fetch if the current user has already upvoted this poem
+                       
                         const upvoteStatusRes = await fetch(`/api/upvote/check/${poem._id}`, {
                             headers: {
                                 Authorization: `Bearer ${localStorage.getItem('token')}`,

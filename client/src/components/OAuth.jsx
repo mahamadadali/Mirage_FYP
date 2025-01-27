@@ -2,7 +2,7 @@ import { Button } from "flowbite-react";
 import React from "react";
 import { AiFillGoogleCircle } from "react-icons/ai";
 import { useDispatch } from 'react-redux';
-import { logInSuccess, logInFailure, logInStart } from '../redux/user/userSlice'; // Adjust the import path
+import { logInSuccess, logInFailure, logInStart } from '../redux/user/userSlice'; 
 import axios from 'axios';
 import { useEffect } from 'react';
 
@@ -12,21 +12,21 @@ const OAuth = () => {
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        // Fetch the user information from the backend
+     
         const response = await axios.get("http://localhost:3000/api/auth/user", { withCredentials: true });
 
-        // Dispatch the user data to Redux
+        
         dispatch(logInSuccess(response.data));
       } catch (error) {
         console.error("Failed to fetch user data:", error);
       }
     };
 
-    // Fetch user data after redirect
+    
     fetchUser();
   }, [dispatch]);
   const handleGoogleClick = () => {
-    // Redirect to the backend's Google OAuth endpoint
+  
     window.location.href = "http://localhost:3000/api/auth/google";
   };
 
