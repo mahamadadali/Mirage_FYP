@@ -90,7 +90,7 @@ app.use(
   cors({
     origin: "http://localhost:5173", // Your frontend origin
     credentials: true, // Allow cookies and credentials
-    methods: ["GET", "POST", "PUT", "DELETE"], // Allowed HTTP methods
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"], // Allowed HTTP methods
   })
 );
 

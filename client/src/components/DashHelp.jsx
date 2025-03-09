@@ -13,7 +13,7 @@ const DashHelp = () => {
     dispatch(fetchUserComplaintsStart());
 
     try {
-      const res = await fetch("/api/user-complaints", {
+      const res = await fetch("http://localhost:3000/api/user-complaints", {
         method: "GET",
         credentials: "include", 
       });

@@ -125,16 +125,6 @@ const DashSidebar = () => {
                   </Sidebar.Item>
                 </Link>
 
-                <Link to="/dashboard?tab=alldocuments">
-                  <Sidebar.Item
-                    active={tab === 'alldocuments'}
-                    icon={FaBookOpen}
-                    as="div"
-                    className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
-                  >
-                    All Documents
-                  </Sidebar.Item>
-                </Link>
 
                 <Link to="/dashboard?tab=comments">
                   <Sidebar.Item

@@ -1,12 +1,17 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Button, Label, TextInput, Spinner, Alert } from 'flowbite-react';
-import OAuth from '../components/OAuth.jsx';
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Button, Label, TextInput, Spinner, Alert } from "flowbite-react";
+import OAuth from "../components/OAuth.jsx";
+import PreferencesModal from "../components/PreferencesModal.jsx";
 
 const SignUp = () => {
   const [formData, setFormData] = useState({});
   const [errorMessage, setErrorMessage] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [showPreferencesModal, setShowPreferencesModal] = useState(false);
+  const [selectedPreferences, setSelectedPreferences] = useState([]);
+  
+
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -17,7 +22,7 @@ const SignUp = () => {
     e.preventDefault();
 
     if (!formData.username || !formData.email || !formData.password) {
-      return setErrorMessage("All fields are Required!!");
+      return setErrorMessage("All fields are required!");
     }
 
     try {
@@ -42,7 +47,7 @@ const SignUp = () => {
       setLoading(false);
 
       if (res.ok) {
-        navigate("/log-in");
+        setShowPreferencesModal(true); // Show preferences modal before navigating
       }
     } catch (error) {
       setErrorMessage("An error occurred. Please try again.");
@@ -50,24 +55,54 @@ const SignUp = () => {
     }
   };
 
+  const handlePreferencesSubmit = async () => {
+    console.log("Function started");
+    console.log("email: "+ formData.email);
+    if (selectedPreferences.length === 0) {
+      return setErrorMessage("Please select at least one preference.");
+    }
 
-  console.log(formData);
+    try {
+      email: formData.email
+      console.log("Payload being sent:", { email, preferences: selectedPreferences });
+      await fetch("/api/user/update-preferences", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+         email: formData.email,
+         preferences: selectedPreferences,
+        }),
+      });
+
+      navigate("/log-in");
+    } catch (error) {
+      setErrorMessage("Failed to save preferences. Please try again.");
+    }
+  };
 
   return (
-    <div className="min-h-screen mt-20" >
+    <div className="min-h-screen mt-20">
       <div className="flex p-4 max-w-3xl mx-auto flex-col text-center">
         <div className="flex-1">
           <Link to="/" className="font-semibold dark:text-white text-4xl">
-            <span style={{ color: '#9D8189' }}>
+            <span style={{ color: "#9D8189" }}>
               <b>SIGN UP</b>
             </span>
           </Link>
         </div>
       </div>
 
-      <div className="flex p-6 max-w-3xl mx-auto flex-col md:flex-row md:items-center gap-7"
-        style={{ backgroundColor: '#FFCAD4', marginTop: '30px', borderRadius: '10px', boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)' }}>
-        
+      <div
+        className="flex p-6 max-w-3xl mx-auto flex-col md:flex-row md:items-center gap-7"
+        style={{
+          backgroundColor: "#FFCAD4",
+          marginTop: "30px",
+          borderRadius: "10px",
+          boxShadow: "0 4px 20px rgba(0, 0, 0, 0.1)",
+        }}
+      >
         {/* Left */}
         <div className="flex-1">
           <Link to="/" className="font-semibold dark:text-white text-4xl">
@@ -82,9 +117,10 @@ const SignUp = () => {
 
         {/* Right */}
         <div className="flex-1">
-          <form className="flex flex-col gap-4 p-6 border border-gray-300 rounded-lg bg-white shadow-lg"
-            onSubmit={handleSubmit}>
-
+          <form
+            className="flex flex-col gap-4 p-6 border border-gray-300 rounded-lg bg-white shadow-lg"
+            onSubmit={handleSubmit}
+          >
             {errorMessage && <p className="text-red-500 text-sm">{errorMessage}</p>}
 
             <div>
@@ -122,18 +158,20 @@ const SignUp = () => {
 
             <Button
               className="text-[#3D3A4B] hover:bg-[FFCAD4] font-bold py-2 px-4 border-b-2 border-[#D8E2DC] hover:text-white transition duration-300"
-             style = {{backgroundColor: '#F4ACB7'}}
+              style={{ backgroundColor: "#F4ACB7" }}
               type="submit"
-              disabled={loading}>
+              disabled={loading}
+            >
               {loading ? (
- <>
+                <>
                   <Spinner size="sm" />
                   <span className="pl-3">Loading...</span>
                 </>
-              ) : ("Sign Up")}
+              ) : (
+                "Sign Up"
+              )}
             </Button>
-           <OAuth />
-          
+            <OAuth />
 
             <div className="flex gap-2 text-sm mt-5">
               <span> Already Have an Account?</span>
@@ -147,13 +185,18 @@ const SignUp = () => {
                 {errorMessage}
               </Alert>
             )}
-
           </form>
-
-
         </div>
-
       </div>
+
+      {showPreferencesModal && (
+        <PreferencesModal
+          email={formData.email}
+          selectedPreferences={selectedPreferences}
+          setSelectedPreferences={setSelectedPreferences}
+          onClose={handlePreferencesSubmit}
+        />
+      )}
     </div>
   );
 };

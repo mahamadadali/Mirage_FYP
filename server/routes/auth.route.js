@@ -31,27 +31,3 @@ router.get("/logout", (req, res) => {
   router.get("/user", getUser);
   
   export default router;
-
-// // Redirect user to Google for authentication
-// router.get("/federated/google", passport.authenticate("google", { scope: ["email", "profile"] }));
-
-// //Handle callback from Google after authentication
-// router.get(
-//   "/federated/google/callback",
-//   passport.authenticate("google", { failureRedirect: "/" }),
-//   (req, res) => {
-//     // Successful authentication
-//     res.redirect("http://localhost:5173/dashboard");
-//   }
-// );
-
-//   router.get("/google/callback", 
-//     passport.authenticate("google", { failureRedirect: "/login" }),
-//     (req, res) => {
-//       // Redirect or respond once the user is authenticated
-//       res.redirect("/dashboard"); // Or send a response with the user data
-//     }
-//   );
-  
-
-
