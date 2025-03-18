@@ -44,7 +44,7 @@ export const getPoems = async (req, res, next) => {
 
         const poems = await Poem.find({
             ...(req.query.userId && { userId: req.query.userId}),
-            ...(req.query.genres && { genre: req.query.genres}),
+            ...(req.query.genres && { genre: req.query.genres }),
             ...(req.query.slug && { slug: req.query.slug}),
             ...(req.query.poemId && { _id: req.query.poemId}),
             ...(req.query.collaboratorId && { collaboratorIds: { $in: [req.query.collaboratorId]}}),

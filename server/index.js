@@ -16,6 +16,7 @@ import documentRoutes from "./routes/document.route.js";
 import upvoteRoutes from "./routes/upvote.route.js";
 import commentRoutes from "./routes/comment.route.js";
 import notificationRoutes from "./routes/notification.route.js";
+import genreRoutes from "./routes/genre.route.js";
 import Document from "./models/document.model.js";
 
 dotenv.config();
@@ -129,6 +130,7 @@ app.use("/api/notifications", notificationRoutes);
 app.use("/api/document", documentRoutes);
 app.use("/api/upvote", upvoteRoutes);
 app.use("/api/comment", commentRoutes);
+app.use("/api/genres", genreRoutes);
 
 // Test route
 app.get("/", (req, res) => {

@@ -11,6 +11,7 @@ import DashboardComp from '../components/DashboardComp';
 import DashboardUserComp from '../components/DashboardUserComp';
 import DashHelp from '../components/DashHelp';
 import DashHelpAdmin from '../components/DashHelpAdmin';
+import DashGenres from '../components/DashGenres';
 
 const Dashboard = () => {
   const location = useLocation();
@@ -51,6 +52,8 @@ const Dashboard = () => {
         {tab === 'allpoems' && <DashPoemsAdmin/>}
 
         {tab === 'comments' && <DashComments />}
+
+        {tab === 'genres' && <DashGenres />}
 
         {tab === 'dash' && <DashboardComp />}
 
