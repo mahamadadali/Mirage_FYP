@@ -4,6 +4,8 @@ import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { IoIosArrowBack } from 'react-icons/io'; 
+import DashSidebar from '../components/DashSidebar';
+import DashProfile from '../components/DashProfile';
 
 const CreatePoem = () => {
   const navigate = useNavigate();
@@ -74,8 +76,26 @@ const CreatePoem = () => {
   };
 
   return (
+    <div className="min-h-screen flex flex-col md:flex-row">
+      {/* Sidebar */}
+      <div className="md:w-56">
+        <DashSidebar />
+      </div>
+
+      {/* Content area */}
+      <div className="flex-1 min-h-screen mt-20 px-4">
+        {/* Back button */}
+        <div className="mb-4">
+          <button
+            onClick={handleBack}
+            className="flex items-center text-[#3D3A4B] text-s"
+          >
+            <IoIosArrowBack className="mr-2" />
+            Back
+          </button>
+        </div>
     <div className="p-3 max-w-3xl mx-auto min-h-screen">
-       <div className="mb-4">
+       {/* <div className="mb-4">
                 <button
                   onClick={handleBack}
                   className="flex items-center text-[#3D3A4B] text-s"
@@ -83,7 +103,7 @@ const CreatePoem = () => {
                   <IoIosArrowBack className="mr-2" />
                   Back
                 </button>
-              </div>
+              </div> */}
 
       <h1 className="text-center text-3xl my-7 font-bold" style={{ color: '#9D8189' }}>
         Create your Poem
@@ -160,6 +180,8 @@ const CreatePoem = () => {
           </Alert>
         )}
       </form>
+    </div>
+    </div>
     </div>
   );
 };
