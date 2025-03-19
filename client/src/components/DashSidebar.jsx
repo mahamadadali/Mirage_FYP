@@ -180,7 +180,7 @@ const DashSidebar = () => {
             </div>
           )}{currentUser && !currentUser.isAdmin && (
             <div className="my-2"> {/* Added margin for gap between items */}
-              <Link to="/prompts">
+              <Link to="/create-prompt">
                 <Sidebar.Item
                   active={tab === 'prompts'}
                   icon={BsLightbulb}

@@ -7,7 +7,7 @@ import LogIn from "./pages/LogIn";
 import Header from "./components/Header";
 import FooterCom from "./components/Footer";
 import Explore from "./pages/Explore";
-
+import CreatePrompt from "./pages/CreatePrompt";
 // import
 import Prompts from "./pages/Prompts";
 import Help from "./pages/Help";
@@ -41,6 +41,7 @@ const App = () => {
     {/* Dynamic route for each genre page */}
     <Route path="/genre/:genreName" element={<GenrePage />} />
     <Route path="/create-poem" element ={<CreatePoem />} />
+    <Route path="/create-prompt" element ={<CreatePrompt />} />
     <Route path="/update-poem/:poemId" element = {<UpdatePoem />} />
     <Route path="/poem/:poemSlug" element = {<PoemPage />} />
     <Route path="/update-document/:documentId" element = {<UpdateDocument />} />

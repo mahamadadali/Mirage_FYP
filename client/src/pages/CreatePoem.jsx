@@ -2,14 +2,18 @@ import { Alert, Button, Select, TextInput } from 'flowbite-react';
 import React, { useState } from 'react';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { IoIosArrowBack } from 'react-icons/io'; 
 
 const CreatePoem = () => {
-  const [formData, setFormData] = useState({});
-  const [PublishError, setPublishError] = useState(null);
-
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // const [formData, setFormData] = useState({});
+  const [PublishError, setPublishError] = useState(null);
+  const [formData, setFormData] = useState({prompt: location.state?.prompt || "", });
+ 
+  
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -119,6 +123,7 @@ const CreatePoem = () => {
           required
           id="prompt"
           className="flex-1"
+          value={formData.prompt} 
           onChange={(e) => setFormData({ ...formData, prompt: e.target.value })}
         />
 
