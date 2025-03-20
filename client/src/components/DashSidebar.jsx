@@ -8,7 +8,7 @@ import { AiOutlineFileText } from "react-icons/ai";
 import { FaBook, FaBookOpen, FaSearch } from "react-icons/fa";
 import { MdHelpOutline } from "react-icons/md";
 import { BsLightbulb } from "react-icons/bs";
-
+import { FaPenNib } from 'react-icons/fa';
 
 const DashSidebar = () => {
   const { currentUser } = useSelector((state) => state.user);
@@ -125,16 +125,6 @@ const DashSidebar = () => {
                   </Sidebar.Item>
                 </Link>
 
-                <Link to="/dashboard?tab=alldocuments">
-                  <Sidebar.Item
-                    active={tab === 'alldocuments'}
-                    icon={FaBookOpen}
-                    as="div"
-                    className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
-                  >
-                    All Documents
-                  </Sidebar.Item>
-                </Link>
 
                 <Link to="/dashboard?tab=comments">
                   <Sidebar.Item
@@ -144,6 +134,17 @@ const DashSidebar = () => {
                     className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
                   >
                     All Comments
+                  </Sidebar.Item>
+                </Link>
+
+                <Link to="/dashboard?tab=genres">
+                  <Sidebar.Item
+                    active={tab === 'genres'}
+                    icon={FaPenNib}
+                    as="div"
+                    className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
+                  >
+                    All Genres
                   </Sidebar.Item>
                 </Link>
               </div>
@@ -179,7 +180,7 @@ const DashSidebar = () => {
             </div>
           )}{currentUser && !currentUser.isAdmin && (
             <div className="my-2"> {/* Added margin for gap between items */}
-              <Link to="/prompts">
+              <Link to="/create-prompt">
                 <Sidebar.Item
                   active={tab === 'prompts'}
                   icon={BsLightbulb}

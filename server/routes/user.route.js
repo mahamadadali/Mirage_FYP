@@ -1,5 +1,5 @@
 import express from "express";
-import { test, updateUser, deleteUser, signOut, getUsers, getUser } from "../controllers/user.controller.js"; 
+import { test, updateUser, deleteUser, signOut, getUsers, getUser, updatePreferences } from "../controllers/user.controller.js"; 
 import { verifyUser } from "../utils/verifyUser.js";
 
 const router = express.Router();
@@ -10,6 +10,6 @@ router.delete("/delete/:userId", verifyUser, deleteUser);
 router.post("/signout", signOut);
 router.get("/getusers", verifyUser, getUsers);
 router.get("/:userId", getUser);
-
+router.put("/update-preferences", updatePreferences);
 
 export default router;

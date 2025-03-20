@@ -140,3 +140,30 @@ export const getUser = async (req, res, next) => {
         next(error);
     }
 };
+
+
+
+
+// Update user preferences
+export const updatePreferences = async (req, res) => {
+  try {
+    const { email, preferences } = req.body;
+
+    if (!email || !Array.isArray(preferences)) {
+      return res.status(400).json({ message: "Invalid input" });
+    }
+
+    const user = await User.findOneAndUpdate(
+      { email },
+      { preferences },
+      { new: true }
+    );
+
+    if (!user) return res.status(404).json({ message: "User not found" });
+
+    res.json({ message: "Preferences updated successfully", preferences: user.preferences });
+  } catch (error) {
+    console.error("Error updating preferences:", error); // Logging for debugging
+    res.status(500).json({ message: "Server error+ "+ preferences });
+  }
+};
