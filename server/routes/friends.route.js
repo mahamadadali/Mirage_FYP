@@ -8,7 +8,7 @@ const router = express.Router();
 router.post("/send", verifyUser , createFriend);
 
 // Route to get all friendships for a user
-router.get("/friends", verifyUser , getFriends);
+router.get("/friends", getFriends);
  // Change this to match your fetch call
 
 export default router;

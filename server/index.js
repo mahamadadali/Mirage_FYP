@@ -19,6 +19,8 @@ import notificationRoutes from "./routes/notification.route.js";
 import genreRoutes from "./routes/genre.route.js";
 import Document from "./models/document.model.js";
 import promptRoutes from "./routes/prompt.route.js";
+import friendsRoutes from "./routes/friends.route.js";
+import friendRequestRoutes from "./routes/friendRequest.route.js";
 
 dotenv.config();
 
@@ -133,6 +135,8 @@ app.use("/api/upvote", upvoteRoutes);
 app.use("/api/comment", commentRoutes);
 app.use("/api/genres", genreRoutes);
 app.use("/api/prompt", promptRoutes);
+app.use("/api/friends", friendsRoutes);
+app.use("/", friendRequestRoutes);
 
 // Test route
 app.get("/", (req, res) => {

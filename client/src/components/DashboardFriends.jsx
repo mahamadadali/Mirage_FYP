@@ -50,7 +50,7 @@ const DashFriends = () => {
     // Fetch friend requests for the logged-in user
     const fetchFriendRequests = async () => {
         try {
-            const res = await fetch(`http://localhost:3000/api/friend/requests`, {
+            const res = await fetch(`http://localhost:3000/requests`, {
                 method: "GET",
                 headers: {
                     "Content-Type": "application/json",
@@ -129,7 +129,7 @@ const DashFriends = () => {
     // Accept friend request
     const acceptFriendRequest = async (requestId) => {
         try {
-            const res = await fetch(`http://localhost:3000/api/friend/requests/accept`, {
+            const res = await fetch(`http://localhost:3000/requests/accept`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -157,7 +157,7 @@ const DashFriends = () => {
     // Reject friend request
     const rejectFriendRequest = async (requestId) => {
         try {
-            const res = await fetch(`http://localhost:3000/api/friend/requests/reject`, {
+            const res = await fetch(`http://localhost:3000/requests/reject`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
