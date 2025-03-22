@@ -165,6 +165,22 @@ const DashSidebar = () => {
                 </Sidebar.Item>
               </Link>
             </div>
+          )}
+          
+          
+          {currentUser && !currentUser.isAdmin && (
+            <div className="my-2">
+              <Link to="/dashboard?tab=dashboardFriends">
+                <Sidebar.Item
+                  active={tab === 'myfriends'}
+                  icon={HiOutlineUserGroup}
+                  as="div"
+                  className="flex items-black center gap-2 text-e hover:bg-[#F4ACB7] transition-colors duration-200 p-2 rounded" // Added padding and rounded corners
+                >
+                  My Friends
+                </Sidebar.Item>
+              </Link>
+            </div>
           )}{currentUser && !currentUser.isAdmin && (
             <div className="my-2"> {/* Added margin for gap between items */}
               <Link to="/explore">

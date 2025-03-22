@@ -12,6 +12,8 @@ import DashboardUserComp from '../components/DashboardUserComp';
 import DashHelp from '../components/DashHelp';
 import DashHelpAdmin from '../components/DashHelpAdmin';
 import DashGenres from '../components/DashGenres';
+import DashboardFriends from '../components/DashboardFriends';
+
 
 const Dashboard = () => {
   const location = useLocation();
@@ -58,6 +60,9 @@ const Dashboard = () => {
         {tab === 'dash' && <DashboardComp />}
 
         {tab === 'dashboardUser' && <DashboardUserComp />}
+
+        {tab === 'dashboardFriends' && <DashboardFriends />}
+         
 
     
       </div>}
