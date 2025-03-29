@@ -84,9 +84,13 @@ const DashComments = () => {
             <Table.Head >
               <Table.HeadCell>Date Updated</Table.HeadCell>
               <Table.HeadCell>Comment Content</Table.HeadCell>
+              {/*  
               <Table.HeadCell>PostId</Table.HeadCell>
+              */}
               <Table.HeadCell>Delete</Table.HeadCell>
+              
             </Table.Head>
+            
 
             {comments.map((comment) => (
               <Table.Body className='divide-y' key={comment._id}>
@@ -100,13 +104,14 @@ const DashComments = () => {
                    
                   </Table.Cell>
 
-                  <Table.Cell>
+                 {/*  <Table.Cell>
                     {comment.poemId}
                   </Table.Cell>
 
                   <Table.Cell>
                     {comment.userId}
                   </Table.Cell>
+                  */} 
 
                   <Table.Cell>
     <span 
