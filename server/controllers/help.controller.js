@@ -24,16 +24,22 @@ export const submitComplaint = async (req, res, next) => {
 
 // Get complaints for the logged-in user
 export const getUserComplaints = async (req, res, next) => {
-  const { username } = req.user;
+  const { email } = req.user; // Assuming req.user contains the authenticated user's email
 
   try {
-    const complaints = await Help.find({ username });
+    // Fetch complaints associated with the logged-in user's email
+    const complaints = await Help.find({ email });
+
+    // Check if complaints were found
     if (!complaints || complaints.length === 0) {
       return res.status(404).json({ message: 'No complaints found.' });
     }
+
+    // Return the complaints
     res.status(200).json({ complaints });
   } catch (error) {
     console.error(error);
+    // Pass the error to the next middleware for centralized error handling
     next(error);
   }
 };
