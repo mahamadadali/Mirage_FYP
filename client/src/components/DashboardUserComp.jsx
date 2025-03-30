@@ -140,9 +140,11 @@
 //         </div>
 //     );
 // }
+// // 
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import PoemCard from "../components/PoemCard"; // Import PoemCard
 
 const DashboardUserComp = () => {
     const [recommendedPoems, setRecommendedPoems] = useState([]);
@@ -151,9 +153,33 @@ const DashboardUserComp = () => {
         const fetchRecommendedPoems = async () => {
             try {
                 const response = await axios.get("http://localhost:3000/api/recommendations/recommended", {
-                    withCredentials: true, // Ensure the cookie-based auth is sent
+                    withCredentials: true, // Ensure cookie-based auth is sent
                 });
-                setRecommendedPoems(response.data);
+
+                const updatedPoems = await Promise.all(
+                    response.data.map(async (poem) => {
+                        try {
+                            // Fetch user data
+                            const userRes = await axios.get(`http://localhost:3000/api/user/${poem.userId}`);
+                            const username = userRes.data.username || "Unknown";
+
+                            // Fetch comment count
+                            const commentsRes = await axios.get(`http://localhost:3000/api/comment/getPoemComments/${poem._id}`);
+                            const commentCount = commentsRes.data.length || 0;
+
+                            return {
+                                ...poem,
+                                writer: { username }, // Ensure username is accessible
+                                commentCount, // Add comment count
+                            };
+                        } catch (err) {
+                            console.error("Error fetching extra data for poem:", poem._id, err);
+                            return poem;
+                        }
+                    })
+                );
+
+                setRecommendedPoems(updatedPoems);
             } catch (error) {
                 console.error("Error fetching recommended poems:", error);
             }
@@ -163,20 +189,32 @@ const DashboardUserComp = () => {
     }, []);
 
     return (
-        <div>
-            <h2>Recommended Poems</h2>
-            {recommendedPoems.length > 0 ? (
-                <ul>
-                    {recommendedPoems.map((poem) => (
-                        <li key={poem._id}>
-                            <h3>{poem.title}</h3>
-                            <p>{poem.content.substring(0, 100)}...</p>
-                        </li>
-                    ))}
-                </ul>
-            ) : (
-                <p>No recommendations available.</p>
-            )}
+        <div className="min-h-screen flex flex-col items-center w-full"
+            style={{
+                maxWidth: "1000px",
+                margin: "0 auto",
+                paddingBottom: "50px",
+                borderRadius: "5px",
+                marginBottom: "1px"
+            }}>
+
+            {/* Heading */}
+            <h1 className="text-4xl font-bold text-center mb-8 p-4"
+                style={{
+                    background: "#9D8189",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    marginTop: "20px",
+                }}>
+                Your Feed
+            </h1>
+
+            {/* Poem Feed */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full p-4">
+                {recommendedPoems.map((poem) => (
+                    <PoemCard key={poem._id} poem={poem} />
+                ))}
+            </div>
         </div>
     );
 };
