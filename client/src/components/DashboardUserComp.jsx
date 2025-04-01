@@ -169,8 +169,8 @@ const DashboardUserComp = () => {
 
                             return {
                                 ...poem,
-                                writer: { username }, // Ensure username is accessible
-                                commentCount, // Add comment count
+                                writer: { username },
+                                commentCount, 
                             };
                         } catch (err) {
                             console.error("Error fetching extra data for poem:", poem._id, err);
