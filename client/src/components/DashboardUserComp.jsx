@@ -144,44 +144,26 @@
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import PoemCard from "../components/PoemCard"; // Import PoemCard
+import PoemCard from "../components/PoemCard";
 
 const DashboardUserComp = () => {
-    const [recommendedPoems, setRecommendedPoems] = useState([]);
+    const [poems, setPoems] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         const fetchRecommendedPoems = async () => {
             try {
-                const response = await axios.get("http://localhost:3000/api/recommendations/recommended", {
-                    withCredentials: true, // Ensure cookie-based auth is sent
-                });
-
-                const updatedPoems = await Promise.all(
-                    response.data.map(async (poem) => {
-                        try {
-                            // Fetch user data
-                            const userRes = await axios.get(`http://localhost:3000/api/user/${poem.userId}`);
-                            const username = userRes.data.username || "Unknown";
-
-                            // Fetch comment count
-                            const commentsRes = await axios.get(`http://localhost:3000/api/comment/getPoemComments/${poem._id}`);
-                            const commentCount = commentsRes.data.length || 0;
-
-                            return {
-                                ...poem,
-                                writer: { username },
-                                commentCount, 
-                            };
-                        } catch (err) {
-                            console.error("Error fetching extra data for poem:", poem._id, err);
-                            return poem;
-                        }
-                    })
-                );
-
-                setRecommendedPoems(updatedPoems);
-            } catch (error) {
-                console.error("Error fetching recommended poems:", error);
+                // Fetch poems from the recommended endpoint
+                const response = await axios.get("/api/recommendations/recommended"); // Adjust this endpoint if needed
+                const recommendedPoems = response.data.filter(poem => poem.isRecommended); // Only select recommended poems
+                const sortedPoems = recommendedPoems.sort((a, b) => b.score - a.score); // Sort by score in descending order
+                setPoems(sortedPoems);
+            } catch (err) {
+                console.error("Failed to fetch poems:", err);
+                setError("Could not load poems.");
+            } finally {
+                setLoading(false);
             }
         };
 
@@ -189,32 +171,47 @@ const DashboardUserComp = () => {
     }, []);
 
     return (
-        <div className="min-h-screen flex flex-col items-center w-full"
+        <div
+            className="min-h-screen flex flex-col items-center w-full"
             style={{
                 maxWidth: "1000px",
                 margin: "0 auto",
                 paddingBottom: "50px",
                 borderRadius: "5px",
                 marginBottom: "1px"
-            }}>
-
-            {/* Heading */}
-            <h1 className="text-4xl font-bold text-center mb-8 p-4"
+            }}
+        >
+            <h1
+                className="text-4xl font-bold text-center mb-8 p-4"
                 style={{
                     background: "#9D8189",
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
-                    marginTop: "20px",
-                }}>
+                    marginTop: "20px"
+                }}
+            >
                 Your Feed
             </h1>
 
-            {/* Poem Feed */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full p-4">
-                {recommendedPoems.map((poem) => (
-                    <PoemCard key={poem._id} poem={poem} />
-                ))}
-            </div>
+            {loading ? (
+                <p className="text-gray-500">Loading poems...</p>
+            ) : error ? (
+                <p className="text-red-500">{error}</p>
+            ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6 w-full p-4">
+                    {poems.map((poem, idx) => (
+                        <div key={poem._id || idx} className="relative">
+                            {/* Show badge only for top 3 poems */}
+                            {idx < 3 && (
+                                <div className="absolute top-[-12px] left-2 bg-white text-xs text-black px-2 py-1 rounded-full shadow-sm z-10">
+                                    🎯
+                                </div>
+                            )}
+                            <PoemCard poem={poem} />
+                        </div>
+                    ))}
+                </div>
+            )}
         </div>
     );
 };

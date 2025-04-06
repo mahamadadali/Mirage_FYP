@@ -7,12 +7,12 @@ import DOMPurify from "dompurify";
 const getBackgroundGradient = (genres) => {
     console.log("genre for gradient is:" + genres);
     const gradients = {
-        "romantic": "linear-gradient(to bottom, white,rgb(249, 224, 118))",
-        "horror": "linear-gradient(to bottom, white, #3B3B3B)",
-        "fantasy": "linear-gradient(to bottom, white, #A78BFA)",
-        "classic": "linear-gradient(to bottom, white, #60A5FA)",
-        "nature": "linear-gradient(to bottom, white, #34D399)",
-        "haiku": "linear-gradient(to bottom, white,rgb(244, 208, 118))",
+        "Romantic": "linear-gradient(to bottom, white,rgb(250, 229, 134))",
+        "Horror": "linear-gradient(to bottom, white, #3B3B3B)",
+        "Fantasy": "linear-gradient(to bottom, white, #A78BFA)",
+        "Classic": "linear-gradient(to bottom, white,rgb(156, 200, 255))",
+        "Nature": "linear-gradient(to bottom, white, #34D399)",
+        "Haiku": "linear-gradient(to bottom, white,rgb(220, 175, 252))",
     };
     return gradients[genres] || "linear-gradient(to bottom, white, rgb(241, 172, 200))"; // Default
 };
