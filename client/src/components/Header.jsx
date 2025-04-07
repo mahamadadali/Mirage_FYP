@@ -9,6 +9,9 @@ import { signOutSuccess } from '../redux/user/userSlice.js';
 import { BiBell } from 'react-icons/bi';
 import { useState, useEffect } from 'react';
 import { HiOutlineUser } from "react-icons/hi";
+import logo from '../images/logo.png';
+
+
 
 const NotificationDropdown = ({ notifications, onSeeAllClick }) => {
   return (
@@ -145,16 +148,14 @@ const Header = () => {
     <div>
       <Navbar
         className="border-b-2 p-3 flex items-center justify-between"
-        style={{ backgroundColor: '#9D8189' }}
+       // style={{ backgroundColor: '#9D8189' }}
       >
-        <Link
-          to="/"
-          className="self-center whitespace-nowrap text-sm sm:text-xl font-semibold dark:text-white"
-        >
-          <span className="px-2 py-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-lg text-white">
-            MIRAGE
-          </span>
-        </Link>
+       <Link
+  to="/"
+  className="self-center whitespace-nowrap text-sm sm:text-xl font-semibold dark:text-white"
+>
+<img src={logo} alt="Logo" className="w-20 h-20 rounded-full" />
+</Link>
 
         <form onSubmit={handleSubmit}>
           <TextInput 
@@ -173,8 +174,9 @@ const Header = () => {
 
         <div className="flex gap-4 md:order-2 relative">
           <div>
-            <button className="text-white text-xl relative" onClick={handleBellClick}>
-              <BiBell />
+            <button  className="relative px-3 py-3 rounded-md shadow-md"
+            style={{ color: 'white', backgroundColor: '#9D8189' }} onClick={handleBellClick}>
+              <BiBell size={27} />
               {notificationCount > 0 && (
                 <span className="absolute top-0 right-0 inline-flex items-center justify-center px-1 py-0.5 text-xs font-bold leading-none text-white bg-red-600 rounded-full">
                   {notificationCount}
@@ -191,13 +193,12 @@ const Header = () => {
           </div>
 
           {currentUser ? (
-            <Dropdown
+            <Dropdown 
               inline
               label={
-                <Avatar
-                  alt="user"
-                  img={currentUser.profilePicture}
-                />
+                <FaUserCircle size={50} className="relative px-3 py-1 rounded-md shadow-md"
+                style={{ color: 'white', backgroundColor: '#9D8189' }}   /> 
+              
               }
             >
               <Dropdown.Header>
