@@ -142,6 +142,7 @@
 // }
 // // 
 
+// *******correct code**
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import PoemCard from "../components/PoemCard";
@@ -155,9 +156,9 @@ const DashboardUserComp = () => {
         const fetchRecommendedPoems = async () => {
             try {
                 // Fetch poems from the recommended endpoint
-                const response = await axios.get("/api/recommendations/recommended"); // Adjust this endpoint if needed
-                const recommendedPoems = response.data.filter(poem => poem.isRecommended); // Only select recommended poems
-                const sortedPoems = recommendedPoems.sort((a, b) => b.score - a.score); // Sort by score in descending order
+                const response = await axios.get("/api/recommendations/recommended"); 
+                const recommendedPoems = response.data.filter(poem => poem.isRecommended); 
+                const sortedPoems = recommendedPoems.sort((a, b) => b.score - a.score); 
                 setPoems(sortedPoems);
             } catch (err) {
                 console.error("Failed to fetch poems:", err);
@@ -217,3 +218,78 @@ const DashboardUserComp = () => {
 };
 
 export default DashboardUserComp;
+// ****correct code**
+
+// import React, { useEffect, useState } from "react";
+// import axios from "axios";
+// import PoemCarousel from "../components/PoemCarousel";
+
+// const DashboardUserComp = () => {
+//     const [poems, setPoems] = useState([]);
+//     const [loading, setLoading] = useState(true);
+//     const [error, setError] = useState(null);
+
+//     useEffect(() => {
+//         const fetchRecommendedPoems = async () => {
+//             try {
+//                 const response = await axios.get("/api/recommendations/recommended"); // Adjust this endpoint if needed
+//                 const recommendedPoems = response.data.filter(poem => poem.isRecommended); // Only select recommended poems
+//                 const sortedPoems = recommendedPoems.sort((a, b) => b.score - a.score); // Sort by score in descending order
+//                 setPoems(sortedPoems);
+//             } catch (err) {
+//                 console.error("Failed to fetch poems:", err);
+//                 setError("Could not load poems.");
+//             } finally {
+//                 setLoading(false);
+//             }
+//         };
+
+//         fetchRecommendedPoems();
+//     }, []);
+
+//     return (
+//         <div
+//             className="min-h-screen flex flex-col items-center w-full"
+//             style={{
+//                 margin: "0 auto",
+//                 paddingBottom: "50px",
+//                 borderRadius: "5px",
+//                 marginBottom: "1px",
+//                 width: "100%", // Ensure the main container takes full width
+//             }}
+//         >
+//             <h1
+//                 className="text-4xl font-bold text-center mb-8 p-4"
+//                 style={{
+//                     background: "#9D8189",
+//                     WebkitBackgroundClip: "text",
+//                     WebkitTextFillColor: "transparent",
+//                     marginTop: "20px"
+//                 }}
+//             >
+//                 Your Feed
+//             </h1>
+
+//             {loading ? (
+//                 <p className="text-gray-500">Loading poems...</p>
+//             ) : error ? (
+//                 <p className="text-red-500">{error}</p>
+//             ) : (
+//                 <div className="flex w-full" style={{ maxWidth: "100%" }}>
+//                     {/* Ensure the container takes remaining space, subtracting the sidebar width */}
+//                     <div style={{ 
+//                         flex: 1, 
+//                         overflowX: "hidden", 
+//                         paddingLeft: "20px", // Adjust padding to avoid overlap with the sidebar
+//                         paddingRight: "20px", // Ensure no content overflows to the right
+//                         boxSizing: "border-box",
+//                     }}>
+//                         <PoemCarousel poems={poems} />
+//                     </div>
+//                 </div>
+//             )}
+//         </div>
+//     );
+// };
+
+// export default DashboardUserComp;
