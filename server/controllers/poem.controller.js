@@ -165,3 +165,24 @@ export const getAllPoemsForAdmin = async (req, res, next) => {
         next(error);
     }
 };
+
+export const getPoemsByGenre = async (req, res, next) => {
+    try {
+        const { genre } = req.params;
+
+        if (!genre) {
+            return next(errorHandler(400, "Genre parameter is required"));
+        }
+
+        const poems = await Poem.find({ genres: genre });
+
+        if (poems.length === 0) {
+            return res.status(404).json({ message: "No poems found for this genre" });
+        }
+
+        res.status(200).json(poems);
+    } catch (error) {
+        next(error);
+    }
+};
+
