@@ -20,6 +20,7 @@ import DocumentPage from "./pages/DocumentPage";
 import ScrollToTop from "./components/ScrollToTop";
 import SettingsPage from "./pages/SettingsPage";
 import DocumentEditor from "./pages/DocumentEditor"
+import Search from "./pages/Search";
 
 const App = () => {
   return (
@@ -32,6 +33,7 @@ const App = () => {
     <Route path = "/dashboard" element ={<Dashboard />} /> 
     <Route path = "/sign-up" element ={<SignUp />} />
     <Route path = "/log-in" element ={<LogIn />} />
+    <Route path="/search" element={<Search />}/>
     <Route path="/settings/:documentId" element ={<SettingsPage />} />
    
     {/* <Route path="/mydocuments" element ={<MyDocuments />} /> */}

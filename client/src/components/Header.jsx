@@ -1,6 +1,7 @@
 import { Button, Navbar, TextInput, Dropdown, DropdownDivider, Avatar } from 'flowbite-react';
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { AiOutlineSearch } from 'react-icons/ai'
 import { FaUserCircle } from 'react-icons/fa';
 import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from 'react-redux';
@@ -47,6 +48,22 @@ const Header = () => {
   const [notifications, setNotifications] = useState([]);
   const [isDropdownOpen, setDropdownOpen] = useState(false);
 
+  const location = useLocation();
+  const [searchTerm, setSearchTerm] = useState('');
+
+
+  console.log(searchTerm);
+
+  useEffect(() => {
+    const urlParams = new URLSearchParams(Location.search);
+    const searchTermFromUrl = urlParams.get('searchTerm');
+
+    if (searchTermFromUrl) {
+      setSearchTerm(searchTermFromUrl);
+    }
+
+  }, [location.search]); 
+ 
   const handleSignOut = async () => {
     try {
       const res = await fetch(`/api/user/signout`, {
@@ -115,6 +132,15 @@ const Header = () => {
     navigate('/notifications');
   };
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const urlParams = new URLSearchParams(location.search);
+    urlParams.set('searchTerm', searchTerm);
+    const searchQuery = urlParams.toString();
+    navigate(`/search?${searchQuery}`);
+  };
+
   return (
     <div>
       <Navbar
@@ -129,6 +155,21 @@ const Header = () => {
             MIRAGE
           </span>
         </Link>
+
+        <form onSubmit={handleSubmit}>
+          <TextInput 
+          type="text"
+          placeholder="Search..."
+          rightIcon={AiOutlineSearch}
+          className="lg:inline"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </form>
+
+        <Button className="w-12 h-10 lg:hidden" color="gray" pill>
+          <AiOutlineSearch />
+        </Button>
 
         <div className="flex gap-4 md:order-2 relative">
           <div>
