@@ -25,6 +25,14 @@ const userSchema = new mongoose.Schema(
         preferences: {
             type: [String],
             default: [],
+        },
+        tonePreferences: {
+            type: [String],
+            default: [],
+        },
+        readingContext: {
+            type: [String],
+            default: [],
         }
     },
     {
