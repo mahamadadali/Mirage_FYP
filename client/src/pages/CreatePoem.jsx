@@ -1,5 +1,5 @@
 import { Alert, Button, Select, TextInput } from 'flowbite-react';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -14,8 +14,22 @@ const CreatePoem = () => {
   // const [formData, setFormData] = useState({});
   const [PublishError, setPublishError] = useState(null);
   const [formData, setFormData] = useState({prompt: location.state?.prompt || "", });
- 
+  const [genreList, setGenreList] = useState([]);
   
+
+  useEffect(() => {
+    const fetchGenres = async () => {
+      try {
+        const res = await fetch('/api/genres/getGenres');
+        const data = await res.json();
+        setGenreList(data);
+      } catch (err) {
+        console.error('Failed to fetch genres', err);
+      }
+    };
+  
+    fetchGenres();
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -120,7 +134,7 @@ const CreatePoem = () => {
             onChange={(e) => setFormData({ ...formData, title: e.target.value })}
           />
 
-          <Select
+          {/* <Select
             onChange={(e) => setFormData({ ...formData, genres: e.target.value })}
           >
             <option value="" disabled selected>
@@ -134,8 +148,34 @@ const CreatePoem = () => {
             <option value="Haiku">Haiku</option>
             <option value="Narrative">Narrative</option>
             <option value="Free Verse">Free Verse</option>
+          </Select> */}
+          <Select
+            onChange={(e) => setFormData({ ...formData, genres: e.target.value })}
+          >
+            <option value="" disabled selected>
+              Select a Genre
+            </option>
+            {/* Map here */}
+            {genreList.map((g) => (
+              <option key={g._id} value={g.genre}>
+                {g.genre}
+              </option>
+            ))}
           </Select>
+
+          <Select
+            onChange={(e) => setFormData({ ...formData, tones: e.target.value })}
+          >
+            <option value="" disabled selected>Select a Tone</option>
+            <option value="Uplifting">Uplifting</option>
+            <option value="Melancholic">Melancholic</option>
+            <option value="Reflective">Reflective</option>
+            <option value="Playful">Playful</option>
+            <option value="Romantic">Romantic</option>
+          </Select>
+
         </div>
+        
 
         <TextInput
           type="text"
