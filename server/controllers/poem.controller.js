@@ -3,6 +3,40 @@ import Poem from "../models/poem.model.js";
 import Upvote from "../models/upvote.model.js";
 import Comment from "../models/comment.model.js";
 
+function stripHtmlTags(html) {
+    return html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  
+  function detectReadingContexts(content) {
+    const keywords = {
+      Relaxation: ['calm', 'peace', 'rest', 'quiet', 'soothing'],
+      Inspiration: ['rise', 'light', 'hope', 'dream', 'spark'],
+      Heartbreak: ['loss', 'gone', 'tears', 'break', 'pain'],
+      Motivation: ['fight', 'win', 'push', 'power', 'drive'],
+      Reflection: ['past', 'mirror', 'thought', 'remember', 'look back'],
+    };
+  
+    const cleanContent = stripHtmlTags(content).toLowerCase();
+    let result = new Set();
+  
+    for (let context in keywords) {
+      for (let word of keywords[context]) {
+        if (cleanContent.includes(word)) {
+          result.add(context);
+          break;
+        }
+      }
+    }
+  
+    // return [...result.length ? result : ['Reflection']];
+    return result.size > 0 ? [...result] : ['Reflection'];
+  }
+  
+  
+function buildStereotypeGroup(tone, genre, contexts) {
+  return contexts.map(ctx => `${tone}-${genre}-${ctx}`);
+}
+  
 export const createPoem = async (req, res, next) => {
     if (!req.user) {
         return next(errorHandler(403, "You are not authorized to create a poem"));
@@ -15,11 +49,15 @@ export const createPoem = async (req, res, next) => {
 
     const slug = req.body.title.split(' ').join('-').toLowerCase().replace(/[^a-zA-Z0-9-]/g, '');
     const collaboratorIds = req.body.collaboratorIds || [""];
+    const readingContexts = detectReadingContexts(req.body.content);
+    const stereotypeGroup = buildStereotypeGroup(req.body.tones, req.body.genres, readingContexts);
     const newPoem = new Poem({
         ...req.body, 
         slug,
         userId: req.user.id,
         collaboratorIds,
+        readingContexts,
+        stereotypeGroup,
     });
 
     try {

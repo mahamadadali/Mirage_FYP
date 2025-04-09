@@ -149,7 +149,7 @@
 //         next(errorHandler(500, "Failed to generate recommendations"));
 //     }
 // };
-
+// Merge *******************************************************************************************************************
 import Poem from "../models/poem.model.js";
 import Upvote from "../models/upvote.model.js";
 import Friends from "../models/friends.model.js";
@@ -272,3 +272,24 @@ export const getRecommendedPoems = async (req, res, next) => {
         next(errorHandler(500, "Failed to generate recommendations"));
     }
 };
+
+// StereoTypeGroup *******************************************************************************************************
+// import User from '../models/user.model.js';
+// import Poem from '../models/poem.model.js';
+
+// export const getRecommendations = async (req, res) => {
+//     try {
+//         const user = await User.findById(req.params.userId);
+
+//         if (!user) return res.status(404).json({ error: 'User not found' });
+
+//         const recommendations = await Poem.find({
+//             stereotypeGroup: { $in: user.preferences }
+//         });
+
+//         res.status(200).json(recommendations);
+
+//     } catch (err) {
+//         res.status(500).json({ error: err.message });
+//     }
+// };
