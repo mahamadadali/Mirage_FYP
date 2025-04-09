@@ -30,10 +30,20 @@ const poemSchema = new mongoose.Schema(
             default: 'uncategorized',
 
         },
+        tones: { 
+            type: String ,
+        },
         slug: {
             type: String,
             required: true,
             unique: true,
+        },
+        readingContexts: {
+            type: [String], default: [] 
+        }, // auto-detected
+        stereotypeGroup: { 
+            type: [String], 
+            default: [] 
         },
 
     }, { timestamps: true }
