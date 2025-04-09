@@ -144,30 +144,67 @@ export const getUser = async (req, res, next) => {
 
 
 
-// Update user preferences
+// // Update user preferences
+// export const updatePreferences = async (req, res) => {
+//   try {
+//     const { email, preferences } = req.body;
+
+//     if (!email || !Array.isArray(preferences)) {
+//       return res.status(400).json({ message: "Invalid input" });
+//     }
+
+//     const user = await User.findOneAndUpdate(
+//       { email },
+//       { preferences },
+//       { new: true }
+//     );
+
+//     if (!user) return res.status(404).json({ message: "User not found" });
+
+//     res.json({ message: "Preferences updated successfully", preferences: user.preferences });
+//   } catch (error) {
+//     console.error("Error updating preferences:", error); // Logging for debugging
+//     res.status(500).json({ message: "Server error+ "+ preferences });
+//   }
+// };
+
 export const updatePreferences = async (req, res) => {
-  try {
-    const { email, preferences } = req.body;
-
-    if (!email || !Array.isArray(preferences)) {
-      return res.status(400).json({ message: "Invalid input" });
+    try {
+      const { email, preferences, tonePreferences, readingContext } = req.body;
+  
+      if (
+        !email ||
+        !Array.isArray(preferences) ||
+        !Array.isArray(tonePreferences) ||
+        !Array.isArray(readingContext)
+      ) {
+        return res.status(400).json({ message: "Invalid input" });
+      }
+  
+      const user = await User.findOneAndUpdate(
+        { email },
+        {
+          preferences,
+          tonePreferences,
+          readingContext,
+        },
+        { new: true }
+      );
+  
+      if (!user) return res.status(404).json({ message: "User not found" });
+  
+      res.json({
+        message: "Preferences updated successfully",
+        preferences: user.preferences,
+        tonePreferences: user.tonePreferences,
+        readingContext: user.readingContext,
+      });
+    } catch (error) {
+      console.error("Error updating preferences:", error);
+      res.status(500).json({ message: "Server error" });
     }
-
-    const user = await User.findOneAndUpdate(
-      { email },
-      { preferences },
-      { new: true }
-    );
-
-    if (!user) return res.status(404).json({ message: "User not found" });
-
-    res.json({ message: "Preferences updated successfully", preferences: user.preferences });
-  } catch (error) {
-    console.error("Error updating preferences:", error); // Logging for debugging
-    res.status(500).json({ message: "Server error+ "+ preferences });
-  }
-};
-
+  };
+  
 import FriendRequest from "../models/friendRequest.model.js";
 
 export const getNonAdminUsers = async (req, res, next) => {
