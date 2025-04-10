@@ -143,7 +143,7 @@ app.use("/api/prompt", promptRoutes);
 app.use("/api/friends", friendsRoutes);
 app.use("/", friendRequestRoutes);
 app.use("/api/recommendations", recommendationRoutes);
-app.use("/api/recommendations", recommendationRoutes);
+// app.use("/api/recommendations", recommendationRoutes);
 
 // Test route
 app.get("/", (req, res) => {
