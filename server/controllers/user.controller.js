@@ -1,5 +1,10 @@
 import { errorHandler } from "../utils/error.js";
 import User from "../models/user.model.js";
+import Poem from "../models/poem.model.js";
+import FriendRequest from "../models/friendRequest.model.js";
+import Friends from "../models/friends.model.js";
+import { cosineSimilarity } from "../utils/cosineSimilarity.js";
+import { buildVector } from "../utils/buildVector.js";
 import bcrypt from "bcryptjs";
 
 export const test = (req, res) => {
@@ -204,35 +209,162 @@ export const updatePreferences = async (req, res) => {
       res.status(500).json({ message: "Server error" });
     }
   };
-  
-import FriendRequest from "../models/friendRequest.model.js";
 
-export const getNonAdminUsers = async (req, res, next) => {
+
+
+  export const getUserRecommendations = async (req, res) => {
     try {
-        const currentUserId = req.user.id; // Get the logged-in user ID
+      const currentUserId = req.user.id;
+      if (!currentUserId) {
+        console.error("User ID missing from request");
+        return res.status(401).json({ message: "Unauthorized: user ID missing" });
+      }
+  
+      console.log("✅ Current User ID:", currentUserId);
+  
+      // 1. Fetch all poems by all users
+      const allPoems = await Poem.find();
+  
+      // 2. Group poems by user
+      const userToPoems = {};
+      allPoems.forEach(poem => {
+        if (!userToPoems[poem.userId]) userToPoems[poem.userId] = [];
+        userToPoems[poem.userId].push(poem);
+      });
+  
+      // 3. Fetch all users with preferences
+      const allUsers = await User.find().select("_id username preferences tonePreferences readingContext");
+  
+      // 4. Get all unique values for genres, tones, contexts
+      const allGenres = new Set();
+      const allTones = new Set();
+      const allContexts = new Set();
+  
+      allPoems.forEach(poem => {
+        if (poem.genres) Array.isArray(poem.genres) ? poem.genres.forEach(g => allGenres.add(g)) : allGenres.add(poem.genres);
+        if (poem.tones) Array.isArray(poem.tones) ? poem.tones.forEach(t => allTones.add(t)) : allTones.add(poem.tones);
+        (poem.readingContexts || []).forEach(ctx => allContexts.add(ctx));
+      });
+  
+      allUsers.forEach(user => {
+        (user.preferences || []).forEach(g => allGenres.add(g));
+        (user.tonePreferences || []).forEach(t => allTones.add(t));
+        (user.readingContext || []).forEach(ctx => allContexts.add(ctx));
+      });
+  
+      const genresList = Array.from(allGenres);
+      const tonesList = Array.from(allTones);
+      const contextsList = Array.from(allContexts);
+  
+      // 5. Create vectors for each user
+      const userVectors = {};
+      for (const user of allUsers) {
+        const poems = userToPoems[user._id] || [];
+  
+        const genres = poems.length > 0
+          ? poems.flatMap(p => Array.isArray(p.genres) ? p.genres : [p.genres])
+          : user.preferences || [];
+  
+        const tones = poems.length > 0
+          ? poems.flatMap(p => Array.isArray(p.tones) ? p.tones : [p.tones])
+          : user.tonePreferences || [];
+  
+        const contexts = poems.length > 0
+          ? poems.flatMap(p => p.readingContexts || [])
+          : user.readingContext || [];
+  
+        const vector = [
+          ...buildVector(genres, genresList),
+          ...buildVector(tones, tonesList),
+          ...buildVector(contexts, contextsList)
+        ];
+  
+        userVectors[user._id.toString()] = vector;
+      }
+  
+      const currentUserVector = userVectors[currentUserId];
+      if (!currentUserVector) {
+        console.log("No vector for current user.");
+        return res.status(200).json([]);
+      }
+  
+      // 6. Get current user's friends and pending requests (re-fetch after accepting a friend request)
+      const currentUser = await User.findById(currentUserId).populate("friends");
+      const friendIds = currentUser.friends.map(f => f._id.toString());
+  
+      console.log("Updated Friend IDs:", friendIds);
+  
+      // 7. Get pending friend requests for the current user (sent and received)
+      const pendingRequestsSent = await FriendRequest.find({ senderId: currentUserId, status: "pending" }).select("receiverId");
+      const pendingRequestsReceived = await FriendRequest.find({ receiverId: currentUserId, status: "pending" }).select("senderId");
+  
+      const pendingRequestIds = [
+        ...pendingRequestsSent.map(req => req.receiverId.toString()),
+        ...pendingRequestsReceived.map(req => req.senderId.toString())
+      ];
+  
+      console.log("Pending Request IDs:", pendingRequestIds);
+  
+      // 8. Filter users: exclude friends and users with pending requests
+      const filteredUserIds = new Set([...friendIds, ...pendingRequestIds]);
+      console.log("Filtered User IDs (Excluding Friends and Pending Requests):", filteredUserIds);
+  
+      // 9. Find similar users
+      const similarityThreshold = 0.5;
+      const recommendations = [];
+  
+      for (const [userId, vector] of Object.entries(userVectors)) {
+        if (userId === currentUserId || filteredUserIds.has(userId)) {
+          console.log(`Skipping user ${userId} (Friend or Pending Request)`);
+          continue; // Skip if the user is a friend or has a pending request
+        }
+  
+        const similarity = cosineSimilarity(currentUserVector, vector);
+        console.log(`Similarity between ${currentUserId} and ${userId}:`, similarity);
+  
+        if (similarity >= similarityThreshold) {
+          const user = allUsers.find(u => u._id.toString() === userId);
+          if (user) recommendations.push({ user, similarity });
+        }
+      }
+  
+      recommendations.sort((a, b) => b.similarity - a.similarity);
+      res.status(200).json(recommendations.map(r => r.user));
+    } catch (error) {
+      console.error("Recommendation Error:", error);
+      res.status(500).json({ message: "Failed to generate recommendations." });
+    }
+  };
+  
+  
+// import FriendRequest from "../models/friendRequest.model.js";
+
+// export const getNonAdminUsers = async (req, res, next) => {
+   // try {
+     //   const currentUserId = req.user.id; // Get the logged-in user ID
 
         // Get all users except admins and the current user
-        let users = await User.find(
-            { isAdmin: false, _id: { $ne: currentUserId } }, // Exclude admin and self
-            "-password" // Exclude password field
-        );
+       // let users = await User.find(
+         //   { isAdmin: false, _id: { $ne: currentUserId } }, // Exclude admin and self
+           // "-password" // Exclude password field
+        //);
 
         // Find pending friend requests sent by the current user
-        const sentRequests = await FriendRequest.find({
-            senderId: currentUserId,
-            status: "pending",
-        }).select("receiverId");
+        //const sentRequests = await FriendRequest.find({
+          //  senderId: currentUserId,
+            //status: "pending",
+        //}).select("receiverId");
 
         // Extract receiver IDs from sent requests
-        const sentRequestIds = sentRequests.map((req) => req.receiverId.toString());
+       // const sentRequestIds = sentRequests.map((req) => req.receiverId.toString());
 
         // Remove users who already have a pending friend request
-        users = users.filter((user) => !sentRequestIds.includes(user._id.toString()));
+        //users = users.filter((user) => !sentRequestIds.includes(user._id.toString()));
 
-        res.status(200).json({ users });
-    } catch (error) {
-        next(error);
-    }
-};
+        //res.status(200).json({ users });
+    //} catch (error) {
+      //  next(error);
+   // }
+//};
 
 

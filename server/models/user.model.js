@@ -33,7 +33,12 @@ const userSchema = new mongoose.Schema(
         readingContext: {
             type: [String],
             default: [],
-        }
+        },
+        friends: [{
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",  // Reference to the User model for friend relationships
+        }],
+    
     },
     {
         timestamps: true,
