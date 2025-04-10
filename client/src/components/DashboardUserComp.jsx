@@ -418,7 +418,7 @@ const DashboardUserComp = () => {
 
     return (
         <div
-            className="min-h-screen flex flex-col items-center w-full"
+            className="min-h-screen flex flex-col items-center w-full overflow-x-hidden no-scrollbar"
             style={{
                 maxWidth: "1000px",
                 margin: "0 auto",
