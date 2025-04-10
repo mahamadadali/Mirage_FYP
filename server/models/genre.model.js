@@ -10,6 +10,10 @@ const genreSchema = new mongoose.Schema(
             type: String,
             required: true,
         },
+        gradient: {
+            type: String,
+            required: true,
+        },
 
     }, { timestamps: true }
 

@@ -8,7 +8,7 @@ const DashGenres = () => {
     const [genres, setGenres] = useState([]);
     const [showModal, setShowModal] = useState(false);
     const [genreIdToDelete, setGenreIdToDelete] = useState("");
-    const [newGenre, setNewGenre] = useState({ genre: "", description: "" });
+    const [newGenre, setNewGenre] = useState({ genre: "", description: "", gradient: "#ffffff" });
 
     useEffect(() => {
         const fetchGenres = async () => {
@@ -88,6 +88,25 @@ const DashGenres = () => {
                         required
                     />
                 </div>
+                <div>
+                <Label htmlFor="gradient" value="Gradient Color (Hex)" /> 
+                <div className="flex items-center gap-2">
+                    <TextInput
+                        id="gradient"
+                        type="text"
+                        value={newGenre.gradient}
+                        onChange={(e) => setNewGenre({ ...newGenre, gradient: e.target.value })}
+                        required
+                    />
+                    <input
+                        type="color"
+                        value={newGenre.gradient}
+                        onChange={(e) => setNewGenre({ ...newGenre, gradient: e.target.value })}
+                        className="w-10 h-10 border rounded"
+                        title="Pick a gradient hex color"
+                    />
+                </div>
+                </div>
                 <Button type="submit" style={{ backgroundColor: "#F4ACB7", color: "white" }} >
                     Add Genre
                 </Button>
@@ -107,6 +126,9 @@ const DashGenres = () => {
                             <Table.Row className="bg-white dark:border-gray-700">
                                 <Table.Cell>{genre.genre}</Table.Cell>
                                 <Table.Cell>{genre.description}</Table.Cell>
+                                <Table.Cell>
+                                <div className="w-6 h-6 rounded-full" style={{ backgroundColor: genre.gradient }} title={genre.gradient}></div>
+                                </Table.Cell>
                                 <Table.Cell>
                                     <span
                                         onClick={() => {

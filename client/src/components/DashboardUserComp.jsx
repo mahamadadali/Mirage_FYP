@@ -293,10 +293,99 @@
 // };
 
 // export default DashboardUserComp;
-import React, { useEffect, useState } from "react";
+// 
+// import React, { useEffect, useState } from "react";
+// import axios from "axios";
+// import { useSelector } from "react-redux";
+// import PoemCard from "../components/PoemCard";
+
+// const DashboardUserComp = () => {
+//     const [poems, setPoems] = useState([]);
+//     const [loading, setLoading] = useState(true);
+//     const [error, setError] = useState(null);
+
+//     const { currentUser } = useSelector((state) => state.user);
+
+//     // Debugging info
+//     // console.log("DashboardUserComp mounted. currentUser:", currentUser);
+
+//     useEffect(() => {
+//         const fetchRecommendedPoems = async () => {
+//             if (!currentUser || !currentUser._id) {
+//                 console.log("Waiting for currentUser...");
+//                 return;
+//             }
+
+//             // console.log("Fetching recommendations for:", currentUser._id);
+
+//             try {
+//                 console.log(currentUser._id);
+//                 const response = await axios.get(`/api/recommendations/${currentUser._id}`);
+//                 console.log(response.data);
+//                 const sortedPoems = response.data.poems.sort((a, b) => b.score - a.score);
+//                 setPoems(sortedPoems);
+//             } catch (err) {
+//                 console.error("Failed to fetch poems:", err);
+//                 setError("Could not load poems.");
+//             } finally {
+//                 setLoading(false);
+//             }
+//         };
+
+//         fetchRecommendedPoems();
+//     }, [currentUser?._id]); // Trigger effect once _id is ready
+
+//     return (
+//         <div
+//             className="min-h-screen flex flex-col items-center w-full"
+//             style={{
+//                 maxWidth: "1000px",
+//                 margin: "0 auto",
+//                 paddingBottom: "50px",
+//                 borderRadius: "5px",
+//                 marginBottom: "1px",
+//             }}
+//         >
+//             <h1
+//                 className="text-4xl font-bold text-center mb-8 p-4"
+//                 style={{
+//                     background: "#9D8189",
+//                     WebkitBackgroundClip: "text",
+//                     WebkitTextFillColor: "transparent",
+//                     marginTop: "20px",
+//                 }}
+//             >
+//                 Your Feed
+//             </h1>
+
+//             {loading ? (
+//                 <p className="text-gray-500">Loading poems...</p>
+//             ) : error ? (
+//                 <p className="text-red-500">{error}</p>
+//             ) : (
+//                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6 w-full p-4">
+//                     {poems.map((poem, idx) => (
+//                         <div key={poem._id || idx} className="relative">
+//                             {idx < 3 && (
+//                                 <div className="absolute top-[-12px] left-2 bg-white text-xs text-black px-2 py-1 rounded-full shadow-sm z-10">
+//                                     🎯
+//                                 </div>
+//                             )}
+//                             <PoemCard poem={poem} />
+//                         </div>
+//                     ))}
+//                 </div>
+//             )}
+//         </div>
+//     );
+// };
+
+// export default DashboardUserComp;
+
+import { useEffect, useState } from "react";
 import axios from "axios";
 import { useSelector } from "react-redux";
-import PoemCard from "../components/PoemCard";
+import PoemCarousel from "../components/PoemCarousel";
 
 const DashboardUserComp = () => {
     const [poems, setPoems] = useState([]);
@@ -305,9 +394,6 @@ const DashboardUserComp = () => {
 
     const { currentUser } = useSelector((state) => state.user);
 
-    // Debugging info
-    // console.log("DashboardUserComp mounted. currentUser:", currentUser);
-
     useEffect(() => {
         const fetchRecommendedPoems = async () => {
             if (!currentUser || !currentUser._id) {
@@ -315,12 +401,8 @@ const DashboardUserComp = () => {
                 return;
             }
 
-            // console.log("Fetching recommendations for:", currentUser._id);
-
             try {
-                console.log(currentUser._id);
                 const response = await axios.get(`/api/recommendations/${currentUser._id}`);
-                console.log(response.data);
                 const sortedPoems = response.data.poems.sort((a, b) => b.score - a.score);
                 setPoems(sortedPoems);
             } catch (err) {
@@ -332,7 +414,7 @@ const DashboardUserComp = () => {
         };
 
         fetchRecommendedPoems();
-    }, [currentUser?._id]); // Trigger effect once _id is ready
+    }, [currentUser?._id]);
 
     return (
         <div
@@ -361,19 +443,10 @@ const DashboardUserComp = () => {
                 <p className="text-gray-500">Loading poems...</p>
             ) : error ? (
                 <p className="text-red-500">{error}</p>
+            ) : poems.length === 0 ? (
+                <p className="text-gray-500">No recommendations available yet.</p>
             ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6 w-full p-4">
-                    {poems.map((poem, idx) => (
-                        <div key={poem._id || idx} className="relative">
-                            {idx < 3 && (
-                                <div className="absolute top-[-12px] left-2 bg-white text-xs text-black px-2 py-1 rounded-full shadow-sm z-10">
-                                    🎯
-                                </div>
-                            )}
-                            <PoemCard poem={poem} />
-                        </div>
-                    ))}
-                </div>
+                <PoemCarousel poems={poems} />
             )}
         </div>
     );
