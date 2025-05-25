@@ -214,7 +214,9 @@ export const getPoemsByGenre = async (req, res, next) => {
             return next(errorHandler(400, "Genre parameter is required"));
         }
 
-        const poems = await Poem.find({ genres: genre });
+        // const poems = await Poem.find({ genres: genre });
+        const poems = await Poem.find({ genres: { $regex: new RegExp(`^${req.params.genre}$`, 'i') } });
+
 
         if (poems.length === 0) {
             return res.status(404).json({ message: "No poems found for this genre" });

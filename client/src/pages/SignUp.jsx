@@ -212,7 +212,7 @@ import {
   Alert,
   Modal,
 } from "flowbite-react";
-import OAuth from "../components/OAuth.jsx";
+import OAuthSignup from "../components/OAuthSignup.jsx";
 
 const SignUp = () => {
   const [formData, setFormData] = useState({});
@@ -422,7 +422,12 @@ const SignUp = () => {
               )}
             </Button>
 
-            <OAuth />
+            {/* <OAuthSignup /> */}
+            <OAuthSignup
+              setShowPreferencesModal={setShowPreferencesModal}
+              setFormData={setFormData}
+            />
+
 
             <div className="flex gap-2 text-sm mt-5">
               <span> Already Have an Account?</span>

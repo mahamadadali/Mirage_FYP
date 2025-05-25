@@ -3,14 +3,14 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
 const genres = [
-  { key: "romantic", label: "Romantic" },
-  { key: "nature", label: "Nature" },
-  { key: "inspirational", label: "Inspirational" },
-  { key: "classic", label: "Classic" },
-  { key: "modern", label: "Modern" },
-  { key: "haiku", label: "Haiku" },
-  { key: "narrative", label: "Narrative" },
-  { key: "freeverse", label: "Free Verse" },
+  { key: "Romantic", label: "Romantic" },
+  { key: "Nature", label: "Nature" },
+  { key: "Inspirational", label: "Inspirational" },
+  { key: "Classic", label: "Classic" },
+  { key: "Modern", label: "Modern" },
+  { key: "Haiku", label: "Haiku" },
+  { key: "Narrative", label: "Narrative" },
+  { key: "Freeverse", label: "Free Verse" },
 ];
 
 const PreferencesModal = ({ email, onClose }) => {

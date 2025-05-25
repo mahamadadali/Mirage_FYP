@@ -32,10 +32,14 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row" > 
-      <div className="md:w-56" >
+      {/* <div className="md:w-56" > */}
         {/* Sidebar */}
+        {/* <DashSidebar /> */}
+      {/* </div>  */}
+      <div className="md:w-56 bg-[#FFCAD4] min-h-screen">
         <DashSidebar />
       </div>
+
 
 
       {tab === 'profile' ? <DashProfile /> : <div className="flex-1"> 

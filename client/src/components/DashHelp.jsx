@@ -35,48 +35,97 @@ const DashHelp = () => {
     fetchComplaints();
   }, []);
 
-  return (
-    <div className="min-h-screen mt-20 p-6">
-      <div className="max-w-4xl mx-auto">
-        <div className="flex justify-between items-center mb-4">
-        <h1 className="text-3xl font-bold text-center mb-6"
-        style={{ color: '#9D8189' }}>Help</h1>
-          <Link to="/help">
-            <Button style={{ backgroundColor: '#F4ACB7' }} className="hover:bg-[#913247] text-white">
-              Get Help
-            </Button>
-          </Link>
-        </div>
+//   return (
+//     <div className="min-h-screen mt-20 p-6">
+//       <div className="max-w-4xl mx-auto">
+//         <div className="flex justify-between items-center mb-4">
+//         <h1 className="text-3xl font-bold text-center mb-6"
+//         style={{ color: '#9D8189' }}>Help</h1>
+//           <Link to="/help">
+//             <Button style={{ backgroundColor: '#F4ACB7' }} className="hover:bg-[#913247] text-white">
+//               Get Help
+//             </Button>
+//           </Link>
+//         </div>
 
-        {loading ? (
-          <div className="flex justify-center">
-            <Spinner size="lg" />
-          </div>
-        ) : error ? (
-          <Alert color="failure">{error}</Alert>
-        ) : complaints.length === 0 ? (
-          <p className="text-gray-600">No complaints found.</p>
-        ) : (
-          <Table hoverable={true}>
-            <Table.Head>
-              <Table.HeadCell>Date</Table.HeadCell>
-              <Table.HeadCell>Complaint</Table.HeadCell>
-              <Table.HeadCell>Status</Table.HeadCell>
-            </Table.Head>
-            <Table.Body>
-              {complaints.map((complaint) => (
-                <Table.Row key={complaint._id}>
-                  <Table.Cell>{new Date(complaint.createdAt).toLocaleDateString()}</Table.Cell>
-                  <Table.Cell>{complaint.message}</Table.Cell>
-                  <Table.Cell>{complaint.status}</Table.Cell>
-                </Table.Row>
-              ))}
-            </Table.Body>
-          </Table>
-        )}
+//         {loading ? (
+//           <div className="flex justify-center">
+//             <Spinner size="lg" />
+//           </div>
+//         ) : error ? (
+//           <Alert color="failure">{error}</Alert>
+//         ) : complaints.length === 0 ? (
+//           <p className="text-gray-600">No complaints found.</p>
+//         ) : (
+//           <Table hoverable={true}>
+//             <Table.Head>
+//               <Table.HeadCell>Date</Table.HeadCell>
+//               <Table.HeadCell>Complaint</Table.HeadCell>
+//               <Table.HeadCell>Status</Table.HeadCell>
+//             </Table.Head>
+//             <Table.Body>
+//               {complaints.map((complaint) => (
+//                 <Table.Row key={complaint._id}>
+//                   <Table.Cell>{new Date(complaint.createdAt).toLocaleDateString()}</Table.Cell>
+//                   <Table.Cell>{complaint.message}</Table.Cell>
+//                   <Table.Cell>{complaint.status}</Table.Cell>
+//                 </Table.Row>
+//               ))}
+//             </Table.Body>
+//           </Table>
+//         )}
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default DashHelp;
+return (
+  <div className="w-full">
+    <div className="max-w-4xl mx-auto">
+      <div className="flex justify-between items-center mb-4">
+        <h1 className="text-3xl font-bold text-center mb-6" style={{ color: '#9D8189' }}>
+          Help
+        </h1>
+        <Link to="/help">
+          <Button
+            style={{ backgroundColor: '#F4ACB7' }}
+            className="hover:bg-[#913247] text-white"
+          >
+            Get Help
+          </Button>
+        </Link>
       </div>
+
+      {loading ? (
+        <div className="flex justify-center">
+          <Spinner size="lg" />
+        </div>
+      ) : error ? (
+        <Alert color="failure">{error}</Alert>
+      ) : complaints.length === 0 ? (
+        <p className="text-gray-600">No complaints found.</p>
+      ) : (
+        <Table hoverable={true}>
+          <Table.Head>
+            <Table.HeadCell>Date</Table.HeadCell>
+            <Table.HeadCell>Complaint</Table.HeadCell>
+            <Table.HeadCell>Status</Table.HeadCell>
+          </Table.Head>
+          <Table.Body>
+            {complaints.map((complaint) => (
+              <Table.Row key={complaint._id}>
+                <Table.Cell>{new Date(complaint.createdAt).toLocaleDateString()}</Table.Cell>
+                <Table.Cell>{complaint.message}</Table.Cell>
+                <Table.Cell>{complaint.status}</Table.Cell>
+              </Table.Row>
+            ))}
+          </Table.Body>
+        </Table>
+      )}
     </div>
-  );
+  </div>
+);
 };
 
 export default DashHelp;

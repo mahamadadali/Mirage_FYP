@@ -9,7 +9,7 @@ import { signOutSuccess } from '../redux/user/userSlice.js';
 import { BiBell } from 'react-icons/bi';
 import { useState, useEffect } from 'react';
 import { HiOutlineUser } from "react-icons/hi";
-import logo from '../images/logo.png';
+import logo from '../images/miragelogotransparent.png';
 
 
 

@@ -146,33 +146,6 @@ export const getUser = async (req, res, next) => {
     }
 };
 
-
-
-
-// // Update user preferences
-// export const updatePreferences = async (req, res) => {
-//   try {
-//     const { email, preferences } = req.body;
-
-//     if (!email || !Array.isArray(preferences)) {
-//       return res.status(400).json({ message: "Invalid input" });
-//     }
-
-//     const user = await User.findOneAndUpdate(
-//       { email },
-//       { preferences },
-//       { new: true }
-//     );
-
-//     if (!user) return res.status(404).json({ message: "User not found" });
-
-//     res.json({ message: "Preferences updated successfully", preferences: user.preferences });
-//   } catch (error) {
-//     console.error("Error updating preferences:", error); // Logging for debugging
-//     res.status(500).json({ message: "Server error+ "+ preferences });
-//   }
-// };
-
 export const updatePreferences = async (req, res) => {
     try {
       const { email, preferences, tonePreferences, readingContext } = req.body;
@@ -336,35 +309,3 @@ export const updatePreferences = async (req, res) => {
     }
   };
   
-  
-// import FriendRequest from "../models/friendRequest.model.js";
-
-// export const getNonAdminUsers = async (req, res, next) => {
-   // try {
-     //   const currentUserId = req.user.id; // Get the logged-in user ID
-
-        // Get all users except admins and the current user
-       // let users = await User.find(
-         //   { isAdmin: false, _id: { $ne: currentUserId } }, // Exclude admin and self
-           // "-password" // Exclude password field
-        //);
-
-        // Find pending friend requests sent by the current user
-        //const sentRequests = await FriendRequest.find({
-          //  senderId: currentUserId,
-            //status: "pending",
-        //}).select("receiverId");
-
-        // Extract receiver IDs from sent requests
-       // const sentRequestIds = sentRequests.map((req) => req.receiverId.toString());
-
-        // Remove users who already have a pending friend request
-        //users = users.filter((user) => !sentRequestIds.includes(user._id.toString()));
-
-        //res.status(200).json({ users });
-    //} catch (error) {
-      //  next(error);
-   // }
-//};
-
-

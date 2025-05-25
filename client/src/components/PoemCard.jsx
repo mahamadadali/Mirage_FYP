@@ -32,6 +32,7 @@ const getGradientFromGenre = async (genre) => {
 };
 
 export default function PoemCard({ poem }) {
+  console.log("🧾 PoemCard data:", poem);
   const [gradient, setGradient] = useState("");
 
   useEffect(() => {
