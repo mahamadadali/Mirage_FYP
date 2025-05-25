@@ -85,6 +85,7 @@ import Upvote from "../models/upvote.model.js";
 import Friends from "../models/friends.model.js";
 import Prompt from "../models/prompt.model.js";
 import User from "../models/user.model.js";
+import Comment from '../models/comment.model.js';
 import { errorHandler } from "../utils/error.js";
 
 export const getRecommendedPoems = async (req, res, next) => {
@@ -164,39 +165,82 @@ export const getRecommendedPoems = async (req, res, next) => {
             upvotesGrouped[pid].push(upvote.userId.toString());
         });
 
-        const scoredPoems = poems.map(poem => {
-            const pid = poem._id.toString();
-            const totalUpvotes = upvotesGrouped[pid]?.length || 0;
-            const friendUpvoteCount = (upvotesGrouped[pid] || []).filter(uid => friendIds.includes(uid)).length;
+        // const scoredPoems = poems.map(poem => {
+        //     const pid = poem._id.toString();
+        //     const totalUpvotes = upvotesGrouped[pid]?.length || 0;
+        //     const friendUpvoteCount = (upvotesGrouped[pid] || []).filter(uid => friendIds.includes(uid)).length;
         
-            const poemGenresRaw = poem.genres || "";
-            const poemGenres = poemGenresRaw.split(",").map(g => g.trim().toLowerCase());
-            const userGenresLower = userGenres.map(g => g.trim().toLowerCase());
+        //     const poemGenresRaw = poem.genres || "";
+        //     const poemGenres = poemGenresRaw.split(",").map(g => g.trim().toLowerCase());
+        //     const userGenresLower = userGenres.map(g => g.trim().toLowerCase());
 
-            const matchesUserGenre = poemGenres.some(genre => userGenresLower.includes(genre));
+        //     const matchesUserGenre = poemGenres.some(genre => userGenresLower.includes(genre));
 
         
-            let score = (
-                totalUpvotes * 3.5 +
-                friendUpvoteCount * 4
-            );
+        //     let score = (
+        //         totalUpvotes * 3.5 +
+        //         friendUpvoteCount * 4
+        //     );
         
-            if (matchesUserGenre) {
-                score += 5;
-            } else {
-                score = 0;
-            }
+        //     if (matchesUserGenre) {
+        //         score += 5;
+        //     } else {
+        //         score = 0;
+        //     }
         
-            return {
-                ...poem._doc,
-                score,
-                isRecommended: score > 0,
-            };
-        });
+        //     return {
+        //         ...poem._doc,
+        //         score,
+        //         isRecommended: score > 0,
+        //     };
+        // });
         
 
-        const sorted = scoredPoems.sort((a, b) => b.score - a.score);
-        res.status(200).json(sorted);
+        // const sorted = scoredPoems.sort((a, b) => b.score - a.score);
+        // res.status(200).json(sorted);
+        const scoredPoems = await Promise.all(poems.map(async (poem) => {
+    const pid = poem._id.toString();
+    const totalUpvotes = upvotesGrouped[pid]?.length || 0;
+    const friendUpvoteCount = (upvotesGrouped[pid] || []).filter(uid => friendIds.includes(uid)).length;
+
+    const poemGenresRaw = poem.genres || "";
+    const poemGenres = poemGenresRaw.split(",").map(g => g.trim().toLowerCase());
+    const userGenresLower = userGenres.map(g => g.trim().toLowerCase());
+
+    const matchesUserGenre = poemGenres.some(genre => userGenresLower.includes(genre));
+
+    let score = (
+        totalUpvotes * 3.5 +
+        friendUpvoteCount * 4
+    );
+
+    if (matchesUserGenre) {
+        score += 5;
+    } else {
+        score = 0;
+    }
+
+    // Fetch comment count
+    const comments = await Comment.find({ poemId: poem._id });
+    const commentCount = comments.length;
+
+    // Optionally, include writer details (like in other function)
+    const writer = await User.findById(poem.userId);
+
+    return {
+        ...poem._doc,
+        score,
+        isRecommended: score > 0,
+        commentCount,
+        writer: {
+            username: writer?.username || "Unknown"
+        }
+    };
+}));
+
+// Sort and respond
+const sorted = scoredPoems.sort((a, b) => b.score - a.score);
+res.status(200).json(sorted);
     } catch (err) {
         console.error("Error generating recommendations:", err);
         next(errorHandler(500, "Failed to generate recommendations"));
@@ -209,112 +253,109 @@ export const getRecommendedPoems = async (req, res, next) => {
 
 
 // Constrain-based RS
-// import User from '../models/user.model.js';
-// import Poem from '../models/poem.model.js';
-// import Comment from '../models/comment.model.js';
 
-// export const getRecommendations = async (req, res) => {
-//   try {
-//     const userId = req.params.userId;
+export const getRecommendations = async (req, res) => {
+  try {
+    const userId = req.params.userId;
 
-//     // Step 1: Get user
-//     const user = await User.findById(userId);
-//     if (!user) return res.status(404).json({ message: 'User not found' });
+    // Step 1: Get user
+    const user = await User.findById(userId);
+    if (!user) return res.status(404).json({ message: 'User not found' });
 
-//     // Step 2: Combine preferences
-//     const userStereotypeGroup = [
-//       ...user.preferences,
-//       ...user.tonePreferences,
-//       ...user.readingContext,
-//     ];
+    // Step 2: Combine preferences
+    const userStereotypeGroup = [
+      ...user.preferences,
+      ...user.tonePreferences,
+      ...user.readingContext,
+    ];
 
-//     // Step 3: Find matching poems
-//     let matchedPoems = await Poem.find({
-//       stereotypeGroup: { $in: userStereotypeGroup },
-//     });
+    // Step 3: Find matching poems
+    let matchedPoems = await Poem.find({
+      stereotypeGroup: { $in: userStereotypeGroup },
+    });
 
-//     // Step 4: Score and enrich poems
-//     matchedPoems = await Promise.all(
-//       matchedPoems.map(async (poem) => {
-//         let score = 0;
+    // Step 4: Score and enrich poems
+    matchedPoems = await Promise.all(
+      matchedPoems.map(async (poem) => {
+        let score = 0;
 
-//         if (
-//           poem.readingContexts?.some((ctx) =>
-//             user.readingContext.includes(ctx)
-//           )
-//         ) {
-//           score += 1;
-//         }
+        if (
+          poem.readingContexts?.some((ctx) =>
+            user.readingContext.includes(ctx)
+          )
+        ) {
+          score += 1;
+        }
 
-//         const writer = await User.findById(poem.userId);
-//         const comments = await Comment.find({ poemId: poem._id });
-//         const commentCount = comments.length;
+        const writer = await User.findById(poem.userId);
+        const comments = await Comment.find({ poemId: poem._id });
+        const commentCount = comments.length;
 
-//         return {
-//           ...poem.toObject(),
-//           writer: {
-//             username: writer?.username || 'Unknown',
-//           },
-//           commentCount,
-//         };
-//       })
-//     );
+        return {
+          ...poem.toObject(),
+          writer: {
+            username: writer?.username || 'Unknown',
+          },
+          commentCount,
+        };
+      })
+    );
 
-//     // Step 5: Sort
-//     matchedPoems.sort((a, b) => b.score - a.score);
+    // Step 5: Sort
+    matchedPoems.sort((a, b) => b.score - a.score);
 
-//     // Step 6: Fallback
-//     if (matchedPoems.length === 0) {
-//       const fallbackPoems = await Poem.find({
-//         readingContexts: { $in: user.readingContext },
-//       });
+    // Step 6: Fallback
+    if (matchedPoems.length === 0) {
+      const fallbackPoems = await Poem.find({
+        readingContexts: { $in: user.readingContext },
+      });
 
-//       const enrichedFallbacks = await Promise.all(
-//         fallbackPoems.map(async (poem) => {
-//           const writer = await User.findById(poem.userId);
-//           const comments = await Comment.find({ poemId: poem._id });
-//           const commentCount = comments.length;
+      const enrichedFallbacks = await Promise.all(
+        fallbackPoems.map(async (poem) => {
+          const writer = await User.findById(poem.userId);
+          const comments = await Comment.find({ poemId: poem._id });
+          const commentCount = comments.length;
 
-//           return {
-//             ...poem.toObject(),
-//             writer: {
-//               username: writer?.username || 'Unknown',
-//             },
-//             commentCount,
-//           };
-//         })
-//       );
+          return {
+            ...poem.toObject(),
+            writer: {
+              username: writer?.username || 'Unknown',
+            },
+            commentCount,
+          };
+        })
+      );
 
-//       if (enrichedFallbacks.length === 0) {
-//         const latestPoems = await Poem.find()
-//           .sort({ createdAt: -1 })
-//           .limit(10);
+      if (enrichedFallbacks.length === 0) {
+        const latestPoems = await Poem.find()
+          .sort({ createdAt: -1 })
+          .limit(10);
 
-//         const enrichedLatest = await Promise.all(
-//           latestPoems.map(async (poem) => {
-//             const writer = await User.findById(poem.userId);
-//             const comments = await Comment.find({ poemId: poem._id });
-//             const commentCount = comments.length;
+        const enrichedLatest = await Promise.all(
+          latestPoems.map(async (poem) => {
+            const writer = await User.findById(poem.userId);
+            const comments = await Comment.find({ poemId: poem._id });
+            const commentCount = comments.length;
 
-//             return {
-//               ...poem.toObject(),
-//               writer: {
-//                 username: writer?.username || 'Unknown',
-//               },
-//               commentCount,
-//             };
-//           })
-//         );
+            return {
+              ...poem.toObject(),
+              writer: {
+                username: writer?.username || 'Unknown',
+              },
+              commentCount,
+            };
+          })
+        );
 
-//         return res.status(200).json({ poems: enrichedLatest });
-//       }
+        return res.status(200).json({ poems: enrichedLatest });
+      }
 
-//       return res.status(200).json({ poems: enrichedFallbacks });
-//     }
+      return res.status(200).json({ poems: enrichedFallbacks });
+    }
 
-//     return res.status(200).json({ poems: matchedPoems });
-//   } catch (err) {
-//     console.error(err);
-//     return res.status(500).json({ message: 'Server Error' });
-//   }
-// };
+    return res.status(200).json({ poems: matchedPoems });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: 'Server Error' });
+  }
+};

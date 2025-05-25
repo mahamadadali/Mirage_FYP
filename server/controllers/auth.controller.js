@@ -36,6 +36,7 @@ export const signup = async (req, res, next) => {
         username,
         email,
         password: hashedPassword,
+        firstLogin: true,
     });
 
     try {
@@ -122,5 +123,17 @@ export const getUser = (req, res) => {
     res.status(200).json(decoded);
   } catch (error) {
     res.status(401).json({ success: false, message: "Invalid token" });
+  }
+};
+export const markFirstLoginComplete = async (req, res, next) => {
+  try {
+    const userId = req.user.id;
+    const user = await User.findByIdAndUpdate(userId, { firstLogin: false }, { new: true });
+
+    if (!user) return next(errorHandler(404, "User not found"));
+    
+    res.status(200).json({ success: true, user });
+  } catch (err) {
+    next(err);
   }
 };

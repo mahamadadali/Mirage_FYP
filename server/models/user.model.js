@@ -22,6 +22,10 @@ const userSchema = new mongoose.Schema(
             type: Boolean,
             default: false,
         },
+        firstLogin: {
+            type: Boolean, 
+            default: true, 
+        },
         preferences: {
             type: [String],
             default: [],
@@ -36,7 +40,7 @@ const userSchema = new mongoose.Schema(
         },
         friends: [{
             type: mongoose.Schema.Types.ObjectId,
-            ref: "User",  // Reference to the User model for friend relationships
+            ref: "User",  
         }],
     
     },

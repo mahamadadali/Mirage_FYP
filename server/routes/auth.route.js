@@ -1,10 +1,13 @@
 import express from "express";
 import passport from "passport";
-import { signup, login, googleCallback, getUser } from "../controllers/auth.controller.js";
-
+import { signup, login, googleCallback, getUser, markFirstLoginComplete } from "../controllers/auth.controller.js";
+import { verifyUser } from '../utils/verifyUser.js';
 
 const router = express.Router();
 
+
+
+router.post("/markFirstLoginComplete", verifyUser, markFirstLoginComplete);
 // Route to start Google OAuth login
 router.get(
     "/google",
