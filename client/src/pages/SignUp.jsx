@@ -301,9 +301,48 @@ const SignUp = () => {
     }
   };
 
-  const tones = ["Melancholic", "Joyful", "Playful", "Gritty"];
-  const genres = ["Free Verse", "Haiku", "Spoken Word", "Narrative"];
-  const contexts = ["Motivation", "Heartbreak", "Reflection", "Inspiration"];
+  const tones = [
+  "Melancholic",
+  "Joyful",
+  "Playful",
+  "Gritty",
+  "Hopeful",
+  "Dreamy",
+  "Mysterious",
+  "Empowering",
+  "Somber",
+  "Wistful",
+  "Tender",
+  "Fiery"
+];
+  const genres = [
+  "Romantic",
+  "Free Verse",
+  "Narrative",
+  "Haiku",
+  "Classic",
+  "Inspirational",
+  "Nature",
+  "Spoken Word",
+  "Lyrical",
+  "Satirical",
+  "Experimental"
+];
+
+  const contexts = [
+  "Motivation",
+  "Heartbreak",
+  "Reflection",
+  "Inspiration",
+  "Loss",
+  "New Beginnings",
+  "Empowerment",
+  "Gratitude",
+  "Loneliness",
+  "Self-Love",
+  "Friendship",
+  "Nature"
+];
 
   const togglePreference = (type, value) => {
     const prefKey = `${type}:${value}`;
