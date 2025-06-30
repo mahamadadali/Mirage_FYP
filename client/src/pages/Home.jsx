@@ -35,7 +35,7 @@ const Home = () => {
 <div className="flex-1 mt-8">
   <div className="flex flex-col items-center mb-4">
     <h2 className="text-3xl font-semibold mb-2" style={{ color: "#913247", fontWeight: "bold" }}>
-      Welcome to Poetry Mirage
+      Welcome to Mirage!
     </h2>
     <p className="text-lg text-center" style={{ color: "#6B7280" }}>
       Immerse yourself in a world of poetic expression and creativity. Log in to explore the beauty of words.
