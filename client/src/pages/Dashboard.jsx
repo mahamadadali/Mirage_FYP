@@ -32,45 +32,41 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row" > 
-      {/* <div className="md:w-56" > */}
-        {/* Sidebar */}
-        {/* <DashSidebar /> */}
-      {/* </div>  */}
-      <div className="md:w-56 bg-[#FFCAD4] min-h-screen">
-        <DashSidebar />
-      </div>
+    <div style={{ backgroundColor: '#FFCAD4' }} className="md:w-56 min-h-screen">
+ <DashSidebar />
+</div>
 
 
 
-      {tab === 'profile' ? <DashProfile /> : <div className="flex-1"> 
-        
+   {tab === 'profile' ? <DashProfile /> : <div className="flex-1"> 
+     
 
-        {tab === 'poems' && <DashPoems />}
+     {tab === 'poems' && <DashPoems />}
 
-        {tab === 'documents' && <DashDocuments />}
+     {tab === 'documents' && <DashDocuments />}
 
-        {tab === 'users' && <DashUsers />}
+     {tab === 'users' && <DashUsers />}
 
-        {tab === 'help' && <DashHelp />}
+     {tab === 'help' && <DashHelp />}
 
-        {tab === 'allhelp' && <DashHelpAdmin />}
+     {tab === 'allhelp' && <DashHelpAdmin />}
 
-        {tab === 'allpoems' && <DashPoemsAdmin/>}
+     {tab === 'allpoems' && <DashPoemsAdmin/>}
 
-        {tab === 'comments' && <DashComments />}
+     {tab === 'comments' && <DashComments />}
 
-        {tab === 'genres' && <DashGenres />}
+     {tab === 'genres' && <DashGenres />}
 
-        {tab === 'dash' && <DashboardComp />}
+     {tab === 'dash' && <DashboardComp />}
 
-        {tab === 'dashboardUser' && <DashboardUserComp />}
+     {tab === 'dashboardUser' && <DashboardUserComp />}
 
-        {tab === 'dashboardFriends' && <DashboardFriends />}
-         
+     {tab === 'dashboardFriends' && <DashboardFriends />}
+      
 
-    
-      </div>}
-    </div>
+ 
+   </div>}
+ </div>
   );
 }
 

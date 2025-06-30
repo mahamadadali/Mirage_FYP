@@ -86,19 +86,13 @@ const DashPoems = () => {
       <div>
       {currentUser  && !currentUser.isAdmin && ( // Check if the user is logged in and not an admin
               <Link to="/create-poem">
-                <Button 
-                  type="button" 
-                  style={{ 
-                    color: 'white', 
-                    backgroundColor: '#F4ACB7', 
-                    display: 'flex', 
-                    justifyContent: 'center', 
-                    alignItems: 'center', 
-                    width: '100%' 
-                  }}
-                >
-                  Create a Poem
-                </Button>
+                  <Button
+            type="button"
+            style={{ color: 'white', backgroundColor: '#F4ACB7' }}
+          
+          >
+            Create a Poem
+          </Button>
               </Link>
             )}
           </div>
@@ -106,56 +100,48 @@ const DashPoems = () => {
           <br />
       {currentUser && userPoems.length > 0 ? (
         <>
-          <Table>
-            <Table.Head>
-              <Table.HeadCell>Date Updated</Table.HeadCell>
-              <Table.HeadCell>Post Title</Table.HeadCell>
-              <Table.HeadCell>Genre</Table.HeadCell>
-              <Table.HeadCell>Delete</Table.HeadCell>
-              {/* <Table.HeadCell style={{ color: 'white', backgroundColor: '#F4ACB7' }}>
-                <span> Edit</span>
-              </Table.HeadCell> */}
-            </Table.Head>
+        <Table>
+  <Table.Head>
+    <Table.HeadCell>#</Table.HeadCell> {/* Index column header */}
+    <Table.HeadCell>Date Updated</Table.HeadCell>
+    <Table.HeadCell>Post Title</Table.HeadCell>
+    <Table.HeadCell>Genre</Table.HeadCell>
+    <Table.HeadCell>Delete</Table.HeadCell>
+  </Table.Head>
 
-            {userPoems.map((poem) => (
-              <Table.Body className='divide-y' key={poem._id}>
-                <Table.Row className='bg-white dark:border-gray-700'>
-                  <Table.Cell>
-                    {new Date(poem.updatedAt).toLocaleDateString()}
-                  </Table.Cell>
+  {userPoems.map((poem, index) => (
+    <Table.Body className='divide-y' key={poem._id}>
+      <Table.Row className='bg-white dark:border-gray-700'>
+        <Table.Cell>{index + 1}</Table.Cell> {/* Index value */}
 
-                  <Table.Cell>
-                    <Link to={`/poem/${poem.slug}`} className="text-lg font-semibold hover:text-blue-500">
-                      {poem.title}
-                    </Link>
+        <Table.Cell>
+          {new Date(poem.updatedAt).toLocaleDateString()}
+        </Table.Cell>
 
-                  
-                  </Table.Cell>
+        <Table.Cell>
+          <Link to={`/poem/${poem.slug}`} className="text-lg font-semibold hover:text-blue-500">
+            {poem.title}
+          </Link>
+        </Table.Cell>
 
-                  <Table.Cell>
-                    {poem.genres}
-                  </Table.Cell>
+        <Table.Cell>{poem.genres}</Table.Cell>
 
-                  <Table.Cell>
-                    <span
-                      onClick={() => {
-                        setShowModal(true);
-                        setPoemIdToDelete(poem._id);
-                      }}
-                      className='font-medium text-red-500 hover:underline cursor-pointer'>
-                      Delete
-                    </span>
-                  </Table.Cell>
+        <Table.Cell>
+          <span
+            onClick={() => {
+              setShowModal(true);
+              setPoemIdToDelete(poem._id);
+            }}
+            className='font-medium text-red-500 hover:underline cursor-pointer'
+          >
+            Delete
+          </span>
+        </Table.Cell>
+      </Table.Row>
+    </Table.Body>
+  ))}
+</Table>
 
-                  {/* <Table.Cell>
-                    <Link to={`/update-poem/${poem._id}`}>
-                      <span className='font-medium text-teal-500 hover:underline cursor-pointer'>Edit</span>
-                    </Link>
-                  </Table.Cell> */}
-                </Table.Row>
-              </Table.Body>
-            ))}
-          </Table>
 
           {showMore && (
             <button className='w-full text-teal-500 self-center text-sm py-7' onClick={handleShowMore}>

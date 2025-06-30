@@ -161,57 +161,66 @@ const DashDocuments = () => {
       {currentUser && userDocuments.length > 0 ? (
         <>
 
-          <h2 className="text-3xl font-bold text-center mb-6"
+          <h2 className="text-3xl font-bold p-2 text-left"
             style={{ color: '#9D8189' }}>Your Drafts and Collaborations</h2><br />
-          <Table>
-            <Table.Head>
-              <Table.HeadCell>Date Updated</Table.HeadCell>
-              <Table.HeadCell>Post Title</Table.HeadCell>
-              <Table.HeadCell>Genre</Table.HeadCell>
-              <Table.HeadCell>Role</Table.HeadCell>
-              <Table.HeadCell>Delete</Table.HeadCell>
-              <Table.HeadCell>
-                <span>Edit</span>
-              </Table.HeadCell>
-            </Table.Head>
+         <Table>
+  <Table.Head>
+    <Table.HeadCell>#</Table.HeadCell> {/* Index column header */}
+    <Table.HeadCell>Date Updated</Table.HeadCell>
+    <Table.HeadCell>Post Title</Table.HeadCell>
+    <Table.HeadCell>Genre</Table.HeadCell>
+    <Table.HeadCell>Role</Table.HeadCell>
+    <Table.HeadCell>Delete</Table.HeadCell>
+    <Table.HeadCell>
+      <span>Edit</span>
+    </Table.HeadCell>
+  </Table.Head>
 
-            {userDocuments.map((document) => (
-              <Table.Body className="divide-y" key={document._id}>
-                <Table.Row className="bg-white dark:border-gray-700">
-                  <Table.Cell>{new Date(document.updatedAt).toLocaleDateString()}</Table.Cell>
-                  <Table.Cell>
-                    <Link to={`/document/${document.slug}`} className="text-lg font-semibold hover:text-blue-500">
-                      {document.title}
-                    </Link>
-                  </Table.Cell>
-                  <Table.Cell>{document.genres}</Table.Cell>
-                  <Table.Cell>
-                    {document.userId === currentUser._id
-                      ? "Owner"
-                      : document.collaboratorId?.includes(currentUser._id)
-                        ? "Collaborator"
-                        : "N/A"}
-                  </Table.Cell>
-                  <Table.Cell>
-                    <span
-                      onClick={() => {
-                        setShowModal(true);
-                        setDocumentIdToDelete(document._id);
-                      }}
-                      className="font-medium text-red-500 hover:underline cursor-pointer"
-                    >
-                      Delete
-                    </span>
-                  </Table.Cell>
-                  <Table.Cell>
-                    <Link to={`/update-document/${document._id}`}>
-                      <span className="font-medium text-teal-500 hover:underline cursor-pointer">Edit</span>
-                    </Link>
-                  </Table.Cell>
-                </Table.Row>
-              </Table.Body>
-            ))}
-          </Table>
+  {userDocuments.map((document, index) => (
+    <Table.Body className="divide-y" key={document._id}>
+      <Table.Row className="bg-white dark:border-gray-700">
+        <Table.Cell>{index + 1}</Table.Cell> {/* Index number */}
+
+        <Table.Cell>{new Date(document.updatedAt).toLocaleDateString()}</Table.Cell>
+
+        <Table.Cell>
+          <Link to={`/document/${document.slug}`} className="text-lg font-semibold hover:text-blue-500">
+            {document.title}
+          </Link>
+        </Table.Cell>
+
+        <Table.Cell>{document.genres}</Table.Cell>
+
+        <Table.Cell>
+          {document.userId === currentUser._id
+            ? "Owner"
+            : document.collaboratorId?.includes(currentUser._id)
+              ? "Collaborator"
+              : "N/A"}
+        </Table.Cell>
+
+        <Table.Cell>
+          <span
+            onClick={() => {
+              setShowModal(true);
+              setDocumentIdToDelete(document._id);
+            }}
+            className="font-medium text-red-500 hover:underline cursor-pointer"
+          >
+            Delete
+          </span>
+        </Table.Cell>
+
+        <Table.Cell>
+          <Link to={`/update-document/${document._id}`}>
+            <span className="font-medium text-teal-500 hover:underline cursor-pointer">Edit</span>
+          </Link>
+        </Table.Cell>
+      </Table.Row>
+    </Table.Body>
+  ))}
+</Table>
+
 
           {showMore && (
             <button className="w-full text-teal-500 self-center text-sm py-7" onClick={handleShowMore}>
@@ -225,44 +234,49 @@ const DashDocuments = () => {
 
       {/* Collaboration Requests Table */}
       <div className="mt-8">
-        <h2 className="text-3xl font-bold text-center mb-6"
+        <h2 className="text-3xl font-bold p-2 text-left"
           style={{ color: '#9D8189' }}>Send a Collaboration Request</h2><br />
         <Table>
-          <Table.Head>
-            <Table.HeadCell>Date Updated</Table.HeadCell>
-            <Table.HeadCell>Title</Table.HeadCell>
-            <Table.HeadCell>Prompt</Table.HeadCell>
-            <Table.HeadCell>User</Table.HeadCell>
-            <Table.HeadCell>Send Request</Table.HeadCell>
-          </Table.Head>
+  <Table.Head>
+    <Table.HeadCell>#</Table.HeadCell> {/* Index column header */}
+    <Table.HeadCell>Date Updated</Table.HeadCell>
+    <Table.HeadCell>Title</Table.HeadCell>
+    <Table.HeadCell>Prompt</Table.HeadCell>
+    <Table.HeadCell>User</Table.HeadCell>
+    <Table.HeadCell>Send Request</Table.HeadCell>
+  </Table.Head>
 
-          {collabDocuments.length > 0 ? (
-            collabDocuments.map((document) => (
-              <Table.Body className="divide-y" key={document._id}>
-                <Table.Row className="bg-white dark:border-gray-700">
-                  <Table.Cell>{new Date(document.updatedAt).toLocaleDateString()}</Table.Cell>
-                  <Table.Cell>{document.title}</Table.Cell>
-                  <Table.Cell>{document.prompt}</Table.Cell>
-                  <Table.Cell>{usernames[document.userId]}</Table.Cell>
-                  <Table.Cell>
-                    <Button
-                      onClick={() => handleSendCollaborationRequest(document._id, document.userId)}
-                      style={{ color: 'white', backgroundColor: '#F4ACB7' }}>
-                      Send Request
-                    </Button>
+  {collabDocuments.length > 0 ? (
+    collabDocuments.map((document, index) => (
+      <Table.Body className="divide-y" key={document._id}>
+        <Table.Row className="bg-white dark:border-gray-700">
+          <Table.Cell>{index + 1}</Table.Cell> {/* Index number */}
+          <Table.Cell>{new Date(document.updatedAt).toLocaleDateString()}</Table.Cell>
+          <Table.Cell>{document.title}</Table.Cell>
+          <Table.Cell>{document.prompt}</Table.Cell>
+          <Table.Cell>{usernames[document.userId]}</Table.Cell>
+          <Table.Cell>
+            <Button
+              onClick={() => handleSendCollaborationRequest(document._id, document.userId)}
+              style={{ color: 'white', backgroundColor: '#F4ACB7' }}
+            >
+              Send Request
+            </Button>
+          </Table.Cell>
+        </Table.Row>
+      </Table.Body>
+    ))
+  ) : (
+    <Table.Body>
+      <Table.Row className="bg-white dark:border-gray-700">
+        <Table.Cell colSpan={6} className="text-center"> {/* Updated colSpan to match 6 columns */}
+          No collaboration requests available
+        </Table.Cell>
+      </Table.Row>
+    </Table.Body>
+  )}
+</Table>
 
-                  </Table.Cell>
-                </Table.Row>
-              </Table.Body>
-            ))
-          ) : (
-            <Table.Body>
-              <Table.Row className="bg-white dark:border-gray-700">
-                <Table.Cell colSpan={5} className="text-center">No collaboration requests available</Table.Cell>
-              </Table.Row>
-            </Table.Body>
-          )}
-        </Table>
       </div>
 
       <Modal show={showModal} onClose={() => setShowModal(false)} popup size="md">

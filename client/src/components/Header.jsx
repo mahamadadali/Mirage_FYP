@@ -154,8 +154,8 @@ const Header = () => {
   to="/"
   className="self-center whitespace-nowrap text-sm sm:text-xl font-semibold dark:text-white"
 >
-<img src={logo} alt="Logo" className="w-20 h-20 rounded-full" />
-</Link>
+<img src={loggo} alt="Loggo" className="w-20 h-20 rounded-full" />
+</Link> 
 
         <form onSubmit={handleSubmit}>
           <TextInput 

@@ -262,9 +262,13 @@ export const updatePreferences = async (req, res) => {
       }
   
       // 6. Get current user's friends and pending requests (re-fetch after accepting a friend request)
-      const currentUser = await User.findById(currentUserId).populate("friends");
-      const friendIds = currentUser.friends.map(f => f._id.toString());
-  
+      const friendships = await Friends.find({
+        $or: [{ senderId: currentUserId }, { receiverId: currentUserId }]
+      });
+      
+      const friendIds = friendships.map(f =>
+        f.senderId.toString() === currentUserId ? f.receiverId.toString() : f.senderId.toString()
+      );
       console.log("Updated Friend IDs:", friendIds);
   
       // 7. Get pending friend requests for the current user (sent and received)

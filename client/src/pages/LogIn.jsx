@@ -4,6 +4,7 @@ import { Button, Label, TextInput, Spinner, Alert } from 'flowbite-react';
 import { logInStart, logInSuccess, logInFailure } from "../redux/user/userSlice.js";
 import { useDispatch, useSelector } from "react-redux";
 import OAuth from '../components/OAuth.jsx';
+import loggo from '../images/loggo.png';
 
 const LogIn = () => {
   const [formData, setFormData] = useState({ email: '', password: '' });
@@ -64,23 +65,20 @@ const LogIn = () => {
       </div>
 
       <div className="flex p-6 max-w-3xl mx-auto flex-col md:flex-row md:items-center gap-7"
-        style={{ backgroundColor: '#FFCAD4', marginTop: '30px', borderRadius: '10px', boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)' }}>
+        style={{ backgroundColor: '#FFCAD4', marginTop: '20px', borderRadius: '10px', boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)' }}>
         
         {/* Left */}
-        <div className="flex-1">
-          <Link to="/" className="font-semibold dark:text-white text-4xl">
-            <span className="px-2 py-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-lg text-white">
-              MIRAGE
-            </span>
-          </Link>
-          <p className="text-sm mt-5 text-[3D3A4B]">
-            Log In to share your verses and discover inspiring poetry!
+        <div className="flex-2 " style={{ maxWidth: '300px' }}> 
+          
+          <p className="text-sm font-bold mt-5 text-[#3D3A4B] relative -top-7">
+           Log In to Mirage - Not just Poetry, It's you!! <br />
           </p>
         </div>
 
         {/* Right */}
-        <div className="flex-1">
+        <div className="flex-1 ">
           <form className="flex flex-col gap-4 p-6 border border-gray-300 rounded-lg bg-white shadow-lg"
+          style={{ backgroundColor: 'white'}}
             onSubmit={handleSubmit}>
 
             {errorMessage && <p className="text-red-500 text-sm">{errorMessage}</p>}

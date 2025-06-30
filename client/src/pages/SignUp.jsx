@@ -396,17 +396,12 @@ const SignUp = () => {
           boxShadow: "0 4px 20px rgba(0, 0, 0, 0.1)",
         }}
       >
-        <div className="flex-1">
-          <Link to="/" className="font-semibold dark:text-white text-4xl">
-            <span className="px-2 py-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-lg text-white">
-              MIRAGE
-            </span>
-          </Link>
-          <p className="text-sm mt-5 text-[#3D3A4B]">
-            Sign up to share your verses and discover inspiring poetry!
+        <div className="flex-2 " style={{ maxWidth: '300px' }}> 
+          
+          <p className="text-sm font-bold mt-5 text-[#3D3A4B] relative -top-7">
+           Sign Up to Mirage - Not just Poetry, It's you!! <br />
           </p>
         </div>
-
         <div className="flex-1">
           <form
             className="flex flex-col gap-4 p-6 border border-gray-300 rounded-lg bg-white shadow-lg"

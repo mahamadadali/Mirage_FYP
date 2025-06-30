@@ -179,7 +179,7 @@ const DashFriends = () => {
 
     return (
         <div className="p-4">
-            <h1 className="text-3xl font-bold text-center mb-6" style={{ color: "#9D8189" }}>
+            <h1 className="text-4xl font-bold p-2 text-left" style={{ color: "#9D8189" }}>
                 Friends Dashboard
             </h1>
 
