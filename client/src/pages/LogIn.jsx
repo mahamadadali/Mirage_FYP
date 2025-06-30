@@ -4,7 +4,7 @@ import { Button, Label, TextInput, Spinner, Alert } from 'flowbite-react';
 import { logInStart, logInSuccess, logInFailure } from "../redux/user/userSlice.js";
 import { useDispatch, useSelector } from "react-redux";
 import OAuth from '../components/OAuth.jsx';
-import loggo from '../images/loggo.png';
+import miragelogotransparent from '../images/miragelogotransparent.png';
 
 const LogIn = () => {
   const [formData, setFormData] = useState({ email: '', password: '' });

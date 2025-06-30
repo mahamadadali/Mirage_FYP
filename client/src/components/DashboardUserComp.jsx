@@ -815,25 +815,8 @@ const DashboardUserComp = () => {
     }, [currentUser, hasFetched, dispatch]);
 
     return (
-        <div
-            className="min-h-screen flex flex-col items-start w-full overflow-x-hidden no-scrollbar"
-            style={{
-                maxWidth: "1000px",
-                margin: "0 auto",
-                paddingBottom: "50px",
-                borderRadius: "5px",
-                marginBottom: "1px",
-            }}
-        >
-            <h1
-                className="text-4xl font-bold p-2 text-left"
-                style={{
-                    background: "#9D8189",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                   // marginTop: "20px", 
-                }}
-            >
+        <div className="min-h-screen flex flex-col items-center w-full" style={{ maxWidth: "1000px", margin: "0 auto", paddingBottom: "50px", borderRadius: "5px", marginBottom: "1px" }}>
+            <h1 className="text-4xl font-bold text-center" style={{ background: "#9D8189", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", marginTop: "10px" }}>
                 Your Feed
             </h1>
 

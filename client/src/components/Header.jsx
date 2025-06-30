@@ -9,7 +9,7 @@ import { signOutSuccess } from '../redux/user/userSlice.js';
 import { BiBell } from 'react-icons/bi';
 import { useState, useEffect } from 'react';
 import { HiOutlineUser } from "react-icons/hi";
-import logo from '../images/miragelogotransparent.png';
+import miragelogotransparent from '../images/miragelogotransparent.png';
 
 
 
@@ -154,7 +154,7 @@ const Header = () => {
   to="/"
   className="self-center whitespace-nowrap text-sm sm:text-xl font-semibold dark:text-white"
 >
-<img src={loggo} alt="Loggo" className="w-20 h-20 rounded-full" />
+<img src={miragelogotransparent} alt="miragelogotransparent" className="w-20 h-20 rounded-full" />
 </Link> 
 
         <form onSubmit={handleSubmit}>
