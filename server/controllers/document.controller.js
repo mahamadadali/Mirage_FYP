@@ -366,38 +366,6 @@ export const getDocument = async (req, res, next) => {
     }
 };
 
-// export const getDocumentsForCollaboration = async (req, res, next) => {
-//     if (!req.user) {
-//         return next(errorHandler(403, "You are not authorized"));
-//     }
-
-//     const { userId } = req.query; 
-
-//     try {
-       
-//         const documents = await Document.find({
-//             $and: [
-//                 { userId: { $ne: userId } }, 
-//                 { collaboratorId: { $ne: userId } }, 
-//             ],
-//         }).select('_id title prompt userId updatedAt');
-
-        
-//         const documentsWithUsernames = await Promise.all(
-//             documents.map(async (document) => {
-//                 const user = await User.findById(document.userId).select('username');
-//                 return {
-//                     ...document.toObject(),
-//                     username: user ? user.username : "Unknown User", // Handle cases where the user doesn't exist
-//                 };
-//             })
-//         );
-
-//         res.status(200).json(documentsWithUsernames);
-//     } catch (error) {
-//         next(error);
-//     }
-// };
 import mongoose from 'mongoose';
 
 export const getDocumentsForCollaboration = async (req, res, next) => {

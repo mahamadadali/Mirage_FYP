@@ -65,6 +65,13 @@ export default function PoemCard({ poem }) {
           <FaUser className="text-gray-600 mr-2" />
           <p className="text-sm text-gray-500 font-medium">
             {poem.writer?.username || "Unknown"}
+            {poem.collaborators && poem.collaborators.length > 0 && (
+            <>
+              {" "}
+              <span className="text-gray-400">with</span>{" "}
+              {poem.collaborators.join(", ")}
+            </>
+            )}
           </p>
         </div>
 
