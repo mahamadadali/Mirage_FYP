@@ -2,6 +2,7 @@ import { errorHandler } from "../utils/error.js";
 import Document from "../models/document.model.js";
 import Notification from '../models/notification.model.js';  
 import User from "../models/user.model.js";
+// import mongoose from "mongoose";
 
 export const createDocument = async (req, res, next) => {
     if (!req.user) {
@@ -254,11 +255,65 @@ export const addCollaborator = async (req, res, next) => {
     }
 };
 
+// export const getDocument = async (req, res, next) => {
+//     try {
+//         const {
+//             userId,
+//             collaboratorId,
+//             genres,
+//             slug,
+//             documentId,
+//             searchTerm,
+//             order = 'desc',
+//             startIndex = 0,
+//             limit = 9,
+//         } = req.query;
+
+//         const sortDirection = order === 'asc' ? 1 : -1;
+
+//         const query = {
+//             ...(userId && { userId }), 
+//             ...(collaboratorId && { collaboratorId: { $in: [collaboratorId] } }), 
+//             ...(genres && { genres }), 
+//             ...(slug && { slug }),
+//             ...(documentId && { _id: documentId }), 
+//             ...(searchTerm && {
+//                 $or: [
+//                     { title: { $regex: searchTerm, $options: 'i' } }, 
+//                     { content: { $regex: searchTerm, $options: 'i' } }, 
+//                 ],
+//             }),
+//         };
+
+        
+//         const documents = await Document.find(query)
+//             .sort({ updatedAt: sortDirection })
+//             .skip(parseInt(startIndex))
+//             .limit(parseInt(limit));
+
+        
+//         const totalDocuments = await Document.countDocuments(query);
+
+        
+//         const oneMonthAgo = new Date();
+//         oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
+//         const lastMonthDocuments = await Document.find({
+//             createdAt: { $gte: oneMonthAgo },
+//         });
+
+//         res.status(200).json({
+//             documents,
+//             totalDocuments,
+//             lastMonthDocuments,
+//         });
+//     } catch (error) {
+//         next(error);
+//     }
+// };
+
 export const getDocument = async (req, res, next) => {
     try {
         const {
-            userId,
-            collaboratorId,
             genres,
             slug,
             documentId,
@@ -268,32 +323,33 @@ export const getDocument = async (req, res, next) => {
             limit = 9,
         } = req.query;
 
+        const { userId, collaboratorId } = req.params; // 💥 Fix here
+
         const sortDirection = order === 'asc' ? 1 : -1;
 
         const query = {
-            ...(userId && { userId }), 
-            ...(collaboratorId && { collaboratorId: { $in: [collaboratorId] } }), 
-            ...(genres && { genres }), 
+            $or: [
+                { userId },
+                { collaboratorId: { $in: [collaboratorId] } }
+            ],
+            ...(genres && { genres }),
             ...(slug && { slug }),
-            ...(documentId && { _id: documentId }), 
+            ...(documentId && { _id: documentId }),
             ...(searchTerm && {
                 $or: [
-                    { title: { $regex: searchTerm, $options: 'i' } }, 
-                    { content: { $regex: searchTerm, $options: 'i' } }, 
+                    { title: { $regex: searchTerm, $options: 'i' } },
+                    { content: { $regex: searchTerm, $options: 'i' } },
                 ],
             }),
         };
 
-        
         const documents = await Document.find(query)
             .sort({ updatedAt: sortDirection })
             .skip(parseInt(startIndex))
             .limit(parseInt(limit));
 
-        
         const totalDocuments = await Document.countDocuments(query);
 
-        
         const oneMonthAgo = new Date();
         oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
         const lastMonthDocuments = await Document.find({
@@ -310,29 +366,73 @@ export const getDocument = async (req, res, next) => {
     }
 };
 
+// export const getDocumentsForCollaboration = async (req, res, next) => {
+//     if (!req.user) {
+//         return next(errorHandler(403, "You are not authorized"));
+//     }
+
+//     const { userId } = req.query; 
+
+//     try {
+       
+//         const documents = await Document.find({
+//             $and: [
+//                 { userId: { $ne: userId } }, 
+//                 { collaboratorId: { $ne: userId } }, 
+//             ],
+//         }).select('_id title prompt userId updatedAt');
+
+        
+//         const documentsWithUsernames = await Promise.all(
+//             documents.map(async (document) => {
+//                 const user = await User.findById(document.userId).select('username');
+//                 return {
+//                     ...document.toObject(),
+//                     username: user ? user.username : "Unknown User", // Handle cases where the user doesn't exist
+//                 };
+//             })
+//         );
+
+//         res.status(200).json(documentsWithUsernames);
+//     } catch (error) {
+//         next(error);
+//     }
+// };
+import mongoose from 'mongoose';
+
 export const getDocumentsForCollaboration = async (req, res, next) => {
     if (!req.user) {
         return next(errorHandler(403, "You are not authorized"));
     }
 
-    const { userId } = req.query; 
+    const { userId } = req.query; // This is current user's ID (string)
 
     try {
-       
         const documents = await Document.find({
             $and: [
-                { userId: { $ne: userId } }, 
-                { collaboratorId: { $ne: userId } }, 
+                { userId: { $ne: userId } },
+                { collaboratorId: { $ne: userId } },
             ],
         }).select('_id title prompt userId updatedAt');
 
-        
         const documentsWithUsernames = await Promise.all(
             documents.map(async (document) => {
-                const user = await User.findById(document.userId).select('username');
+                let username = "Unknown User";
+                console.log("outs "+document.userId);
+
+                // Validate that document.userId is a valid ObjectId
+                if (mongoose.Types.ObjectId.isValid(document.userId)) {
+                    console.log("inside "+document.userId);
+                    
+                    // const ObjectId = new mongoose.Types.ObjectId(document.userId);
+                    const user = await User.findById(document.userId).select('username');
+                    console.log("user: "+user);
+                    if (user) username = user.username;
+                }
+
                 return {
                     ...document.toObject(),
-                    username: user ? user.username : "Unknown User", // Handle cases where the user doesn't exist
+                    username,
                 };
             })
         );
