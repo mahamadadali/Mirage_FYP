@@ -418,15 +418,15 @@ export const getDocumentsForCollaboration = async (req, res, next) => {
         const documentsWithUsernames = await Promise.all(
             documents.map(async (document) => {
                 let username = "Unknown User";
-                console.log("outs "+document.userId);
+                // console.log("outs "+document.userId);
 
                 // Validate that document.userId is a valid ObjectId
                 if (mongoose.Types.ObjectId.isValid(document.userId)) {
-                    console.log("inside "+document.userId);
-                    
+                    // console.log("inside "+document.userId);
+
                     // const ObjectId = new mongoose.Types.ObjectId(document.userId);
                     const user = await User.findById(document.userId).select('username');
-                    console.log("user: "+user);
+                    // console.log("user: "+user);
                     if (user) username = user.username;
                 }
 
